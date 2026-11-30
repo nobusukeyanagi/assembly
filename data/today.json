@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "updatedAt": "2026-11-30T07:39+09:00",
+  "updatedAt": "2026-11-30T10:01+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -228,57 +228,123 @@
       "items": [
         {
           "name": "山陽",
+          "girls": false,
+          "confirmedBy": [
+            "山陽オート公式日程"
+          ],
           "grade": "普通",
           "day": "3日目",
           "timeType": "デイ",
-          "girls": false,
-          "confirmedBy": [
-            "山陽オート公式開催案内",
-            "チャリロト日別"
-          ],
           "fieldSources": {
-            "grade": "山陽オート公式開催案内",
-            "day": "山陽オート公式開催案内",
-            "timeType": "山陽オート公式開催案内"
-          },
-          "sourceUrls": [
-            "https://sanyoauto.jp/calendar/",
-            "https://sanyoauto.jp/topics/event/202611294314.html",
-            "https://www.chariloto.com/auto/predictions/006/2026-11-30"
-          ]
+            "grade": "山陽オート公式日程",
+            "day": "山陽オート公式日程",
+            "timeType": "山陽オート公式日程"
+          }
         },
         {
           "name": "川口",
+          "girls": false,
+          "confirmedBy": [
+            "川口オート公式日程"
+          ],
           "grade": "普通",
           "day": "初日",
           "timeType": "ナイター",
-          "girls": false,
-          "confirmedBy": [
-            "川口オート公式日程",
-            "チャリロト日別"
-          ],
           "fieldSources": {
             "grade": "川口オート公式日程",
             "day": "川口オート公式日程",
             "timeType": "川口オート公式日程"
-          },
-          "sourceUrls": [
-            "https://www.kawaguchiauto.jp/race-calender/",
-            "https://www.kawaguchiauto.jp/nightrace/",
-            "https://www.chariloto.com/auto/predictions/002/2026-11-30"
-          ]
+          }
         }
       ],
       "verification": {
+        "providers": {
+          "川口オート公式日程": 1,
+          "山陽オート公式日程": 1
+        },
+        "crossConfirmed": 0,
+        "singleSource": 2,
+        "gradeCrossConfirmed": 0,
+        "fieldCoverage": {
+          "grade": 2,
+          "day": 2,
+          "timeType": 2,
+          "girlsDetected": 0
+        },
+        "priorityPolicy": {
+          "grade": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "day": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "timeType": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "girls": [
+            "AUTORACE.JP出走表",
+            "オッズパーク日別",
+            "WINTICKET指定月"
+          ]
+        },
+        "conflicts": [],
+        "ignoredFields": [],
         "errors": [
           [
             "WINTICKET指定月",
             "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202611"
-          ],
-          [
-            "川口オート公式日程",
-            "川口の重複開催について昼・夜2開催を区別できません"
           ]
+        ],
+        "officialConfirmed": [],
+        "officialConfirmedCount": 0,
+        "organizerConfirmed": {
+          "川口オート公式日程": [
+            "川口"
+          ],
+          "山陽オート公式日程": [
+            "山陽"
+          ]
+        },
+        "ambiguousTwoMeetings": [],
+        "officialVerifiedVenues": [
+          "川口",
+          "山陽"
         ],
         "unconfirmedOfficial": [
           {
@@ -323,34 +389,7 @@
             "name": "山陽",
             "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261130"
           }
-        ],
-        "providers": {
-          "山陽オート公式開催案内": 1,
-          "川口オート公式日程": 1,
-          "チャリロト日別": 2
-        },
-        "crossConfirmed": 2,
-        "singleSource": 0,
-        "gradeCrossConfirmed": 0,
-        "fieldCoverage": {
-          "grade": 2,
-          "day": 2,
-          "timeType": 2,
-          "girlsDetected": 0
-        },
-        "organizerConfirmed": {
-          "山陽オート公式開催案内": [
-            "山陽"
-          ],
-          "川口オート公式日程": [
-            "川口"
-          ]
-        },
-        "officialVerifiedVenues": [
-          "山陽",
-          "川口"
-        ],
-        "note": "2026-11-30 公式開催情報・日別出走表を手動照合。通信ログは前回自動更新時の記録。"
+        ]
       }
     },
     "soda": {
@@ -487,37 +526,75 @@
       "status": "ok",
       "items": [],
       "item": {
-        "name": "川口",
         "date": "2026-11-30",
+        "name": "川口",
         "type": "today",
-        "race": 4,
         "races": [
           4
+        ],
+        "race": 4,
+        "source": "dated-entrant-list",
+        "confirmedBy": [
+          "dated-racecard"
         ],
         "grade": "普通",
         "timeType": "ナイター",
         "startTimes": {
           "4": "20:05"
-        },
-        "source": "dated-entrant-list",
-        "sourceUrl": "https://www.chariloto.com/auto/predictions/002/2026-11-30",
-        "startSourceUrl": "https://www.kawaguchiauto.jp/nightrace/",
-        "confirmedBy": [
-          "チャリロト",
-          "川口オート公式発走予定"
-        ]
-      },
-      "note": "日別出走表・公式発走予定時刻を照合"
+        }
+      }
     }
   },
   "finals": {
     "status": "ok",
-    "items": [],
+    "items": [
+      {
+        "sport": "auto",
+        "venue": "川口",
+        "grade": "普通",
+        "event": "令和8年度川口市営 川口ナイトレース 11/30~",
+        "raceName": "予選",
+        "race": 4,
+        "startTime": "20:05",
+        "riders": [
+          {
+            "number": 1,
+            "name": "九門 結衣"
+          },
+          {
+            "number": 2,
+            "name": "石井 大志"
+          },
+          {
+            "number": 3,
+            "name": "増田 伸一"
+          },
+          {
+            "number": 4,
+            "name": "福田 裕二"
+          },
+          {
+            "number": 5,
+            "name": "福村 唯倫"
+          },
+          {
+            "number": 6,
+            "name": "鈴木 清"
+          },
+          {
+            "number": 7,
+            "name": "森 且行"
+          }
+        ],
+        "sourceUrl": "https://autorace.tokyo-sports.co.jp/list/race/20261130024",
+        "feature": "mori"
+      }
+    ],
     "verification": {
       "targetDate": "2026-11-30",
       "eligibleMeetings": 0,
-      "confirmedRaces": 0,
-      "moriRaces": 0,
+      "confirmedRaces": 1,
+      "moriRaces": 1,
       "sodaRaces": 0,
       "errors": []
     }
@@ -525,6 +602,11 @@
   "fetchHealth": {
     "autorace.jp": {
       "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
@@ -556,7 +638,7 @@
       "reasons": {}
     },
     "sanyoauto.jp": {
-      "ok": 2,
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
@@ -575,6 +657,11 @@
       }
     },
     "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.chariloto.com": {
       "ok": 3,
       "error": 0,
       "reasons": {}
@@ -613,9 +700,9 @@
     },
     "www.winticket.jp": {
       "ok": 0,
-      "error": 4,
+      "error": 5,
       "reasons": {
-        "403": 4
+        "403": 5
       }
     }
   }
