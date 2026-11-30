@@ -61,8 +61,7 @@ def _date_header_valid(table, selected):
             value = clean(cell.get_text(' ', strip=True))
             if value.isdecimal():
                 numbers.append(int(value))
-        if len(numbers) >= min(15, calendar.monthrange(selected.year, selected.month)[1]) and \
-                numbers[:3] == [1, 2, 3] and selected.day in numbers:
+        if numbers == list(range(1, calendar.monthrange(selected.year, selected.month)[1]+1)):
             return True
     return False
 
@@ -85,8 +84,14 @@ def month_grid_meetings(html, selected, venue, u):
         if not target.search(clean(heading.get_text(' ', strip=True))):
             continue
         table = heading.find_parent('table') if heading.name == 'caption' else heading.find_next('table')
-        if table is None or not _date_header_valid(table, selected):
+        if table is None or not _event_row(table) or not _date_header_valid(table, selected):
             continue
+        if heading.name != 'caption':
+            # A missing table must not make this heading point at the next
+            # month (especially when both months contain 31 days).
+            intervening=heading.find_next(['h2','h3','h4','caption','table'])
+            if intervening is not table:
+                continue
         if table not in tables:tables.append(table)
     if not tables and venue == '山陽':
         # Official Sanyo uses a month-tab strip followed by one table per month.

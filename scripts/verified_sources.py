@@ -18,6 +18,7 @@ import autorace_sessions
 import autorace_official
 import autorace_verified_calendar
 import autorace_local
+import mori_racecards
 
 LOG=logging.getLogger('assembly')
 AUTO_MONTH='https://www.winticket.jp/autorace/schedules/{year}{month:02d}'
@@ -630,6 +631,24 @@ def auto(s,selected,previous,u):
                 else:missed_oddspark.append({'name':name,'reason':issue})
         if racecard:lists.append(('オッズパーク日別',racecard))
 
+    # Reuse the existing Mori date-specific prediction route for independent
+    # venue presence, even when a monthly provider is incomplete. Do not
+    # infer grade, meeting day or slot from predictions or race count.
+    # Check every track, including tracks omitted by the monthly provider.
+    chariloto=[];missed_chariloto=[]
+    def check_chariloto(name):
+        try:
+            url=mori_racecards.PREDICTIONS.format(
+                venue=mori_racecards.CODES[name],day=selected.isoformat())
+            return name,mori_racecards.meeting_presence(u.fetch(s,url),selected,name),None
+        except Exception as exc:
+            return name,None,str(exc)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for name,item,issue in pool.map(check_chariloto,AUTO_CODES):
+            if item:chariloto.append(item)
+            else:missed_chariloto.append({'name':name,'reason':issue})
+    if chariloto:lists.append(('チャリロト日別',chariloto))
+
     # Historic primary-source calendar evidence.  The live rolling organizer
     # calendars cannot validate dates many months ago.  Preserve two truly
     # simultaneous Kawaguchi meetings as separate identities, even when
@@ -639,13 +658,26 @@ def auto(s,selected,previous,u):
         lists.append((autorace_verified_calendar.SOURCE,archived))
         organizer_sources[autorace_verified_calendar.SOURCE]=[r['name'] for r in archived]
 
+    # Reject an ambiguous duplicate from one provider without discarding
+    # independently valid results from other providers.
+    usable=[]
+    for source,rows in lists:
+        try:
+            autorace_sessions.split_kawaguchi(rows)
+            usable.append((source,rows))
+        except ValueError as exc:
+            errors.append((source,str(exc)))
+    lists=usable
+    organizer_sources={source:names for source,names in organizer_sources.items()
+                       if any(s==source for s,_ in lists)}
     if not lists:
         saved=cached_section(previous,selected,'auto')
         if saved:return saved
         error=u.bad('すべてのオートレース開催日程が取得できません')
         error['verification']={'errors':errors,
                                'unconfirmedOfficial':missed_official,
-                               'unconfirmedRacecards':missed_oddspark}
+                               'unconfirmedRacecards':missed_oddspark,
+                               'unconfirmedChariloto':missed_chariloto}
         return error
     # Align separate day/night meeting identities across providers before
     # the generic per-venue field reconciliation. Otherwise 川口２ disappears
@@ -663,7 +695,13 @@ def auto(s,selected,previous,u):
             [row['name'] for row in official]+
             [venue for names in organizer_sources.values() for venue in names])),
         unconfirmedOfficial=missed_official,
-        unconfirmedRacecards=missed_oddspark)
+        unconfirmedRacecards=missed_oddspark,
+        unconfirmedChariloto=missed_chariloto)
+    # A date-specific card is positive evidence of venue presence, not of
+    # its grade or day. Missing fields must remain visibly unconfirmed.
+    if any(not valid_field('grade',r.get('grade')) or
+           not valid_field('day',r.get('day')) for r in result['items']):
+        result['status']='partial'
     return result
 
 

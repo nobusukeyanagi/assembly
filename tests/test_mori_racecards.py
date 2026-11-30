@@ -50,6 +50,32 @@ def night_page(day=date(2026,11,24),times=None):
 
 
 class MoriDatedRaces(unittest.TestCase):
+    def test_presence_requires_real_dated_entrant_table(self):
+        target=date(2026,11,24)
+        html=prediction_page(mori=False)
+        self.assertEqual(mori_racecards.meeting_presence(html,target,'川口'),
+                         {'name':'川口','grade':None,'day':None,'timeType':None})
+        for bad in (html.replace('2026年11月24日','2026年11月25日'),
+                    html.replace('川口オート予想','山陽オート予想'),
+                    html.replace('選手名','予想'),
+                    html.replace('山田　徹','')):
+            with self.subTest(html=bad[:120]),self.assertRaises(ValueError):
+                mori_racecards.meeting_presence(bad,target,'川口')
+
+    def test_presence_fallback_when_all_other_routes_fail(self):
+        target=date(2026,11,24)
+        url=mori_racecards.PREDICTIONS.format(venue='002',day=target.isoformat())
+        def fetch(_session,uri,params=None):
+            if uri==url:return prediction_page(mori=False)
+            raise RuntimeError('403 unavailable')
+        with patch.object(update,'fetch',side_effect=fetch):
+            out=verified_sources.auto(object(),target,None,update)
+        self.assertEqual(out['status'],'partial')
+        self.assertEqual([r['name'] for r in out['items']],['川口'])
+        self.assertIsNone(out['items'][0]['grade'])
+        self.assertIsNone(out['items'][0]['day'])
+        self.assertEqual(out['items'][0]['confirmedBy'],['チャリロト日別'])
+
     def test_realistic_sixth_race(self):
         expected=[6]
         self.assertEqual(mori_racecards.predictions(

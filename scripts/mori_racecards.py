@@ -18,6 +18,41 @@ def compact(value):
     return re.sub(r'\s+','',normalize('NFKC',str(value or '')))
 
 
+def meeting_presence(html, selected, venue):
+    """Confirm venue presence only from a dated card with actual race rows.
+
+    Do not reuse prediction data, and do not guess the grade/day/slot.
+    A heading-only page, wrong-date page or empty table is not evidence.
+    """
+    if venue not in CODES:
+        raise ValueError('対象外のオートレース場')
+    soup=BeautifulSoup(html,'html.parser')
+    for node in soup(['script','style','noscript']):
+        node.decompose()
+    headings=[compact(h.get_text(' ',strip=True)) for h in soup.find_all('h1')]
+    day=f'{selected.year}年{selected.month}月{selected.day}日'
+    if (venue+'オート予想' not in headings or
+        day+venue+'オートレース' not in compact(soup.get_text(' ',strip=True))[:4000]):
+        raise ValueError('チャリロトの対象日付・開催場が一致しません')
+    # Require a numbered race and a populated entrant row in a table
+    # with the specific race/vehicle/runner headings, not navigation.
+    for table in soup.find_all('table'):
+        heads=compact(' '.join(h.get_text(' ',strip=True) for h in table.find_all('th')))
+        if not all(label in heads for label in ('レース','車番','選手名')):
+            continue
+        for tr in table.find_all('tr'):
+            cells=tr.find_all('td',recursive=False)
+            if len(cells)<4:
+                continue
+            if not re.fullmatch(r'(1[0-2]|[1-9])R',compact(cells[0].get_text(' ',strip=True)),re.I):
+                continue
+            values=[compact(c.get_text(' ',strip=True)) for c in cells[1:]]
+            if any(re.fullmatch(r'[1-8]',a) and re.fullmatch(r'[一-龯々ぁ-んァ-ヶー]{2,}',b)
+                   for a,b in zip(values,values[1:])):
+                return {'name':venue,'grade':None,'day':None,'timeType':None}
+    raise ValueError('チャリロトの対象日に実際の出走表を確認できません')
+
+
 def predictions(html, selected, venue):
     """Read only racer names attached to a numbered race in a dated card.
 

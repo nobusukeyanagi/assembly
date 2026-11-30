@@ -24,6 +24,19 @@ def grid(year, month, venue='山陽', event='山陽ミッドナイト', place='�
 
 
 class OfficialHostCalendarTests(unittest.TestCase):
+    def test_incomplete_or_duplicate_date_header_is_rejected(self):
+        html=grid(2026,11)
+        for bad in (html.replace('<th>14</th>',''),
+                    html.replace('<th>14</th>','<th>13</th>')):
+            self.assertEqual(autorace_local.month_grid_meetings(
+                bad,date(2026,11,20),'山陽',update),[])
+
+    def test_missing_month_table_cannot_borrow_next_month(self):
+        html=grid(2026,12).replace('<h2>2026年12月</h2>',
+                    '<h2>2026年10月</h2><h2>2026年12月</h2>')
+        self.assertEqual(autorace_local.month_grid_meetings(
+            html,date(2026,10,20),'山陽',update),[])
+
     def test_sanyo_month_tabs_and_cross_month_day_number(self):
         def table(month,event):
             days=calendar.monthrange(2026,month)[1]
