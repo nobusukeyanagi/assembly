@@ -148,6 +148,31 @@ class HistoricalRetentionTests(unittest.TestCase):
         current['sections']['auto']['verification']['providers']={}
         self.assertEqual(merge(unreliable,current)['sections']['auto']['items'],[])
 
+    def test_presence_only_fallback_recovers_same_day_fields_without_guessing(self):
+        row={'name':'山陽','grade':'普通','day':'3日目','timeType':'デイ',
+             'fieldSources':{'grade':'山陽オート公式日程','day':'山陽オート公式日程',
+                             'timeType':'山陽オート公式日程'}}
+        prior={'date':self.date,'sections':{'auto':{'status':'ok','items':[row]}}}
+        current={'date':self.date,'sections':{'auto':{'status':'partial','items':[
+            {'name':'山陽','grade':None,'day':None,'timeType':None,
+             'confirmedBy':['チャリロト日別'],'fieldSources':{}}]}}}
+        out=merge(prior,current)['sections']['auto']
+        self.assertEqual(out['status'],'partial')
+        self.assertEqual(out['items'][0]['grade'],'普通')
+        self.assertEqual(out['items'][0]['day'],'3日目')
+        self.assertEqual(out['items'][0]['timeType'],'デイ')
+        self.assertEqual(out['verification']['fieldCoverage']['day'],1)
+        self.assertEqual(len(out['verification']['restoredFromArchive']),3)
+        changed=deepcopy(current)
+        changed['sections']['auto']['items'][0]['grade']='G2'
+        self.assertIsNone(merge(prior,changed)['sections']['auto']['items'][0]['day'])
+        other=deepcopy(prior)
+        other['date']='2026-11-12'
+        self.assertIsNone(merge(other,current)['sections']['auto']['items'][0]['day'])
+        prior['sections']['auto']['items'][0]['name']='川口'
+        current['sections']['auto']['items'][0]['name']='川口'
+        self.assertIsNone(merge(prior,current)['sections']['auto']['items'][0]['day'])
+
     def test_invalid_archive_date_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):

@@ -105,7 +105,30 @@ def merge(prior, current):
         for row in after.get('items',[]):
             if not isinstance(row,dict):continue
             prev=old.get(row.get('name'))
-            if not prev or not matching_meeting(row,prev):continue
+            if not prev:continue
+            # A new dated entrant card may establish venue presence only.
+            # Restore missing attributes from verified same-date evidence
+            # when there is exactly one meeting identity and no conflict.
+            # Kawaguchi can have two sessions; never guess its identity.
+            if (sport=='auto' and row.get('name') not in ('川口','川口２')
+                and 'チャリロト日別' in row.get('confirmedBy',[])
+                and sum(r.get('name')==row['name'] for r in before.get('items',[]))==1
+                and sum(r.get('name')==row['name'] for r in after.get('items',[]))==1):
+                prior_sources=prev.get('fieldSources',{})
+                if (isinstance(prior_sources,dict)
+                    and prior_sources.get('grade') and prior_sources.get('day')
+                    and re.fullmatch(r'(?:SG|特G1|G[123]|普通)',str(prev.get('grade')))
+                    and re.fullmatch(r'初日|最終日|[1-9]\d*日目',str(prev.get('day')))
+                    and row.get('grade') in (None,'確認中',prev['grade'])
+                    and (row.get('day') in (None,'確認中') or
+                         matching_meeting(dict(row,grade=prev['grade']),prev))):
+                    for field in ('grade','day'):
+                        if row.get(field) in (None,'確認中'):
+                            row[field]=prev[field]
+                            row.setdefault('fieldSources',{})[field]=prior_sources[field]
+                            restored.append({'venue':row['name'],'field':field})
+                            after['status']='partial'
+            if not matching_meeting(row,prev):continue
             sources=prev.get('fieldSources')
             if not isinstance(sources,dict):continue
             current_sources=row.setdefault('fieldSources',{})
@@ -125,6 +148,10 @@ def merge(prior, current):
         if restored:
             checked=after.setdefault('verification',{})
             coverage=checked.setdefault('fieldCoverage',{})
+            if any(r['field'] in ('grade','day') for r in restored):
+                for field in ('grade','day'):
+                    coverage[field]=sum(bool(row.get(field)) and row[field]!='確認中'
+                                        for row in after.get('items',[]))
             coverage['timeType']=sum(row.get('timeType') in
                 ('モーニング','デイ','ナイター','ミッドナイト')
                 for row in after.get('items',[]))
