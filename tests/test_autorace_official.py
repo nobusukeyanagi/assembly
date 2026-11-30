@@ -93,6 +93,16 @@ class OfficialAutoraceCalendars(unittest.TestCase):
             self.assertEqual(kawaguchi_meetings(KAWAGUCHI_PAGE,
                              date(2026,6,1),UPSTREAM),[])
 
+    def test_cross_month_duplicate_is_one_meeting(self):
+        event='<h4>テレ玉・WINTICKET presents 川口ナイトレース(無観客開催)</h4><p>11/30(月) ～ 12/03(木)</p>'
+        page=KAWAGUCHI_PAGE.replace('</body>',event+event+'</body>')
+        with patch('autorace_official.datetime') as clock:
+            clock.now.return_value=datetime(2026,11,30,9,0,tzinfo=UPSTREAM.TZ)
+            self.assertEqual(kawaguchi_meetings(page,date(2026,11,30),UPSTREAM),
+                [{'name':'川口','grade':'普通','day':'初日','timeType':'ナイター'}])
+            self.assertEqual(kawaguchi_meetings(page,date(2026,12,1),UPSTREAM),
+                [{'name':'川口','grade':'普通','day':'2日目','timeType':'ナイター'}])
+
     def test_double_kawaguchi_official_day_and_night(self):
         # Two distinct legitimate meetings can share the same calendar days.
         doubled=KAWAGUCHI_PAGE.replace('</body>','<h4>SG日本選手権</h4>'

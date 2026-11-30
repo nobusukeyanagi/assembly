@@ -80,12 +80,29 @@ def month_grid_meetings(html, selected, venue, u):
         raise ValueError(venue + '公式開催カレンダーの見出しがありません')
     target = re.compile(rf'(?<!\d){selected.year}\s*年\s*{selected.month}\s*月(?!\d)')
     matched = []
+    tables = []
     for heading in soup.find_all(['h2', 'h3', 'h4', 'caption']):
         if not target.search(clean(heading.get_text(' ', strip=True))):
             continue
         table = heading.find_parent('table') if heading.name == 'caption' else heading.find_next('table')
         if table is None or not _date_header_valid(table, selected):
             continue
+        if table not in tables:tables.append(table)
+    if not tables and venue == '山陽':
+        # Official Sanyo uses a month-tab strip followed by one table per month.
+        # Require a one-to-one, ordered match, including every date column.
+        month_rx=re.compile(r'(20\d{2})\s*年\s*(\d{1,2})\s*月')
+        labels=[]
+        for element in soup.find_all(['li','button','a']):
+            label=month_rx.fullmatch(clean(element.get_text(' ',strip=True)))
+            if label:
+                pair=tuple(map(int,label.groups()))
+                if pair not in labels:labels.append(pair)
+        grids=[t for t in soup.find_all('table') if _event_row(t)]
+        if len(labels)==len(grids) and labels==sorted(labels) and (selected.year,selected.month) in labels:
+            candidate=grids[labels.index((selected.year,selected.month))]
+            if _date_header_valid(candidate,selected):tables=[candidate]
+    for table in tables:
         cells = _event_row(table)
         col = 1
         for cell in cells:
@@ -114,7 +131,7 @@ def month_grid_meetings(html, selected, venue, u):
                 if first > 1:
                     start = date(selected.year, selected.month, first)
                     end = date(selected.year, selected.month, min(last, calendar.monthrange(selected.year, selected.month)[1]))
-                    day = u.day_label(selected, start, end)
+                    day = u.day_label(selected, start, end) if last < calendar.monthrange(selected.year, selected.month)[1] or selected.day < last else str((selected-start).days+1)+'日目'
             matched.append({'name': venue, 'grade': gr, 'day': day,
                             'timeType': slot})
     if len(matched) > 1:

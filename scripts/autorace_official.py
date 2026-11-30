@@ -106,6 +106,7 @@ def kawaguchi_meetings(html,selected,u):
         r'(?<!\d)(\d{1,2})/(\d{1,2})\s*(?:\([^)]{1,12}\))?\s*'
         r'[～〜~\-]\s*(\d{1,2})/(\d{1,2})(?:\([^)]{1,12}\))?')
     result=[]
+    seen_events=set()
     for h in soup.find_all(['h3','h4']):
         event=normalize_text(h.get_text(' ',strip=True))
         if not event or event in ('開催日程','SCHEDULE'):continue
@@ -120,6 +121,11 @@ def kawaguchi_meetings(html,selected,u):
         start,end=start_end
         if not start<=selected<=end:continue
         if not kawaguchi_host_event(h):continue
+        # Adjacent monthly panels repeat the exact same cross-month event.
+        # Deduplicate by title AND complete interval, not grade/day alone.
+        identity=(re.sub(r'\s+','',event),start,end)
+        if identity in seen_events:continue
+        seen_events.add(identity)
         gm=re.search(r'(SG|特\s*G(?:III|II|I|[123])|G(?:III|II|I|[123]))',
                      event,re.I)
         result.append({

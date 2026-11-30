@@ -24,6 +24,15 @@ def grid(year, month, venue='山陽', event='山陽ミッドナイト', place='�
 
 
 class OfficialHostCalendarTests(unittest.TestCase):
+    def test_sanyo_month_tabs_and_cross_month_day_number(self):
+        def table(month,event):
+            days=calendar.monthrange(2026,month)[1]
+            numbers=''.join(f'<th>{i}</th>' for i in range(1,days+1))
+            return '<table><tr><th>日程</th>'+numbers+'</tr><tr><th>本場開催</th>'+event+'</tr></table>'
+        html='<title>山陽オート公式</title><h1>開催日程</h1><ul><li>2026年11月</li><li>2026年12月</li></ul>'+table(11,'<td colspan="27"></td><td colspan="3">山陽本場開催<img alt="普通"><img alt="デイ"></td>')+table(12,'<td>山陽本場開催<img alt="普通"><img alt="デイ"></td><td colspan="30"></td>')
+        self.assertEqual(autorace_local.month_grid_meetings(html,date(2026,11,30),'山陽',update),
+            [{'name':'山陽','grade':'普通','day':'3日目','timeType':'デイ'}])
+
     def test_sanyo_midnight_is_two_days_into_verified_meeting(self):
         rows=autorace_local.month_grid_meetings(
             grid(2026,11),date(2026,11,20),'山陽',update)

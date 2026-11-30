@@ -224,9 +224,51 @@
       }
     },
     "auto": {
-      "status": "error",
-      "items": [],
-      "message": "すべてのオートレース開催日程が取得できません",
+      "status": "ok",
+      "items": [
+        {
+          "name": "山陽",
+          "grade": "普通",
+          "day": "3日目",
+          "timeType": "デイ",
+          "girls": false,
+          "confirmedBy": [
+            "山陽オート公式開催案内",
+            "チャリロト日別"
+          ],
+          "fieldSources": {
+            "grade": "山陽オート公式開催案内",
+            "day": "山陽オート公式開催案内",
+            "timeType": "山陽オート公式開催案内"
+          },
+          "sourceUrls": [
+            "https://sanyoauto.jp/calendar/",
+            "https://sanyoauto.jp/topics/event/202611294314.html",
+            "https://www.chariloto.com/auto/predictions/006/2026-11-30"
+          ]
+        },
+        {
+          "name": "川口",
+          "grade": "普通",
+          "day": "初日",
+          "timeType": "ナイター",
+          "girls": false,
+          "confirmedBy": [
+            "川口オート公式日程",
+            "チャリロト日別"
+          ],
+          "fieldSources": {
+            "grade": "川口オート公式日程",
+            "day": "川口オート公式日程",
+            "timeType": "川口オート公式日程"
+          },
+          "sourceUrls": [
+            "https://www.kawaguchiauto.jp/race-calender/",
+            "https://www.kawaguchiauto.jp/nightrace/",
+            "https://www.chariloto.com/auto/predictions/002/2026-11-30"
+          ]
+        }
+      ],
       "verification": {
         "errors": [
           [
@@ -281,7 +323,34 @@
             "name": "山陽",
             "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261130"
           }
-        ]
+        ],
+        "providers": {
+          "山陽オート公式開催案内": 1,
+          "川口オート公式日程": 1,
+          "チャリロト日別": 2
+        },
+        "crossConfirmed": 2,
+        "singleSource": 0,
+        "gradeCrossConfirmed": 0,
+        "fieldCoverage": {
+          "grade": 2,
+          "day": 2,
+          "timeType": 2,
+          "girlsDetected": 0
+        },
+        "organizerConfirmed": {
+          "山陽オート公式開催案内": [
+            "山陽"
+          ],
+          "川口オート公式日程": [
+            "川口"
+          ]
+        },
+        "officialVerifiedVenues": [
+          "山陽",
+          "川口"
+        ],
+        "note": "2026-11-30 公式開催情報・日別出走表を手動照合。通信ログは前回自動更新時の記録。"
       }
     },
     "soda": {
@@ -415,9 +484,30 @@
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
     },
     "mori": {
-      "status": "error",
+      "status": "ok",
       "items": [],
-      "message": "公式・WINTICKET・オッズパークの日程を確認できません"
+      "item": {
+        "name": "川口",
+        "date": "2026-11-30",
+        "type": "today",
+        "race": 4,
+        "races": [
+          4
+        ],
+        "grade": "普通",
+        "timeType": "ナイター",
+        "startTimes": {
+          "4": "20:05"
+        },
+        "source": "dated-entrant-list",
+        "sourceUrl": "https://www.chariloto.com/auto/predictions/002/2026-11-30",
+        "startSourceUrl": "https://www.kawaguchiauto.jp/nightrace/",
+        "confirmedBy": [
+          "チャリロト",
+          "川口オート公式発走予定"
+        ]
+      },
+      "note": "日別出走表・公式発走予定時刻を照合"
     }
   },
   "finals": {
