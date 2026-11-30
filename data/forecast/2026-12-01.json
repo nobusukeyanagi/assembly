@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "createdAt": "2026-11-30T01:58+09:00",
+  "createdAt": "2026-11-30T17:09+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -200,19 +200,128 @@
       }
     },
     "auto": {
-      "status": "error",
-      "items": [],
-      "message": "すべてのオートレース開催日程が取得できません",
+      "status": "partial",
+      "items": [
+        {
+          "name": "山陽",
+          "girls": false,
+          "confirmedBy": [
+            "山陽オート公式日程",
+            "チャリロト日別"
+          ],
+          "grade": "普通",
+          "day": null,
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "山陽オート公式日程",
+            "timeType": "山陽オート公式日程"
+          }
+        },
+        {
+          "name": "川口",
+          "girls": false,
+          "confirmedBy": [
+            "川口オート公式日程"
+          ],
+          "grade": "普通",
+          "day": "2日目",
+          "timeType": "ナイター",
+          "fieldSources": {
+            "grade": "川口オート公式日程",
+            "day": "川口オート公式日程",
+            "timeType": "川口オート公式日程"
+          }
+        }
+      ],
       "verification": {
+        "providers": {
+          "川口オート公式日程": 1,
+          "山陽オート公式日程": 1,
+          "チャリロト日別": 1
+        },
+        "crossConfirmed": 1,
+        "singleSource": 1,
+        "gradeCrossConfirmed": 0,
+        "fieldCoverage": {
+          "grade": 2,
+          "day": 1,
+          "timeType": 2,
+          "girlsDetected": 0
+        },
+        "priorityPolicy": {
+          "grade": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "day": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "timeType": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "girls": [
+            "AUTORACE.JP出走表",
+            "オッズパーク日別",
+            "WINTICKET指定月"
+          ]
+        },
+        "conflicts": [],
+        "ignoredFields": [],
         "errors": [
           [
             "WINTICKET指定月",
             "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
-          ],
-          [
-            "川口オート公式日程",
-            "川口の重複開催について昼・夜2開催を区別できません"
           ]
+        ],
+        "officialConfirmed": [],
+        "officialConfirmedCount": 0,
+        "organizerConfirmed": {
+          "川口オート公式日程": [
+            "川口"
+          ],
+          "山陽オート公式日程": [
+            "山陽"
+          ]
+        },
+        "ambiguousTwoMeetings": [],
+        "officialVerifiedVenues": [
+          "川口",
+          "山陽"
         ],
         "unconfirmedOfficial": [
           {
@@ -256,6 +365,24 @@
           {
             "name": "山陽",
             "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261201"
+          }
+        ],
+        "unconfirmedChariloto": [
+          {
+            "name": "川口",
+            "reason": "チャリロトの対象日に実際の出走表を確認できません"
+          },
+          {
+            "name": "伊勢崎",
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2026-12-01"
+          },
+          {
+            "name": "浜松",
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/004/2026-12-01"
+          },
+          {
+            "name": "飯塚",
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2026-12-01"
           }
         ]
       }
