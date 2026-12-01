@@ -32,6 +32,20 @@ class RecoveryTests(unittest.TestCase):
         state['firstAt']=(self.now-timedelta(hours=2)).isoformat()
         self.assertFalse(recovery.plan(self.data,state,self.now+timedelta(minutes=29))[1])
         self.assertTrue(recovery.plan(self.data,state,self.now+timedelta(minutes=30))[1])
+    def test_provider_count_detects_lost_venue(self):
+        self.data['sections']['auto']['verification']={'providers':{'公式':2}}
+        self.assertIn('情報源の開催場数と表示数が不一致',recovery.defects(self.data,self.target)['auto'])
+
+    def test_do_not_revive_another_final_race_for_same_venue(self):
+        self.data['sections']['keirin']['items'][0].update(grade='G1',day='最終日')
+        card={'sport':'keirin','venue':'立川','race':11,'startTime':'15:00',
+              'riders':[{'number':i,'name':str(i)} for i in range(1,8)]}
+        self.data['finals']['items']=[card]
+        fresh=deepcopy(self.data)
+        fresh['finals']['items'][0]['race']=12
+        out=recovery.keep_confirmed(self.data,fresh,self.target)
+        self.assertEqual([x['race'] for x in out['finals']['items']],[12])
+
     def test_rollover_and_final_missing(self):
         self.assertEqual(set(recovery.defects(self.data,date(2026,12,2))),set(recovery.ALL))
         self.data['sections']['keirin']['items'][0].update(grade='G1',day='最終日')

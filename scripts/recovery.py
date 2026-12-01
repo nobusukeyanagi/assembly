@@ -62,6 +62,9 @@ def defects(snapshot,target):
         elif section.get('status') in ('cached','partial'):
             add(sport,'保存情報または部分取得')
         rows=section.get('items',[])
+        providers=section.get('verification',{}).get('providers',{})
+        if any(type(n) is int and n>len(rows) for n in providers.values()):
+            add(sport,'情報源の開催場数と表示数が不一致')
         for row in rows:
             name=row.get('name') or '場名未確認'
             if not row.get('name'):add(sport,name)
@@ -177,13 +180,23 @@ def keep_confirmed(old,new,target):
         relevant=((saved.get('sport'),saved.get('venue')) in expected and saved.get('feature')!='mori') or (
             saved.get('sport')=='auto' and m.get('type')=='today' and saved.get('venue')==m.get('name') and saved.get('race') in race_numbers(m))
         if not relevant:continue
+        if (saved.get('feature')!='mori' and any(
+            x.get('sport')==saved.get('sport') and x.get('venue')==saved.get('venue')
+            and x.get('feature')!='mori' and x.get('race')!=saved.get('race')
+            for x in current_cards)):continue
         if key not in keys and saved.get('riders'):
             current_cards.append(dict(saved,retainedFromSameDate=True))
             f['status']='partial'
         elif key in keys and not keys[key].get('startTime') and CLOCK.fullmatch(str(saved.get('startTime'))):
             keys[key]['startTime']=saved['startTime']
             keys[key]['retainedStartFromSameDate']=True
-    if isinstance(f.get('verification'),dict):f['verification']['confirmedRaces']=len(current_cards)
+    if current_cards:
+        priority=lambda x:0 if x.get('sport')=='keirin' else 2 if x.get('feature')=='mori' else 1 if x.get('sport')=='auto' else 3
+        current_cards.sort(key=lambda x:(priority(x),x.get('startTime') or '99:99',x.get('venue',''),x.get('race',0)))
+    if isinstance(f.get('verification'),dict):
+        f['verification'].update(confirmedRaces=len(current_cards),
+            moriRaces=sum(x.get('feature')=='mori' for x in current_cards),
+            sodaRaces=sum(x.get('sport')=='soda' for x in current_cards))
     return merged
 
 
@@ -225,8 +238,8 @@ def main():
     args=parser.parse_args()
     now=datetime.now(TZ)
     if args.action=='gate':
-        gaps,due=plan(read(args.root/'data'/'today.json'),read(args.root/'data'/'recovery-state.json'),now)
-        print('run='+('true' if due or args.normal else 'false'))
+        due=True if args.normal else plan(read(args.root/'data'/'today.json'),read(args.root/'data'/'recovery-state.json'),now)[1]
+        print('run='+('true' if due else 'false'))
         print('retry='+('false' if args.normal else 'true'))
     else:run(args.root,now)
 

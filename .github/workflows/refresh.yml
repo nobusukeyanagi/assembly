@@ -58,11 +58,11 @@ concurrency:
   group: assembly-pages
   cancel-in-progress: false
 jobs:
-  refresh:
+  check:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      retry: ${{ steps.gate.outputs.retry }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -76,16 +76,23 @@ jobs:
           else
             python3 scripts/recovery.py gate --normal >> "$GITHUB_OUTPUT"
           fi
+  refresh:
+    needs: check
+    if: ${{ needs.check.outputs.run == 'true' }}
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
       - name: Python 3.12
-        if: ${{ steps.gate.outputs.run == 'true' }}
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install dependencies
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: pip install --disable-pip-version-check -r requirements.txt
       - name: Enable optional public official assignment search
-        if: ${{ steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         timeout-minutes: 2
         run: |
@@ -96,31 +103,29 @@ jobs:
             echo "::warning::Chrome unavailable; ordinary assignment collectors remain enabled"
           fi
       - name: Check JavaScript syntax
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           node --check app.js
           node --check holidays.js
           python -m py_compile scripts/update.py scripts/meeting_order.py scripts/mori_racecards.py scripts/verified_sources.py scripts/autorace_official.py scripts/autorace_local.py scripts/autorace_sessions.py scripts/autorace_verified_calendar.py scripts/schedule_enrichment.py scripts/history_cache.py scripts/forecast.py scripts/finals.py scripts/recovery.py
       - name: Unit tests
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           python -m unittest discover -s tests -v
           node tests/test_holidays.cjs
           node tests/test_layout.cjs
           node tests/test_final_board.cjs
       - name: Prefer today's display on the daily schedule
-        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' && github.event.schedule == '10 16 * * *') }}
+        if: ${{ (github.event_name == 'schedule' && github.event.schedule == '10 16 * * *') }}
         run: python scripts/display_mode.py set --mode 当日
 
       - name: Select the public display mode
-        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'workflow_dispatch') }}
+        if: ${{ (github.event_name == 'workflow_dispatch') }}
         env:
           DISPLAY_MODE: ${{ inputs.mode }}
           DISPLAY_DATE: ${{ inputs.date }}
         run: python scripts/display_mode.py set --mode "$DISPLAY_MODE" --date "$DISPLAY_DATE"
 
       - name: Gather the selected date from public schedules
-        if: ${{ steps.gate.outputs.run == 'true' && (steps.gate.outputs.retry != 'true') }}
+        if: ${{ (needs.check.outputs.retry != 'true') }}
         run: |
           SELECTED_DATE=$(python -c 'import json; from pathlib import Path; x=json.loads(Path("data/display.json").read_text()); print(x["date"] if x.get("mode")=="selected" else "")')
           if [ -n "$SELECTED_DATE" ]; then
@@ -128,23 +133,41 @@ jobs:
           fi
 
       - name: Gather today's information
-        if: ${{ steps.gate.outputs.run == 'true' && (steps.gate.outputs.retry != 'true') }}
+        if: ${{ (needs.check.outputs.retry != 'true') }}
         run: python scripts/update.py
 
       - name: Repair incomplete current-day information
-        if: ${{ steps.gate.outputs.run == 'true' && (steps.gate.outputs.retry == 'true') }}
+        if: ${{ (needs.check.outputs.retry == 'true') }}
         run: python scripts/recovery.py run
 
       - name: Pre-check tomorrow's verified race schedule
-        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *')) }}
+        if: ${{ (github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *')) }}
         run: python scripts/forecast.py
 
+      - name: Report current completeness
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          from datetime import date
+          import os
+          sys.path.insert(0,'scripts')
+          import recovery
+          data=recovery.read(Path('data/today.json'))
+          gaps=recovery.defects(data,date.fromisoformat(data['date']))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('## 自動再取得の欠損判定\n\n')
+              if not gaps:f.write('欠損なし\n')
+              for section,reasons in gaps.items():
+                  for reason in reasons:
+                      f.write(f'- {section}: {reason}\n')
+                      print(f'::warning::表示情報未確認 {section}: {reason}')
+          PY
+
       - name: Retain verified daily history for future historical dates
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: python scripts/history_cache.py --input data/today.json
 
       - name: Retain source health history and report degraded collection
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           python - <<'PY'
           import json
@@ -184,11 +207,9 @@ jobs:
           PY
 
       - name: Validate the configured public display
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: python scripts/display_mode.py check
 
       - name: Report independent source verification
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           python - <<'PY'
           import json
@@ -300,7 +321,6 @@ jobs:
       # A source-code push also refreshes live data; persist its verified
       # results so the next run can reuse the same-date snapshot.
       - name: Save snapshots and mode in repository
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -319,7 +339,6 @@ jobs:
             done
           fi
       - name: Prepare static site
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: |
           mkdir -p dist/data
           cp index.html app.js holidays.js styles.css .nojekyll dist/
@@ -331,18 +350,14 @@ jobs:
           done
       # One-time prerequisite: Settings > Pages > Source = GitHub Actions
       - name: Configure Pages
-        if: ${{ steps.gate.outputs.run == 'true' }}
         uses: actions/configure-pages@v6
       - name: Upload Pages artifact
-        if: ${{ steps.gate.outputs.run == 'true' }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       # The artifact upload API can return before Pages can discover its metadata.
       - name: Allow Pages artifact metadata to propagate
-        if: ${{ steps.gate.outputs.run == 'true' }}
         run: sleep 10
       - name: Deploy to GitHub Pages
-        if: ${{ steps.gate.outputs.run == 'true' }}
         id: deployment
         uses: actions/deploy-pages@v5
