@@ -46,6 +46,27 @@ class OfficialHostCalendarTests(unittest.TestCase):
         self.assertEqual(autorace_local.month_grid_meetings(html,date(2026,11,30),'山陽',update),
             [{'name':'山陽','grade':'普通','day':'3日目','timeType':'デイ'}])
 
+    def test_cross_month_final_day_and_initial_day(self):
+        def table(year,month,events):
+            days=calendar.monthrange(year,month)[1]
+            numbers=''.join(f'<th>{i}</th>' for i in range(1,days+1))
+            return f'<h2>{year}年{month}月</h2><table><tr><th>日程</th>{numbers}</tr><tr><th>本場開催</th>{events}</tr></table>'
+        event='山陽本場開催<img alt="普通"><img alt="デイ">'
+        night='山陽ミッドナイト<img alt="普通"><img alt="MN">'
+        html='<title>山陽オート公式 開催日程</title>'+table(2026,11,'<td colspan="27"></td><td colspan="3">'+event+'</td>')+table(2026,12,'<td>'+event+'</td><td colspan="30"></td>')
+        for d,day in [(date(2026,11,28),'初日'),(date(2026,11,30),'3日目'),(date(2026,12,1),'最終日')]:
+            with self.subTest(d=d):
+                self.assertEqual(autorace_local.month_grid_meetings(html,d,'山陽',update),
+                     [{'name':'山陽','grade':'普通','day':day,'timeType':'デイ'}])
+        # A different night event cannot inherit the daytime meeting's start.
+        other=html.replace('<td>'+event+'</td>','<td colspan="3">'+night+'</td>').replace('colspan="30"','colspan="28"')
+        self.assertEqual(autorace_local.month_grid_meetings(other,date(2026,12,1),'山陽',update)[0]['day'],'初日')
+        self.assertEqual(autorace_local.month_grid_meetings(other,date(2026,11,30),'山陽',update)[0]['day'],'最終日')
+        # Same mechanism across the year boundary, not a hardcoded date.
+        year='<title>山陽オート公式 開催日程</title>'+table(2026,12,'<td colspan="29"></td><td colspan="2">'+night+'</td>')+table(2027,1,'<td colspan="2">'+night+'</td><td colspan="29"></td>')
+        self.assertEqual(autorace_local.month_grid_meetings(year,date(2027,1,1),'山陽',update)[0]['day'],'3日目')
+        self.assertEqual(autorace_local.month_grid_meetings(year,date(2027,1,2),'山陽',update)[0]['day'],'最終日')
+
     def test_sanyo_midnight_is_two_days_into_verified_meeting(self):
         rows=autorace_local.month_grid_meetings(
             grid(2026,11),date(2026,11,20),'山陽',update)

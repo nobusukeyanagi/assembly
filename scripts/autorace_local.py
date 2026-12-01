@@ -66,19 +66,9 @@ def _date_header_valid(table, selected):
     return False
 
 
-def month_grid_meetings(html, selected, venue, u):
-    """Read year-qualified organizer tables; do not use 場外発売 rows.
-
-    Both organizer pages have monthly date columns and a 本場開催 row.
-    Colspans are dates, not event counts. A calendar that presents a race
-    without a readable day-number row is deliberately not used.
-    """
-    soup = BeautifulSoup(html, 'html.parser')
-    title = clean(soup.title.get_text(' ', strip=True)) if soup.title else ''
-    if venue not in title or '開催日程' not in clean(soup.get_text(' ', strip=True)):
-        raise ValueError(venue + '公式開催カレンダーの見出しがありません')
+def _month_tables(soup, selected, venue):
+    """Locate only the independently year/month-qualified host calendar."""
     target = re.compile(rf'(?<!\d){selected.year}\s*年\s*{selected.month}\s*月(?!\d)')
-    matched = []
     tables = []
     for heading in soup.find_all(['h2', 'h3', 'h4', 'caption']):
         if not target.search(clean(heading.get_text(' ', strip=True))):
@@ -107,44 +97,92 @@ def month_grid_meetings(html, selected, venue, u):
         if len(labels)==len(grids) and labels==sorted(labels) and (selected.year,selected.month) in labels:
             candidate=grids[labels.index((selected.year,selected.month))]
             if _date_header_valid(candidate,selected):tables=[candidate]
-    for table in tables:
-        cells = _event_row(table)
-        col = 1
-        for cell in cells:
-            try:
-                span = max(1, int(cell.get('colspan', 1)))
-            except (ValueError, TypeError):
-                span = 1
-            first, last = col, col + span - 1
-            col += span
-            if not first <= selected.day <= last:
-                continue
-            # Accessible image alt text also carries the official grade/slot.
-            label = clean(cell.get_text(' ', strip=True))
-            for img in cell.find_all('img'):
-                label += ' ' + clean(img.get('alt'))
-            if not label or any(x in label for x in ('場外発売', '発売所')):
-                continue
-            gr = grade_from_event(label, u)
-            slot = slot_from_event(label, u)
-            if not gr and not slot:
-                continue
-            # When an event began in the prior month, its true day number
-            # cannot be reconstructed from the current month's grid alone.
-            day = None
-            if span > 1 and (first > 1 or selected.day == 1):
-                if first > 1:
-                    start = date(selected.year, selected.month, first)
-                    end = date(selected.year, selected.month, min(last, calendar.monthrange(selected.year, selected.month)[1]))
-                    day = u.day_label(selected, start, end) if last < calendar.monthrange(selected.year, selected.month)[1] or selected.day < last else str((selected-start).days+1)+'日目'
-            matched.append({'name': venue, 'grade': gr, 'day': day,
-                            'timeType': slot})
-    if len(matched) > 1:
-        distinct = {(x['grade'], x['day'], x['timeType']) for x in matched}
-        if len(distinct) > 1:
-            raise ValueError(venue + '公式カレンダーに対象日の開催が重複')
-        return matched[:1]
-    return matched
+    return tables
+
+
+def _grid_cells(table, selected, u):
+    """Map the actual colspan cells to dates, preserving event identity."""
+    col=1
+    events=[]
+    for cell in _event_row(table):
+        try:
+            span=int(cell.get('colspan',1))
+            if span<1:raise ValueError()
+        except (ValueError,TypeError):
+            raise ValueError('公式カレンダーの開催日列が不正')
+        first,last=col,col+span-1
+        col+=span
+        label=clean(cell.get_text(' ',strip=True))
+        for img in cell.find_all('img'):
+            label+=' '+clean(img.get('alt'))
+        grade=grade_from_event(label,u)
+        slot=slot_from_event(label,u)
+        event=None
+        if label and not any(x in label for x in ('場外発売','発売所')) and (grade or slot):
+            # Match the entire normalized event label and its explicit
+            # attributes, never only a generic grade or a time category.
+            event=(''.join(label.split()),grade,slot)
+        events.append((first,last,event))
+    if col-1!=calendar.monthrange(selected.year,selected.month)[1]:
+        raise ValueError('公式カレンダーの本場開催の日数が不一致')
+    return events
+
+
+def _adjacent_cells(soup, month, venue, u):
+    tables=_month_tables(soup,month,venue)
+    if len(tables)!=1:return None
+    return _grid_cells(tables[0],month,u)
+
+
+def month_grid_meetings(html, selected, venue, u):
+    """Read official host calendars across month and year boundaries.
+
+    A matching event at adjacent month edges is a continuous meeting.
+    If an adjacent month is unavailable, leave the affected boundary
+    unknown rather than inventing an initial or final day.
+    """
+    soup=BeautifulSoup(html,'html.parser')
+    title=clean(soup.title.get_text(' ',strip=True)) if soup.title else ''
+    if venue not in title or '開催日程' not in clean(soup.get_text(' ',strip=True)):
+        raise ValueError(venue+'公式開催カレンダーの見出しがありません')
+    month=selected.replace(day=1)
+    days=calendar.monthrange(selected.year,selected.month)[1]
+    matched=[]
+    for table in _month_tables(soup,selected,venue):
+        for first,last,event in _grid_cells(table,selected,u):
+            if not event or not first<=selected.day<=last:continue
+            start=selected.replace(day=first)
+            end=selected.replace(day=last)
+            # A month-edge cell may be just a fragment of a multi-day
+            # meeting. Check the neighboring month before assigning days.
+            if first==1:
+                previous=month-timedelta(days=1)
+                cells=_adjacent_cells(soup,previous,venue,u)
+                if cells is None:
+                    start=None
+                elif cells[-1][2]==event:
+                    pfirst,_,_=cells[-1]
+                    start=previous.replace(day=pfirst) if pfirst>1 else None
+            if last==days:
+                following=end+timedelta(days=1)
+                cells=_adjacent_cells(soup,following,venue,u)
+                if cells is None:
+                    end=None
+                elif cells[0][2]==event:
+                    _,nlast,_=cells[0]
+                    end=following.replace(day=nlast) if nlast<calendar.monthrange(following.year,following.month)[1] else None
+            day=None
+            if end==selected and start!=selected:
+                day='最終日'
+            elif start is not None:
+                day=u.day_label(selected,start,end) if end is not None else (
+                    '初日' if selected==start else str((selected-start).days+1)+'日目')
+            matched.append({'name':venue,'grade':event[1],'day':day,'timeType':event[2]})
+    if len(matched)>1:
+        distinct={(x['grade'],x['day'],x['timeType']) for x in matched}
+        if len(distinct)>1:
+            raise ValueError(venue+'公式カレンダーに対象日の開催が重複')
+    return matched[:1]
 
 
 def homepage_meetings(html, selected, venue, u):

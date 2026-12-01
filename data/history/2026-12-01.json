@@ -267,7 +267,7 @@
       }
     },
     "auto": {
-      "status": "partial",
+      "status": "ok",
       "items": [
         {
           "name": "山陽",
@@ -277,12 +277,17 @@
             "チャリロト日別"
           ],
           "grade": "普通",
-          "day": null,
+          "day": "最終日",
           "timeType": "デイ",
           "fieldSources": {
             "grade": "山陽オート公式日程",
-            "timeType": "山陽オート公式日程"
-          }
+            "timeType": "山陽オート公式日程",
+            "day": "山陽オート公式日程"
+          },
+          "sourceUrls": [
+            "https://sanyoauto.jp/calendar/",
+            "https://sanyoauto.jp/topics/event/202611304314.html"
+          ]
         },
         {
           "name": "川口",
@@ -312,7 +317,7 @@
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 2,
-          "day": 1,
+          "day": 2,
           "timeType": 2,
           "girlsDetected": 0
         },
@@ -448,7 +453,8 @@
             "name": "飯塚",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2026-12-01"
           }
-        ]
+        ],
+        "note": "山陽の開催期間を公式開催案内（11月28日～12月1日）で照合し、最終日を補完。"
       }
     },
     "soda": {
