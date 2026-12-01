@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "updatedAt": "2026-12-01T06:19+09:00",
+  "updatedAt": "2026-12-01T09:13+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -33,19 +33,21 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
+            "KEIRIN.JP",
             "KEIRIN.JPモーニング日程"
           ],
           "grade": "F2",
           "day": "初日",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN.JPモーニング日程",
-            "girls": "KEIRIN HEX"
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
           }
         },
         {
@@ -54,19 +56,21 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
+            "KEIRIN.JP",
             "KEIRIN.JPモーニング日程"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN.JPモーニング日程",
-            "girls": "KEIRIN HEX"
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
           }
         },
         {
@@ -74,15 +78,16 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "grade": "F1",
           "day": "初日",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN HEX"
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP"
           }
         },
         {
@@ -90,16 +95,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "最終日",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         },
         {
@@ -107,27 +111,11 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
-          ],
-          "grade": "F1",
-          "day": "初日",
-          "timeType": "ナイター",
-          "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN HEX"
-          }
-        },
-        {
-          "name": "奈良",
-          "girls": false,
-          "confirmedBy": [
-            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP"
           ],
           "grade": "F1",
-          "day": "最終日",
+          "day": "初日",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -136,15 +124,15 @@
           }
         },
         {
-          "name": "岐阜",
+          "name": "奈良",
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX"
           ],
-          "grade": "F2",
-          "day": "2日目",
-          "timeType": "ミッドナイト",
+          "grade": "F1",
+          "day": "最終日",
+          "timeType": "ナイター",
           "fieldSources": {
             "grade": "楽天Kドリームス",
             "day": "楽天Kドリームス",
@@ -152,23 +140,42 @@
           }
         },
         {
+          "name": "岐阜",
+          "girls": false,
+          "confirmedBy": [
+            "楽天Kドリームス",
+            "KEIRIN HEX",
+            "KEIRIN.JP"
+          ],
+          "grade": "F2",
+          "day": "2日目",
+          "timeType": "ミッドナイト",
+          "fieldSources": {
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP"
+          }
+        },
+        {
           "name": "広島",
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN HEX",
-            "girls": "KEIRIN HEX"
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
           }
         },
         {
@@ -176,19 +183,21 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "KEIRIN.JP"
           ],
           "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス",
-            "timeType": "KEIRIN HEX",
-            "girls": "KEIRIN HEX"
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
           }
         }
       ],
@@ -196,7 +205,7 @@
         "providers": {
           "楽天Kドリームス": 9,
           "KEIRIN HEX": 9,
-          "KEIRIN.JP": 2,
+          "KEIRIN.JP": 7,
           "KEIRIN.JPモーニング日程": 2
         },
         "crossConfirmed": 9,
@@ -242,7 +251,7 @@
             "name": "玉野",
             "field": "day",
             "primary": "最終日",
-            "selectedSource": "KEIRIN.JP",
+            "selectedSource": "楽天Kドリームス",
             "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
@@ -251,7 +260,7 @@
             "name": "奈良",
             "field": "day",
             "primary": "最終日",
-            "selectedSource": "KEIRIN.JP",
+            "selectedSource": "楽天Kドリームス",
             "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
@@ -281,13 +290,9 @@
           "timeType": "デイ",
           "fieldSources": {
             "grade": "山陽オート公式日程",
-            "timeType": "山陽オート公式日程",
-            "day": "山陽オート公式日程"
-          },
-          "sourceUrls": [
-            "https://sanyoauto.jp/calendar/",
-            "https://sanyoauto.jp/topics/event/202611304314.html"
-          ]
+            "day": "山陽オート公式日程",
+            "timeType": "山陽オート公式日程"
+          }
         },
         {
           "name": "川口",
@@ -453,8 +458,7 @@
             "name": "飯塚",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2026-12-01"
           }
-        ],
-        "note": "山陽の開催期間を公式開催案内（11月28日～12月1日）で照合し、最終日を補完。"
+        ]
       }
     },
     "soda": {
