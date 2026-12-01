@@ -836,15 +836,25 @@ def ok(items=None,item=None,note=None):
 def bad(error):
     return {'status':'error','items':[],'message':str(error)[:150]}
 
-def collect(today,s,previous=None):
+def collect(today,s,previous=None,only=None):
     out={'date':today.isoformat(),'updatedAt':datetime.now(TZ).isoformat(timespec='minutes'),'sources':SOURCES,'sections':{}}
     sections=out['sections']
     # Each sport is verified against independent, date-specific providers.
     # Missing providers do not erase a date-confirmed meeting from another site.
     active=sys.modules[__name__]
-    sections['keirin']=verified_sources.keirin(s,today,previous,active)
-    sections['auto']=verified_sources.auto(s,today,previous,active)
-    sections['soda']=verified_sources.soda(s,today,previous,active)
+    if only is not None and isinstance(previous,dict) and previous.get('date')==today.isoformat():
+        from copy import deepcopy
+        sections.update(deepcopy(previous.get('sections',{})))
+    for category,collector in (('keirin',verified_sources.keirin),('auto',verified_sources.auto),('soda',verified_sources.soda)):
+        if only is None or category in only or category not in sections:
+            try:
+                sections[category]=collector(s,today,previous,active)
+            except Exception as exc:
+                log.exception('%s 取得処理失敗',category)
+                sections[category]=verified_sources.cached_section(previous,today,category) or bad(exc)
+    if only is not None and 'mori' not in only and 'mori' in sections:
+        out['finals']=finals.collect(s,today,sections,active,previous)
+        return out
     if today<datetime.now(TZ).date():
         sections['mori']=collect_past_mori(s,today)
         # Historical rider results can inherit same-day grade/slot only from a
