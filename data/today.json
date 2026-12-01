@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "updatedAt": "2026-12-01T09:13+09:00",
+  "updatedAt": "2026-12-01T14:17+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -34,14 +34,16 @@
             "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
-            "KEIRIN.JPモーニング日程"
+            "KEIRIN.JPモーニング日程",
+            "CTC開催日程"
           ],
           "grade": "F2",
           "day": "初日",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -57,14 +59,16 @@
             "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
-            "KEIRIN.JPモーニング日程"
+            "KEIRIN.JPモーニング日程",
+            "CTC開催日程"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -79,7 +83,8 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "grade": "F1",
           "day": "初日",
@@ -95,7 +100,8 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "CTC開催日程"
           ],
           "grade": "F1",
           "day": "最終日",
@@ -112,7 +118,8 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "grade": "F1",
           "day": "初日",
@@ -128,7 +135,8 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX"
+            "KEIRIN HEX",
+            "CTC開催日程"
           ],
           "grade": "F1",
           "day": "最終日",
@@ -136,7 +144,7 @@
           "fieldSources": {
             "grade": "楽天Kドリームス",
             "day": "楽天Kドリームス",
-            "timeType": "KEIRIN HEX"
+            "timeType": "CTC開催日程"
           }
         },
         {
@@ -145,7 +153,8 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "grade": "F2",
           "day": "2日目",
@@ -162,14 +171,16 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -184,14 +195,16 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
-            "KEIRIN.JP"
+            "KEIRIN.JP",
+            "CTC開催日程"
           ],
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -206,7 +219,8 @@
           "楽天Kドリームス": 9,
           "KEIRIN HEX": 9,
           "KEIRIN.JP": 7,
-          "KEIRIN.JPモーニング日程": 2
+          "KEIRIN.JPモーニング日程": 2,
+          "CTC開催日程": 9
         },
         "crossConfirmed": 9,
         "singleSource": 0,
@@ -267,12 +281,7 @@
           }
         ],
         "ignoredFields": [],
-        "errors": [
-          [
-            "CTC開催日程",
-            "403 Client Error: Forbidden for url: https://ctc.gr.jp/schedule/"
-          ]
-        ]
+        "errors": []
       }
     },
     "auto": {
@@ -734,11 +743,9 @@
       "reasons": {}
     },
     "ctc.gr.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
     },
     "keirin.jp": {
       "ok": 2,
