@@ -114,11 +114,11 @@ jobs:
           node tests/test_layout.cjs
           node tests/test_final_board.cjs
       - name: Prefer today's display on the daily schedule
-        if: ${{ (github.event_name == 'schedule' && github.event.schedule == '10 16 * * *') }}
+        if: ${{ github.event_name == 'schedule' && github.event.schedule == '10 16 * * *' }}
         run: python scripts/display_mode.py set --mode 当日
 
       - name: Select the public display mode
-        if: ${{ (github.event_name == 'workflow_dispatch') }}
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           DISPLAY_MODE: ${{ inputs.mode }}
           DISPLAY_DATE: ${{ inputs.date }}
@@ -141,7 +141,7 @@ jobs:
         run: python scripts/recovery.py run
 
       - name: Pre-check tomorrow's verified race schedule
-        if: ${{ (github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *')) }}
+        if: ${{ github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *') }}
         run: python scripts/forecast.py
 
       - name: Report current completeness
