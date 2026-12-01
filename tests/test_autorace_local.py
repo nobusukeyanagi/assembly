@@ -67,6 +67,15 @@ class OfficialHostCalendarTests(unittest.TestCase):
         self.assertEqual(autorace_local.month_grid_meetings(year,date(2027,1,1),'山陽',update)[0]['day'],'3日目')
         self.assertEqual(autorace_local.month_grid_meetings(year,date(2027,1,2),'山陽',update)[0]['day'],'最終日')
 
+    def test_single_month_first_day_without_previous_is_not_guessed(self):
+        numbers=''.join(f'<th>{i}</th>' for i in range(1,32))
+        html=('<title>山陽オート公式 開催日程</title><h2>2026年12月</h2>'
+              '<table><tr><th>日程</th>'+numbers+'</tr><tr><th>本場開催</th>'
+              '<td>山陽本場開催<img alt="普通"><img alt="デイ"></td>'
+              '<td colspan="30"></td></tr></table>')
+        self.assertIsNone(autorace_local.month_grid_meetings(
+            html,date(2026,12,1),'山陽',update)[0]['day'])
+
     def test_sanyo_midnight_is_two_days_into_verified_meeting(self):
         rows=autorace_local.month_grid_meetings(
             grid(2026,11),date(2026,11,20),'山陽',update)

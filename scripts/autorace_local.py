@@ -172,7 +172,7 @@ def month_grid_meetings(html, selected, venue, u):
                     _,nlast,_=cells[0]
                     end=following.replace(day=nlast) if nlast<calendar.monthrange(following.year,following.month)[1] else None
             day=None
-            if end==selected and start!=selected:
+            if end==selected and ((start is not None and start<selected) or first<selected.day):
                 day='最終日'
             elif start is not None:
                 day=u.day_label(selected,start,end) if end is not None else (
