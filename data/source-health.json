@@ -4736,5 +4736,139 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-02",
+    "updatedAt": "2026-12-02T07:35+09:00",
+    "network": {
+      "www.winticket.jp": {
+        "ok": 0,
+        "error": 1,
+        "reasons": {
+          "403": 1
+        }
+      },
+      "autorace.jp": {
+        "ok": 6,
+        "error": 0,
+        "reasons": {}
+      },
+      "www.kawaguchiauto.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
+      },
+      "www.isesaki-auto.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
+      },
+      "www.iizuka-auto.jp": {
+        "ok": 2,
+        "error": 0,
+        "reasons": {}
+      },
+      "www.hamamatsuauto.jp": {
+        "ok": 2,
+        "error": 0,
+        "reasons": {}
+      },
+      "sanyoauto.jp": {
+        "ok": 2,
+        "error": 0,
+        "reasons": {}
+      },
+      "sp.oddspark.com": {
+        "ok": 0,
+        "error": 5,
+        "reasons": {
+          "403": 5
+        }
+      },
+      "www.chariloto.com": {
+        "ok": 2,
+        "error": 3,
+        "reasons": {
+          "404": 3
+        }
+      },
+      "autorace.tokyo-sports.co.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
+      }
+    },
+    "sections": {
+      "keirin": {
+        "status": "ok",
+        "providers": {
+          "楽天Kドリームス": 8,
+          "KEIRIN HEX": 8,
+          "KEIRIN.JP": 8,
+          "KEIRIN.JPモーニング日程": 2,
+          "CTC開催日程": 8
+        },
+        "errors": [],
+        "crossConfirmed": 8
+      },
+      "auto": {
+        "status": "ok",
+        "providers": {
+          "AUTORACE.JP年間グレード日程": 1,
+          "川口オート公式日程": 1,
+          "伊勢崎オート公式日程": 1,
+          "チャリロト日別": 2
+        },
+        "errors": [
+          [
+            "WINTICKET指定月",
+            "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
+          ]
+        ],
+        "crossConfirmed": 2
+      },
+      "soda": {
+        "status": "ok",
+        "providers": {
+          "BOAT RACE公式": 8,
+          "きょうの競艇": 8,
+          "BOAT RACE公式G3日程": 1
+        },
+        "errors": [
+          [
+            "ボートレースサーチ開催一覧",
+            "開催場数の不一致"
+          ]
+        ],
+        "crossConfirmed": 8
+      },
+      "mori": {
+        "status": "ok",
+        "providers": {},
+        "errors": [],
+        "crossConfirmed": 0
+      }
+    },
+    "finals": {
+      "verification": {
+        "targetDate": "2026-12-02",
+        "eligibleMeetings": 0,
+        "confirmedRaces": 1,
+        "moriRaces": 1,
+        "sodaRaces": 0,
+        "errors": []
+      },
+      "sources": [
+        {
+          "sport": "auto",
+          "venue": "川口",
+          "race": 7,
+          "source": "https://autorace.tokyo-sports.co.jp/list/race/20261202027",
+          "confirmedBy": [],
+          "errors": [],
+          "cached": false
+        }
+      ]
+    }
   }
 ]
