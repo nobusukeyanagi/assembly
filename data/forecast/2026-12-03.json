@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "createdAt": "2026-12-02T01:02+09:00",
+  "createdAt": "2026-12-02T14:44+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -415,7 +415,7 @@
       }
     },
     "soda": {
-      "status": "ok",
+      "status": "cached",
       "items": [
         {
           "name": "びわこ",
@@ -584,7 +584,8 @@
           ]
         ]
       },
-      "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
+      "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。",
+      "recoveredFromArchive": true
     }
   }
 }
