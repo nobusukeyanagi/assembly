@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "createdAt": "2026-12-03T06:32+09:00",
+  "createdAt": "2026-12-03T19:13+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -203,14 +203,15 @@
       }
     },
     "auto": {
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "name": "伊勢崎",
           "girls": false,
           "confirmedBy": [
             "AUTORACE.JP年間グレード日程",
-            "伊勢崎オート公式日程"
+            "伊勢崎オート公式日程",
+            "チャリロト日別"
           ],
           "grade": "G2",
           "day": "3日目",
@@ -219,15 +220,27 @@
             "grade": "AUTORACE.JP年間グレード日程",
             "day": "AUTORACE.JP年間グレード日程"
           }
+        },
+        {
+          "name": "飯塚",
+          "girls": false,
+          "confirmedBy": [
+            "チャリロト日別"
+          ],
+          "grade": null,
+          "day": null,
+          "timeType": null,
+          "fieldSources": {}
         }
       ],
       "verification": {
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
-          "伊勢崎オート公式日程": 1
+          "伊勢崎オート公式日程": 1,
+          "チャリロト日別": 2
         },
         "crossConfirmed": 1,
-        "singleSource": 0,
+        "singleSource": 1,
         "gradeCrossConfirmed": 1,
         "fieldCoverage": {
           "grade": 1,
@@ -369,16 +382,8 @@
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/002/2026-12-04"
           },
           {
-            "name": "伊勢崎",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
-          },
-          {
             "name": "浜松",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/004/2026-12-04"
-          },
-          {
-            "name": "飯塚",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
           },
           {
             "name": "山陽",
