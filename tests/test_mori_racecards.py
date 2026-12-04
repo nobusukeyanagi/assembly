@@ -50,6 +50,18 @@ def night_page(day=date(2026,11,24),times=None):
 
 
 class MoriDatedRaces(unittest.TestCase):
+    def test_profile_assignments_explicit_future_period(self):
+        html=('<title>森且行選手プロフィール | AUTORACE.JP</title>'
+              '<section><h2>個人別あっせん予定</h2><table>'
+              '<tr><td>2026年12月10日～12月12日</td><td>川口</td></tr>'
+              '</table></section>')
+        rows=mori_racecards.official_profile_assignments(html,date(2026,12,4))
+        self.assertEqual(rows[0]['date'],'2026-12-10')
+        self.assertEqual(rows[0]['name'],'川口')
+        with self.assertRaises(ValueError):
+            mori_racecards.official_profile_assignments(html.replace('森且行','森谷隼人'),date(2026,12,4))
+
+
     def test_presence_requires_real_dated_entrant_table(self):
         target=date(2026,11,24)
         html=prediction_page(mori=False)

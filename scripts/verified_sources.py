@@ -19,6 +19,7 @@ import autorace_official
 import autorace_verified_calendar
 import autorace_local
 import mori_racecards
+import autorace_extra
 
 LOG=logging.getLogger('assembly')
 AUTO_MONTH='https://www.winticket.jp/autorace/schedules/{year}{month:02d}'
@@ -123,9 +124,9 @@ FIELD_SOURCE_PRIORITY={
     'auto':{
         # WINTICKET supplies the comprehensive schedule; when its date
         # disagrees with a verified official racecard, the official facts win.
-        'grade':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
-        'day':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
-        'timeType':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
+        'grade':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式開催案内','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
+        'day':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式開催案内','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
+        'timeType':('AUTORACE.JP年間グレード日程','AUTORACE.JP出走表','川口市公式広報2026年2月','川口オート公式日程','伊勢崎オート公式日程','飯塚オート公式出走表','飯塚オート公式開催案内','飯塚オート公式トップ','浜松オート公式日程','山陽オート公式日程','浜松オート公式当日案内','山陽オート公式当日案内','WINTICKET指定月','オッズパーク日別'),
         'girls':('AUTORACE.JP出走表','オッズパーク日別','WINTICKET指定月'),
     },
     'soda':{
@@ -572,6 +573,16 @@ def auto(s,selected,previous,u):
                     row['name'] for row in iizuka_rows]
         except Exception as exc:
             errors.append(('飯塚オート公式出走表',str(exc)))
+        if not iizuka_rows or any(not r.get('timeType') for r in iizuka_rows):
+            try:
+                for url in autorace_official.iizuka_news_links(
+                    u.fetch(s,autorace_official.IIZUKA_NEWS),selected,u):
+                    rows=autorace_official.iizuka_news_meeting(u.fetch(s,url),selected,u)
+                    if rows:
+                        lists.append(('飯塚オート公式開催案内',rows))
+                        organizer_sources['飯塚オート公式開催案内']=[r['name'] for r in rows]
+                        break
+            except Exception as exc:errors.append(('飯塚オート公式開催案内',str(exc)))
         if not iizuka_rows and selected==datetime.now(ZoneInfo('Asia/Tokyo')).date():
             try:
                 home_rows=autorace_official.iizuka_home_meetings(
@@ -648,6 +659,18 @@ def auto(s,selected,previous,u):
             if item:chariloto.append(item)
             else:missed_chariloto.append({'name':name,'reason':issue})
     if chariloto:lists.append(('チャリロト日別',chariloto))
+
+    # Independent calendar with explicit event start/end and slot.
+    # Consult only if a confirmed venue has missing attributes; never use an
+    # undated or stale page as proof of absence.
+    incomplete={r['name'] for _,rows in lists for r in rows if r.get('name')}
+    complete={name for name in incomplete if all(any(r.get('name')==name and valid_field(field,r.get(field)) for _,rows in lists for r in rows) for field in ('grade','day','timeType'))}
+    if incomplete-complete:
+        try:
+            rows=autorace_extra.schedule_meetings(u.fetch(s,autorace_extra.SCHEDULE),selected,u)
+            rows=[r for r in rows if r['name'] in incomplete-complete]
+            if rows:lists.append(('オートレースラボ開催日程',rows))
+        except Exception as exc:errors.append(('オートレースラボ開催日程',str(exc)))
 
     # Historic primary-source calendar evidence.  The live rolling organizer
     # calendars cannot validate dates many months ago.  Preserve two truly

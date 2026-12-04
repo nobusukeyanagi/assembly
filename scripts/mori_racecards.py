@@ -302,3 +302,53 @@ def browser_official_assignments(selected):
             return official_search_assignments(page.content(),selected)
         finally:
             browser.close()
+
+
+OFFICIAL_PROFILE='https://autorace.jp/race_info/Profile/2529'
+
+def official_profile_assignments(html,selected):
+    soup=BeautifulSoup(html,'html.parser')
+    title=compact(soup.title.get_text(' ',strip=True)) if soup.title else ''
+    if '森且行' not in title and not any('森且行' in compact(h.get_text(' ',strip=True)) for h in soup.find_all(['h1','h2'])):
+        raise ValueError('公式プロフィールの選手名未確認')
+    heading=next((h for h in soup.find_all(['h1','h2','h3','h4','th','div','p','span']) if compact(h.get_text(' ',strip=True))=='個人別あっせん予定'),None)
+    if heading is None:raise ValueError('個人別あっせん予定欄なし')
+    for parent in list(heading.parents)[:5]:
+        text=compact(parent.get_text(' ',strip=True))
+        if len(text)>3500:break
+        text=text.split('個人別あっせん予定',1)[-1]
+        text=re.split(r'メニュー|個人成績|主な獲得タイトル|Menu',text)[0]
+        rows=[]
+        # Dates must include an explicit year, event period and track.
+        rx=r'(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?(?:\([^)]*\))?[～〜~-](?:(20\d{2})[年/-])?(?:(\d{1,2})[月/-])?(\d{1,2})日?(?:\([^)]*\))?'
+        matches=list(re.finditer(rx,text))
+        for i,dm in enumerate(matches):
+            y,mo,d,ey,em,ed=dm.groups()
+            try:
+                first=date(int(y),int(mo),int(d))
+                last=date(int(ey or (int(y)+(bool(em) and int(em)<int(mo)))),int(em or mo),int(ed))
+            except ValueError:continue
+            if last<selected or (first-selected).days>45 or not 0<=(last-first).days<=10:continue
+            label=text[dm.end():matches[i+1].start() if i+1<len(matches) else dm.end()+130]
+            hosts=set(re.findall(r'川口|伊勢崎|浜松|飯塚|山陽',label[:100]))
+            if len(hosts)!=1:continue
+            venue=hosts.pop()
+            rows.append({'date':max(first,selected).isoformat(),'meetingEnd':last.isoformat(),
+                         'name':venue,'type':'today' if first<=selected else 'next',
+                         'source':'official-profile-browser','sourceUrl':OFFICIAL_PROFILE})
+        if rows:return rows
+    raise ValueError('公式プロフィールのあっせん日・開催場未確認')
+
+
+def browser_profile_assignments(selected):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='chrome',headless=True)
+        try:
+            page=browser.new_page(locale='ja-JP',timezone_id='Asia/Tokyo')
+            response=page.goto(OFFICIAL_PROFILE,wait_until='domcontentloaded',timeout=20000)
+            if not response or response.status>=400:raise ValueError('公式プロフィールアクセス不可')
+            page.wait_for_function("""() => document.body.innerText.includes('個人別あっせん予定') && document.body.innerText.includes('森') && document.body.innerText.includes('且行')""",timeout=12000)
+            page.wait_for_timeout(1500)
+            return official_profile_assignments(page.content(),selected)
+        finally:browser.close()

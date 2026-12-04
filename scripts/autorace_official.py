@@ -7,6 +7,7 @@ night meets. Both are keyed by event date, venue and grade.
 from datetime import date, datetime
 import re
 from unicodedata import normalize
+from urllib.parse import urljoin,urlsplit
 from bs4 import BeautifulSoup
 from autorace_sessions import split_kawaguchi
 
@@ -15,6 +16,7 @@ KAWAGUCHI_CALENDAR='https://www.kawaguchiauto.jp/race-calender/'
 ISESAKI_CALENDAR='https://www.isesaki-auto.jp/race/'
 IIZUKA_RACECARDS='https://www.iizuka-auto.jp/dl/'
 IIZUKA_HOME='https://www.iizuka-auto.jp/'
+IIZUKA_NEWS='https://www.iizuka-auto.jp/news/'
 GRADES={'SG','G1','G2','特G1'}
 
 
@@ -189,10 +191,11 @@ def iizuka_racecards(html,selected,u):
     if '飯塚' not in title or '出走表' not in text:
         raise ValueError('飯塚オート公式出走表サービスの見出しがありません')
     period_rx=re.compile(
-        r'(?<!\d)(20\d{2})年(\d{1,2})月(\d{1,2})日\s*'
-        r'[～〜~\-]\s*(?:(20\d{2})年)?(?:(\d{1,2})月)?(\d{1,2})日')
+        r'(?<!\d)(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:\([^)]*\))?\s*'
+        r'[～〜~\-]\s*(?:(20\d{2})\s*年\s*)?(?:(\d{1,2})\s*月\s*)?(\d{1,2})\s*日')
     result=[]
-    for dm in period_rx.finditer(text):
+    periods=list(period_rx.finditer(text))
+    for i,dm in enumerate(periods):
         sy,sm,sd,ey,em,ed=dm.groups()
         try:
             start=date(int(sy),int(sm),int(sd))
@@ -200,22 +203,58 @@ def iizuka_racecards(html,selected,u):
             end=date(int(ey) if ey else int(sy)+int(month<int(sm)),month,int(ed))
         except ValueError:continue
         if not start<=selected<=end:continue
-        # The same official page may advertise PDFs for 場外 races.
-        # Require a positive label that the meeting is held at 飯塚.
-        event=text[dm.end():dm.end()+100]
-        if not re.search(r'飯塚本場開催|本場開催',event):
-            continue
-        label=event.split('（')[0].split('(')[0]
-        gm=re.search(r'(SG|特\s*G(?:III|II|I|[123])|G(?:III|II|I|[123]))',
-                     label,re.I)
-        result.append({
-            'name':'飯塚',
-            'grade':u.autorace_grade(gm.group(1)) if gm else '普通',
-            'day':u.day_label(selected,start,end),
-            'timeType':u.race_time_type(label)})
-    if len(result)>1:
-        raise ValueError('飯塚公式出走表に複数の当日開催情報があります')
+        # Stop at the next date block and at the first explicit host/offsite
+        # marker. Never borrow another event's 本場 marker.
+        event=text[dm.end():periods[i+1].start() if i+1<len(periods) else dm.end()+350]
+        marker=re.search(r'[（(]\s*([^()（）]{0,50}(?:本場開催|場外発売|場外開催))\s*[）)]',event)
+        if not marker or '飯塚本場開催' not in marker.group(1).replace(' ',''):continue
+        label=event[:marker.start()]
+        gm=re.search(r'(SG|特\s*G(?:III|II|I|[123])|G(?:III|II|I|[123]))',label,re.I)
+        row={'name':'飯塚','grade':u.autorace_grade(gm.group(1)) if gm else '普通',
+             'day':u.day_label(selected,start,end),'timeType':u.race_time_type(label)}
+        if row not in result:result.append(row)
+    if len(result)>1:raise ValueError('飯塚公式出走表に複数の当日開催情報があります')
     return result
+
+
+def iizuka_news_links(html,selected,u):
+    """Discover public host event articles from the organizer's news index."""
+    soup=BeautifulSoup(html,'html.parser')
+    found=[]
+    for link in soup.find_all('a',href=True):
+        label=normalize_text(link.get_text(' ',strip=True))
+        if '本場開催' not in label or '開催情報' not in label:continue
+        dm=re.search(r'(\d{1,2})月(\d{1,2})日\s*[～〜~-]\s*(?:(\d{1,2})月)?(\d{1,2})日',label)
+        if not dm:continue
+        sm,sd,em,ed=dm.groups()
+        bounds=u.period(selected,int(sm),int(sd),int(em or sm),int(ed))
+        if not bounds or not bounds[0]<=selected<=bounds[1]:continue
+        url=urljoin(IIZUKA_NEWS,link['href'])
+        loc=urlsplit(url)
+        if loc.scheme=='https' and loc.netloc=='www.iizuka-auto.jp' and re.fullmatch(r'/information/\d+\.html',loc.path) and url not in found:found.append(url)
+    return found[:4]
+
+
+def iizuka_news_meeting(html,selected,u):
+    """Require a dated official 本場 event notice; extract explicit full period."""
+    soup=BeautifulSoup(html,'html.parser')
+    head=next((h for h in soup.find_all(['h1','h2','h3']) if '本場開催' in normalize_text(h.get_text(' ',strip=True)) and '開催情報' in normalize_text(h.get_text(' ',strip=True))),None)
+    if head is None:return []
+    text=normalize_text(soup.get_text(' ',strip=True))
+    match=re.search(r'開催期間\s*[:：]\s*(20\d{2})\s*年\s*(\d{1,2})月\s*(\d{1,2})日(?:\s*\([^)]*\))?\s*[～〜~-]\s*(?:(20\d{2})年)?(?:(\d{1,2})月)?(\d{1,2})日',text)
+    if not match:return []
+    y,mo,d,ey,em,ed=match.groups()
+    try:
+        start=date(int(y),int(mo),int(d));month=int(em or mo)
+        end=date(int(ey or (int(y)+(month<int(mo)))),month,int(ed))
+    except ValueError:return []
+    if not start<=selected<=end or (end-start).days>10:return []
+    heading=normalize_text(head.get_text(' ',strip=True))
+    label=heading+' '+text[text.find(heading):match.start()]
+    gm=re.search(r'(SG|特\s*G(?:III|II|I|[123])|G(?:III|II|I|[123]))',label,re.I)
+    slot=u.race_time_type(label)
+    return [{'name':'飯塚','grade':u.autorace_grade(gm.group(1)) if gm else '普通',
+             'day':u.day_label(selected,start,end),'timeType':slot}]
 
 
 def iizuka_home_meetings(html,selected,u):

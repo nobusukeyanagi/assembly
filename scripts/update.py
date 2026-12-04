@@ -899,6 +899,13 @@ def collect(today,s,previous=None,only=None):
                 candidates.setdefault((candidate['date'],candidate['name']),[]).append(
                     ('official-national-search',candidate))
         except Exception as exc:log.warning('森選手 公式全国あっせん検索: %s',exc)
+        if not any(iso>today.isoformat() for iso,venue in candidates):
+            try:
+                for candidate in mori_racecards.browser_profile_assignments(today):
+                    candidate['verifiedOn']=today.isoformat()
+                    candidates.setdefault((candidate['date'],candidate['name']),[]).append(
+                        ('official-profile-browser',candidate))
+            except Exception as exc:log.warning('森選手 公式プロフィール: %s',exc)
     # A host's explicitly dated entrant list is independent of the three
     # blocked profile endpoints; never infer entry from a venue calendar.
     try:
@@ -911,9 +918,13 @@ def collect(today,s,previous=None,only=None):
     # Dated rider entries are independent of the three profile endpoints:
     # all three often return HTTP 403 from GitHub-hosted runners.  Read only
     # confirmed meetings (and independently confirm today's name and race).
-    if sections['auto'].get('status') in ('ok','cached','partial'):
+    if sections['auto'].get('status') in ('ok','cached','partial','error'):
         seen_venues=set()
-        for meeting in sections['auto'].get('items',[]):
+        # Even when schedule parsing fails, query every venue's dated card.
+        meetings=sections['auto'].get('items',[])
+        if sections['auto'].get('status')!='ok':
+            meetings=[*meetings,*[{'name':name} for name in AUTO_NAMES]]
+        for meeting in meetings:
             venue=meeting.get('name')
             if venue=='川口２':venue='川口'
             if venue not in AUTO_NAMES or venue in seen_venues:continue

@@ -183,6 +183,21 @@ class OfficialAutoraceCalendars(unittest.TestCase):
         self.assertEqual(iizuka_racecards(
             page.replace('飯塚本場開催','飯塚場外開催'),date(2026,11,16),UPSTREAM),[])
 
+    def test_iizuka_offsite_overlapping_date_and_home_midnight(self):
+        from autorace_official import iizuka_news_links,iizuka_news_meeting
+        page=('<title>飯塚オートレース場</title><h1>出走表サービス</h1>'
+              '<div>2026年12月2日～12月6日 サンケイスポーツ杯GII（伊勢崎場外発売）</div>'
+              '<div>1日目出走表</div><div>2026 年 12 月 4 日～12 月 6 日 '
+              '浜松ミッドナイトオートレースin飯塚（飯塚本場開催）</div>')
+        expected={'name':'飯塚','grade':'普通','day':'初日','timeType':'ミッドナイト'}
+        self.assertEqual(iizuka_racecards(page,date(2026,12,4),UPSTREAM),[expected])
+        news='<a href="/information/1175.html">【本場開催】12月4日～12月6日のミッドナイト開催情報</a>'
+        self.assertEqual(iizuka_news_links(news,date(2026,12,4),UPSTREAM),
+                         ['https://www.iizuka-auto.jp/information/1175.html'])
+        article='<h2>【本場開催】12月4日～12月6日のミッドナイト開催情報</h2><p>浜松ミッドナイトオートレースin飯塚</p><p>開催期間：2026年12月4日(金)～12月6日(日)</p>'
+        self.assertEqual(iizuka_news_meeting(article,date(2026,12,4),UPSTREAM),[expected])
+        self.assertEqual(iizuka_news_meeting(article,date(2027,12,4),UPSTREAM),[])
+
     def test_iizuka_home_only_verifies_the_current_calendar_date(self):
         page=('<html><head><title>飯塚オートレース場</title></head>'
               '<body>RACE INFORMATION 本日の開催 '

@@ -37,6 +37,7 @@ on:
       - scripts/verified_sources.py
       - scripts/autorace_official.py
       - scripts/autorace_local.py
+      - scripts/autorace_extra.py
       - scripts/autorace_sessions.py
       - scripts/autorace_verified_calendar.py
       - scripts/schedule_enrichment.py
@@ -106,8 +107,10 @@ jobs:
         run: |
           node --check app.js
           node --check holidays.js
-          python -m py_compile scripts/update.py scripts/meeting_order.py scripts/mori_racecards.py scripts/verified_sources.py scripts/autorace_official.py scripts/autorace_local.py scripts/autorace_sessions.py scripts/autorace_verified_calendar.py scripts/schedule_enrichment.py scripts/history_cache.py scripts/forecast.py scripts/finals.py scripts/recovery.py
+          python -m py_compile scripts/update.py scripts/meeting_order.py scripts/mori_racecards.py scripts/verified_sources.py scripts/autorace_official.py scripts/autorace_local.py scripts/autorace_extra.py scripts/autorace_sessions.py scripts/autorace_verified_calendar.py scripts/schedule_enrichment.py scripts/history_cache.py scripts/forecast.py scripts/finals.py scripts/recovery.py
       - name: Unit tests
+        env:
+          MORI_BROWSER_SEARCH: '0'
         run: |
           python -m unittest discover -s tests -v
           node tests/test_holidays.cjs

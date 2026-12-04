@@ -241,7 +241,7 @@
       }
     },
     "auto": {
-      "status": "partial",
+      "status": "ok",
       "items": [
         {
           "name": "伊勢崎",
@@ -249,41 +249,50 @@
           "confirmedBy": [
             "AUTORACE.JP年間グレード日程",
             "伊勢崎オート公式日程",
-            "チャリロト日別"
+            "チャリロト日別",
+            "オートレースラボ開催日程"
           ],
           "grade": "G2",
           "day": "3日目",
-          "timeType": null,
+          "timeType": "デイ",
           "fieldSources": {
             "grade": "AUTORACE.JP年間グレード日程",
-            "day": "AUTORACE.JP年間グレード日程"
+            "day": "AUTORACE.JP年間グレード日程",
+            "timeType": "オートレースラボ開催日程"
           }
         },
         {
           "name": "飯塚",
           "girls": false,
           "confirmedBy": [
-            "チャリロト日別"
+            "チャリロト日別",
+            "飯塚オート公式開催案内"
           ],
-          "grade": null,
-          "day": null,
-          "timeType": null,
-          "fieldSources": {}
+          "grade": "普通",
+          "day": "初日",
+          "timeType": "ミッドナイト",
+          "fieldSources": {
+            "grade": "飯塚オート公式開催案内",
+            "day": "飯塚オート公式開催案内",
+            "timeType": "飯塚オート公式開催案内"
+          }
         }
       ],
       "verification": {
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
           "伊勢崎オート公式日程": 1,
-          "チャリロト日別": 2
+          "チャリロト日別": 2,
+          "飯塚オート公式開催案内": 1,
+          "オートレースラボ開催日程": 1
         },
-        "crossConfirmed": 1,
-        "singleSource": 1,
+        "crossConfirmed": 2,
+        "singleSource": 0,
         "gradeCrossConfirmed": 1,
         "fieldCoverage": {
-          "grade": 1,
-          "day": 1,
-          "timeType": 0,
+          "grade": 2,
+          "day": 2,
+          "timeType": 2,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -364,11 +373,15 @@
           ],
           "伊勢崎オート公式日程": [
             "伊勢崎"
+          ],
+          "飯塚オート公式開催案内": [
+            "飯塚"
           ]
         },
         "ambiguousTwoMeetings": [],
         "officialVerifiedVenues": [
-          "伊勢崎"
+          "伊勢崎",
+          "飯塚"
         ],
         "unconfirmedOfficial": [
           {
@@ -427,7 +440,8 @@
             "name": "山陽",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/006/2026-12-04"
           }
-        ]
+        ],
+        "note": "12/4公式開催案内及び独立日程で日目・区分を補完"
       }
     },
     "soda": {
@@ -691,13 +705,6 @@
       ]
     },
     "remaining": {
-      "auto": [
-        "保存情報または部分取得",
-        "伊勢崎 開催区分",
-        "飯塚 グレード",
-        "飯塚 日目",
-        "飯塚 開催区分"
-      ],
       "mori": [
         "出走・次回予定未確認"
       ]
