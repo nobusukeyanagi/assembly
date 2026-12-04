@@ -117,6 +117,23 @@ def defects(snapshot,target):
     return gaps
 
 
+def forecast_due(root,now):
+    """Check tomorrow before midnight even if the current board is complete.
+    Do not repeatedly request unpublished future racecards or Mori R numbers.
+    """
+    if now.hour<17:return False
+    target=now.date()+timedelta(days=1)
+    reserve=read(root/'data'/'forecast'/(target.isoformat()+'.json'))
+    if reserve.get('date')!=target.isoformat():return True
+    gaps=defects(reserve,target)
+    gaps={k:v for k,v in gaps.items() if k in SPORTS}
+    if not gaps:return False
+    try:
+        last=datetime.fromisoformat(reserve['createdAt'])
+        return now-last>=timedelta(minutes=30)
+    except (KeyError,TypeError,ValueError):return True
+
+
 def plan(snapshot,state,now):
     gaps=defects(snapshot,now.date())
     if not gaps:return gaps,False
@@ -239,8 +256,10 @@ def main():
     now=datetime.now(TZ)
     if args.action=='gate':
         due=True if args.normal else plan(read(args.root/'data'/'today.json'),read(args.root/'data'/'recovery-state.json'),now)[1]
-        print('run='+('true' if due else 'false'))
+        tomorrow=not args.normal and forecast_due(args.root,now)
+        print('run='+('true' if due or tomorrow else 'false'))
         print('retry='+('false' if args.normal else 'true'))
+        print('forecast='+('true' if tomorrow else 'false'))
     else:run(args.root,now)
 
 

@@ -64,6 +64,7 @@ jobs:
     outputs:
       run: ${{ steps.gate.outputs.run }}
       retry: ${{ steps.gate.outputs.retry }}
+      forecast: ${{ steps.gate.outputs.forecast }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -144,7 +145,7 @@ jobs:
         run: python scripts/recovery.py run
 
       - name: Pre-check tomorrow's verified race schedule
-        if: ${{ github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *') }}
+        if: ${{ (github.event_name == 'schedule' && (github.event.schedule == '10 0 * * *' || github.event.schedule == '10 8 * * *')) || needs.check.outputs.forecast == 'true' }}
         run: python scripts/forecast.py
 
       - name: Report current completeness

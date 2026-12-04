@@ -16,6 +16,26 @@ class RecoveryTests(unittest.TestCase):
             'soda':{'status':'ok','items':[{'name':'芦屋','grade':'一般','day':'初日','timeType':None,'confirmedBy':['BOAT RACE公式']}]},
             'mori':{'status':'ok','item':{'date':'2026-12-02','name':'川口','type':'next','grade':'普通','timeType':'ナイター'}}},
             'finals':{'status':'ok','items':[]}}
+    def test_tomorrow_incomplete_reserve_retries_only_in_evening(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            now=self.now.replace(hour=18)
+            self.assertTrue(recovery.forecast_due(root,now))
+            self.assertFalse(recovery.forecast_due(root,self.now))
+            future=deepcopy(self.data)
+            future['date']='2026-12-02'
+            future['createdAt']=now.isoformat()
+            future['sections'].pop('mori')
+            future.pop('finals')
+            path=root/'data'/'forecast'/'2026-12-02.json'
+            recovery.write(path,future)
+            self.assertFalse(recovery.forecast_due(root,now+timedelta(minutes=40)))
+            future['sections']['auto']['items'][0]['day']=None
+            recovery.write(path,future)
+            self.assertFalse(recovery.forecast_due(root,now+timedelta(minutes=20)))
+            self.assertTrue(recovery.forecast_due(root,now+timedelta(minutes=30)))
+
     def test_healthy_no_retry(self):
         self.assertEqual(recovery.plan(self.data,{},self.now),({},False))
         # Empty but explicitly verified non-host day is not an outage.
