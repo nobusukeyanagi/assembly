@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "updatedAt": "2026-12-04T04:13+09:00",
+  "updatedAt": "2026-12-04T09:13+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -265,16 +265,16 @@
           "name": "飯塚",
           "girls": false,
           "confirmedBy": [
-            "チャリロト日別",
-            "飯塚オート公式開催案内"
+            "飯塚オート公式出走表",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "初日",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "飯塚オート公式開催案内",
-            "day": "飯塚オート公式開催案内",
-            "timeType": "飯塚オート公式開催案内"
+            "grade": "飯塚オート公式出走表",
+            "day": "飯塚オート公式出走表",
+            "timeType": "飯塚オート公式出走表"
           }
         }
       ],
@@ -282,8 +282,8 @@
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
           "伊勢崎オート公式日程": 1,
+          "飯塚オート公式出走表": 1,
           "チャリロト日別": 2,
-          "飯塚オート公式開催案内": 1,
           "オートレースラボ開催日程": 1
         },
         "crossConfirmed": 2,
@@ -303,6 +303,7 @@
             "川口オート公式日程",
             "伊勢崎オート公式日程",
             "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
             "飯塚オート公式トップ",
             "浜松オート公式日程",
             "山陽オート公式日程",
@@ -318,6 +319,7 @@
             "川口オート公式日程",
             "伊勢崎オート公式日程",
             "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
             "飯塚オート公式トップ",
             "浜松オート公式日程",
             "山陽オート公式日程",
@@ -333,6 +335,7 @@
             "川口オート公式日程",
             "伊勢崎オート公式日程",
             "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
             "飯塚オート公式トップ",
             "浜松オート公式日程",
             "山陽オート公式日程",
@@ -374,7 +377,7 @@
           "伊勢崎オート公式日程": [
             "伊勢崎"
           ],
-          "飯塚オート公式開催案内": [
+          "飯塚オート公式出走表": [
             "飯塚"
           ]
         },
@@ -440,8 +443,7 @@
             "name": "山陽",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/006/2026-12-04"
           }
-        ],
-        "note": "12/4公式開催案内及び独立日程で日目・区分を補完"
+        ]
       }
     },
     "soda": {
@@ -625,35 +627,38 @@
     }
   },
   "fetchHealth": {
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 3,
-      "reasons": {
-        "403": 3
-      }
-    },
     "autorace.jp": {
       "ok": 6,
       "error": 0,
       "reasons": {}
     },
-    "www.kawaguchiauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.isesaki-auto.jp": {
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.iizuka-auto.jp": {
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
       "ok": 2,
       "error": 0,
       "reasons": {}
     },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
+    "keirin.kdreams.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirinhex.jp": {
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
@@ -662,12 +667,24 @@
       "error": 0,
       "reasons": {}
     },
+    "sp.atrc.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
+    },
     "sp.oddspark.com": {
       "ok": 0,
       "error": 6,
       "reasons": {
         "403": 6
       }
+    },
+    "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
     },
     "www.chariloto.com": {
       "ok": 4,
@@ -676,12 +693,30 @@
         "404": 3
       }
     },
-    "sp.atrc.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
     },
     "www.oddspark.com": {
       "ok": 0,
@@ -689,25 +724,13 @@
       "reasons": {
         "403": 1
       }
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "auto": [
-        "保存情報または部分取得",
-        "伊勢崎 開催区分",
-        "飯塚 グレード",
-        "飯塚 日目",
-        "飯塚 開催区分"
-      ],
-      "mori": [
-        "出走・次回予定未確認"
-      ]
     },
-    "remaining": {
-      "mori": [
-        "出走・次回予定未確認"
-      ]
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 3,
+      "reasons": {
+        "403": 3
+      }
     }
   }
 }
