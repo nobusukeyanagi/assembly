@@ -22,6 +22,7 @@ jobs:
               ('keirin', 'https://gamboo.jp/keirin/'),
               ('autorace', 'https://gamboo.jp/autorace/'),
               ('mori', 'https://gamboo.jp/autorace/player?pcd=2529'),
+              ('mori_topics', 'https://gamboo.jp/topics/?tid=mori_point2015'),
           ]
           def probe(pair):
               name, url = pair
@@ -38,9 +39,9 @@ jobs:
                       text = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', page, flags=re.I|re.S)))
                       text = re.sub(r'\s+', ' ', text)
                       compact = re.sub(r'\s+', '', text)
-                      keys = ['開催場','出走表','森且行','次回','出場予定','出走予定','11月30日','11/30']
+                      keys = ['開催場','出走表','森且行','次回','出場予定','出走予定','次走','次回出走','ボット','JavaScript']
                       snippets = []
-                      if name in ('home','mori','autorace'):
+                      if name in ('home','mori','autorace','mori_topics'):
                           for m in list(re.finditer(r'次回|出場予定|出走予定|森\s*且行',text))[:8]:
                               snippets.append(text[max(0,m.start()-25):m.end()+90])
                       return f'PROBE {name} HTTP={r.status} bytes={len(body)} url={r.url} title={title} markers={[k for k in keys if k in compact]} snippets={snippets}'
