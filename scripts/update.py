@@ -5,6 +5,7 @@ import argparse, json, logging, re, sys
 import meeting_order
 import verified_sources
 import mori_racecards
+import mori_rosters
 import autorace_sessions
 import finals
 import history_cache
@@ -941,37 +942,19 @@ def collect(today,s,previous=None,only=None):
                         ('dated-racecard',candidate))
             except Exception as exc:
                 log.warning('森選手 %s 当日出走表取得失敗: %s',venue,exc)
-    # Confirm independently listed event entrants for known future meetings.
-    # Also discover all five venues' near-term starts from an available monthly
-    # schedule when profile pages have no future entries.
-    roster_targets={}
-    for (iso,venue),records in list(candidates.items()):
-        if iso>today.isoformat():roster_targets[(iso,venue)]=None
-    if not roster_targets:
-        try:
-            import calendar
-            for monthday in (today,(today.replace(day=1)+timedelta(days=32)).replace(day=1)):
-                html=fetch(s,verified_sources.AUTO_MONTH.format(year=monthday.year,month=monthday.month))
-                for n in range(1,calendar.monthrange(monthday.year,monthday.month)[1]+1):
-                    target=monthday.replace(day=n)
-                    if not 0<(target-today).days<=21:continue
-                    for row in parse_auto_calendar(html,target):
-                        if row.get('name') in AUTO_NAMES and row.get('day')=='初日':
-                            roster_targets[(target.isoformat(),row['name'])]=row
-        except Exception as exc:log.info('森選手 開催日程一覧: %s',exc)
-    for (iso,venue),row in sorted(roster_targets.items())[:12]:
-        target=date.fromisoformat(iso)
-        uri=mori_racecards.WINTICKET_ROSTER.format(slug=mori_racecards.SLUGS[venue],
-            day=target.strftime('%Y%m%d'),code=mori_racecards.CODES[venue][-2:])
-        try:
-            candidate=mori_racecards.winticket_roster_assignment(fetch(s,uri),today,venue,target)
-            if candidate:
-                candidate['verifiedOn']=today.isoformat()
-                if row:candidate.update({k:row[k] for k in ('grade','timeType') if row.get(k)})
-                candidates.setdefault((iso,venue),[]).append(('winticket-roster',candidate))
-        except Exception as exc:
-            log.info('森選手 開催別出場者一覧 %s %s: %s',iso,venue,exc)
-            if '403' in str(exc) or 'アクセス制限' in str(exc):break
+    # Always discover upcoming meetings independently of blocked profiles.
+    # A public roster must establish the rider, not just the venue calendar.
+    roster_audit={}
+    try:
+        known=[(date.fromisoformat(iso),venue,records[0][1])
+               for (iso,venue),records in candidates.items() if iso>today.isoformat()]
+        rows,roster_audit=mori_rosters.collect(s,today,active,known,
+            browser=os.environ.get('MORI_BROWSER_SEARCH')=='1')
+        for candidate in rows:
+            candidate['verifiedOn']=today.isoformat()
+            key=(candidate['date'],candidate['name'])
+            candidates.setdefault(key,[]).append((candidate['source'],candidate))
+    except Exception as exc:log.warning('森選手 全国開催別探索失敗: %s',exc)
     future=[]
     if candidates:
         scored=[]
@@ -1048,6 +1031,7 @@ def collect(today,s,previous=None,only=None):
         if not stored:
             stored=mori_recent_assignments(today)
         if stored:sections['mori']['futureAssignments']=stored
+    sections['mori']['rosterVerification']=roster_audit
     out['finals']=finals.collect(s,today,sections,active,previous)
     return out
 
