@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "updatedAt": "2026-12-04T10:01+09:00",
+  "updatedAt": "2026-12-04T11:45+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -611,7 +611,22 @@
     "mori": {
       "status": "error",
       "items": [],
-      "message": "公式・WINTICKET・オッズパークの日程を確認できません"
+      "message": "公式・WINTICKET・オッズパークの日程を確認できません",
+      "rosterVerification": {
+        "horizonDays": 31,
+        "candidateMeetings": 15,
+        "venues": [
+          "伊勢崎",
+          "山陽",
+          "川口",
+          "浜松",
+          "飯塚"
+        ],
+        "rostersVerified": 0,
+        "moriMatches": 0,
+        "unresolvedMeetings": 15,
+        "truncated": false
+      }
     }
   },
   "finals": {
@@ -628,12 +643,12 @@
   },
   "fetchHealth": {
     "autorace.jp": {
-      "ok": 6,
+      "ok": 22,
       "error": 0,
       "reasons": {}
     },
     "autoracelab.com": {
-      "ok": 1,
+      "ok": 4,
       "error": 0,
       "reasons": {}
     },
@@ -663,7 +678,7 @@
       "reasons": {}
     },
     "sanyoauto.jp": {
-      "ok": 2,
+      "ok": 3,
       "error": 0,
       "reasons": {}
     },
@@ -687,19 +702,19 @@
       "reasons": {}
     },
     "www.chariloto.com": {
-      "ok": 4,
+      "ok": 5,
       "error": 3,
       "reasons": {
         "404": 3
       }
     },
     "www.hamamatsuauto.jp": {
-      "ok": 2,
+      "ok": 3,
       "error": 0,
       "reasons": {}
     },
     "www.iizuka-auto.jp": {
-      "ok": 1,
+      "ok": 5,
       "error": 0,
       "reasons": {}
     },
@@ -709,12 +724,12 @@
       "reasons": {}
     },
     "www.isesaki-auto.jp": {
-      "ok": 1,
+      "ok": 2,
       "error": 0,
       "reasons": {}
     },
     "www.kawaguchiauto.jp": {
-      "ok": 2,
+      "ok": 3,
       "error": 0,
       "reasons": {}
     },
@@ -727,9 +742,9 @@
     },
     "www.winticket.jp": {
       "ok": 0,
-      "error": 3,
+      "error": 4,
       "reasons": {
-        "403": 3
+        "403": 4
       }
     }
   }
