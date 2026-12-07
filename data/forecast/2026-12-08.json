@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "createdAt": "2026-12-07T02:04+09:00",
+  "createdAt": "2026-12-07T17:01+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -10,6 +10,7 @@
           "name": "防府",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
             "CTC開催日程"
@@ -32,6 +33,7 @@
           "name": "宇都宮",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -48,6 +50,7 @@
           "name": "小倉",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -64,6 +67,7 @@
           "name": "松阪",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -85,6 +89,7 @@
           "name": "岐阜",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -101,6 +106,7 @@
           "name": "奈良",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -116,6 +122,7 @@
       ],
       "verification": {
         "providers": {
+          "楽天Kドリームス": 6,
           "KEIRIN.JP": 6,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 6
@@ -161,10 +168,6 @@
         "conflicts": [],
         "ignoredFields": [],
         "errors": [
-          [
-            "楽天Kドリームス",
-            "指定日の開催一覧がありません: 2026年12月8日 開催一覧"
-          ],
           [
             "KEIRIN HEX",
             "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261208/"
