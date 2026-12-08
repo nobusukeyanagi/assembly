@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "createdAt": "2026-12-08T06:51+09:00",
+  "createdAt": "2026-12-08T19:56+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -11,6 +11,7 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
             "CTC開催日程"
@@ -19,6 +20,7 @@
           "day": "2日目",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -34,6 +36,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -90,6 +93,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -107,6 +111,7 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -114,6 +119,7 @@
           "day": "初日",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -129,6 +135,7 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -136,6 +143,7 @@
           "day": "初日",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -150,6 +158,7 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 7,
+          "KEIRIN HEX": 5,
           "KEIRIN.JP": 7,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 7
@@ -194,12 +203,7 @@
         },
         "conflicts": [],
         "ignoredFields": [],
-        "errors": [
-          [
-            "KEIRIN HEX",
-            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261209/"
-          ]
-        ]
+        "errors": []
       }
     },
     "auto": {
@@ -209,7 +213,8 @@
           "name": "川口",
           "girls": false,
           "confirmedBy": [
-            "川口オート公式日程"
+            "川口オート公式日程",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "最終日",
@@ -238,10 +243,11 @@
       "verification": {
         "providers": {
           "川口オート公式日程": 1,
-          "山陽オート公式日程": 1
+          "山陽オート公式日程": 1,
+          "チャリロト日別": 1
         },
-        "crossConfirmed": 0,
-        "singleSource": 2,
+        "crossConfirmed": 1,
+        "singleSource": 1,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 2,
@@ -372,10 +378,6 @@
           }
         ],
         "unconfirmedChariloto": [
-          {
-            "name": "川口",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
-          },
           {
             "name": "伊勢崎",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2026-12-09"
