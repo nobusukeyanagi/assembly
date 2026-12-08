@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T13:54+09:00",
+  "updatedAt": "2026-12-08T13:57+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -404,7 +404,6 @@
           "name": "三国",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式",
             "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
@@ -412,8 +411,8 @@
           "day": "3日目",
           "timeType": "モーニング",
           "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式",
+            "grade": "きょうの競艇",
+            "day": "きょうの競艇",
             "timeType": "ボートレースサーチ開催一覧"
           }
         },
@@ -421,7 +420,6 @@
           "name": "多摩川",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式",
             "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
@@ -429,8 +427,8 @@
           "day": "初日",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式",
+            "grade": "きょうの競艇",
+            "day": "きょうの競艇",
             "timeType": "ボートレースサーチ開催一覧"
           }
         },
@@ -438,29 +436,27 @@
           "name": "蒲郡",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式",
             "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
-          "grade": "一般",
+          "grade": "G1",
           "day": "3日目",
           "timeType": "ナイター",
           "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式",
-            "timeType": "BOAT RACE公式"
+            "grade": "きょうの競艇",
+            "day": "きょうの競艇",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         }
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 3,
           "きょうの競艇": 3,
           "ボートレースサーチ開催一覧": 3
         },
         "crossConfirmed": 3,
         "singleSource": 0,
-        "gradeCrossConfirmed": 2,
+        "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 3,
           "day": 3,
@@ -491,32 +487,22 @@
             "きょうの競艇"
           ]
         },
-        "conflicts": [
-          {
-            "name": "蒲郡",
-            "field": "grade",
-            "primary": "一般",
-            "selectedSource": "BOAT RACE公式",
-            "alternative": "G1",
-            "source": "きょうの競艇",
-            "alternativeSource": "きょうの競艇"
-          }
-        ],
-        "ignoredFields": [
-          {
-            "name": "蒲郡",
-            "field": "day",
-            "source": "きょうの競艇",
-            "reason": "採用グレードとの不一致"
-          },
-          {
-            "name": "蒲郡",
-            "field": "timeType",
-            "source": "きょうの競艇",
-            "reason": "採用グレードとの不一致"
-          }
-        ],
-        "errors": []
+        "conflicts": [],
+        "ignoredFields": [],
+        "errors": [
+          [
+            "BOAT RACE公式",
+            "403 Client Error: Forbidden for url: https://www.boatrace.jp/owpc/pc/race/index?hd=20261208"
+          ],
+          [
+            "BOAT RACE公式G3日程",
+            "403 Client Error: Forbidden for url: https://www.boatrace.jp/owpc/pc/race/gradesch?hcd=03"
+          ],
+          [
+            "BOAT RACE公式マスターズリーグ日程",
+            "403 Client Error: Forbidden for url: https://www.boatrace.jp/owpc/pc/race/gradesch?hcd=06"
+          ]
+        ]
       },
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
     },
@@ -554,59 +540,43 @@
     }
   },
   "fetchHealth": {
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 4,
-      "reasons": {
-        "403": 4
-      }
-    },
     "autorace.jp": {
       "ok": 21,
       "error": 0,
       "reasons": {}
     },
-    "www.kawaguchiauto.jp": {
-      "ok": 3,
+    "autoracelab.com": {
+      "ok": 4,
       "error": 0,
       "reasons": {}
     },
-    "www.isesaki-auto.jp": {
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
       "ok": 2,
       "error": 0,
       "reasons": {}
     },
-    "www.iizuka-auto.jp": {
-      "ok": 8,
+    "keirin.kdreams.jp": {
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.hamamatsuauto.jp": {
-      "ok": 3,
+    "keirinhex.jp": {
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
     "sanyoauto.jp": {
       "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "sp.oddspark.com": {
-      "ok": 0,
-      "error": 6,
-      "reasons": {
-        "403": 6
-      }
-    },
-    "www.chariloto.com": {
-      "ok": 5,
-      "error": 3,
-      "reasons": {
-        "404": 3
-      }
-    },
-    "autoracelab.com": {
-      "ok": 4,
       "error": 0,
       "reasons": {}
     },
@@ -617,30 +587,65 @@
         "403": 1
       }
     },
+    "sp.oddspark.com": {
+      "ok": 0,
+      "error": 6,
+      "reasons": {
+        "403": 6
+      }
+    },
+    "www.boatrace.jp": {
+      "ok": 0,
+      "error": 3,
+      "reasons": {
+        "403": 3
+      }
+    },
+    "www.chariloto.com": {
+      "ok": 5,
+      "error": 3,
+      "reasons": {
+        "404": 3
+      }
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 8,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
     "www.oddspark.com": {
       "ok": 0,
       "error": 1,
       "reasons": {
         "403": 1
       }
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "auto": [
-        "川口 開催区分"
-      ],
-      "mori": [
-        "出走・次回予定未確認"
-      ]
     },
-    "remaining": {
-      "auto": [
-        "川口 開催区分"
-      ],
-      "mori": [
-        "出走・次回予定未確認"
-      ]
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 4,
+      "reasons": {
+        "403": 4
+      }
     }
   }
 }
