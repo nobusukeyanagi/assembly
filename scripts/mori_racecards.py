@@ -4,6 +4,7 @@ A racer-profile calendar can return 403 in GitHub Actions even while dated
 racecards work. Use an independently dated and venue-qualified entry list.
 Only emit the rider's race identity, not the provider's prediction table.
 """
+from datetime import date
 import re
 from unicodedata import normalize
 from bs4 import BeautifulSoup

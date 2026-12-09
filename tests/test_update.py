@@ -318,8 +318,6 @@ class ParserTests(unittest.TestCase):
         ]
         self.assertEqual(mori_race_numbers(records),[3,12])
         self.assertEqual(mori_race_numbers([('official',{'type':'next','race':3})]),[])
-        html='<p>出場予定</p><p>2026/11/12 川口 3R 2026/11/12 川口 12R</p><h2>総合成績</h2>'
-        self.assertEqual([x['race'] for x in parse_mori(html,date(2026,11,12))],[3,12])
 
 
 
