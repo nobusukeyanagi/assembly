@@ -144,6 +144,8 @@ h1 {
   min-width: 0;
 }
 .auto-items.is-notice { grid-column: 1 / 4; }
+.auto .entries.without-mori .auto-items.is-notice { grid-column: 1 / -1; }
+.mori-tile[hidden] { display: none; }
 .band-notice {
   margin: 0;
   color: var(--white);

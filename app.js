@@ -117,16 +117,19 @@ function entries(id,section,stale){
   root.replaceChildren(...records.slice(0,max).map(i=>card(i,id)));
   if(records.length>max)console.warn(id+' : maximum displayed entries exceeded');
 }
+function moriTileVisible(section,stale){
+  return stale||section?.status!=='ok'||section.absenceVerified!==true||!!section.item;
+}
 function mori(section,stale,targetDate){
   const root=get('mori-body');
   const status=get('mori-status');
   status.textContent='';
   root.replaceChildren();
   const x=section?.item;
-  if(!stale&&section?.status==='ok'&&section.absenceVerified===true&&!x){
-    root.append(node('div','venue mori-primary','本日出走なし'));
-    return;
-  }
+  const visible=moriTileVisible(section,stale);
+  get('mori-tile').hidden=!visible;
+  get('auto-tiles').classList.toggle('without-mori',!visible);
+  if(!visible)return;
   if(stale||!section||section.status==='error'||!x||x.type!=='today'||x.date!==targetDate){
     status.textContent=stale?'更新待ち':'本日出走未確認';
     root.append(node('div','venue mori-primary','確認中'));
@@ -149,7 +152,8 @@ function layoutRows(sections,stale){
   const hasVerifiedItems=section=>!stale&&section&&
     (section.status==='ok'||section.status==='cached'||section.status==='partial')&&Array.isArray(section.items);
   const keirinRows=hasVerifiedItems(sections.keirin)&&sections.keirin.items.length<=8?2:3;
-  const autoRows=hasVerifiedItems(sections.auto)&&sections.auto.items.length>3?2:1;
+  const autoCapacity=moriTileVisible(sections.mori,stale)?3:4;
+  const autoRows=hasVerifiedItems(sections.auto)&&sections.auto.items.length>autoCapacity?2:1;
   const sodaRows=hasVerifiedItems(sections.soda)&&sections.soda.items.length<=4?1:2;
   return {keirinRows,autoRows,sodaRows,totalRows:keirinRows+autoRows+sodaRows};
 }
@@ -426,7 +430,7 @@ async function refresh(){
   render(selected.data,choice.date,selected.mode);
 }
 // Allow unit testing the actual row selection logic without a browser.
-if(typeof module!=='undefined'&&module.exports)module.exports={pageIndicatorState,resolveSnapshot,layoutRows,isEmptyVenueSection,venueStatusText,finalRaceText,displayGrade,isMajorGrade,verifiedFinals,nextFinalIndex,splitFinalRiders,finalRaceLabel,finalEventLabel,finalRiderName,finalSort};
+if(typeof module!=='undefined'&&module.exports)module.exports={moriTileVisible,pageIndicatorState,resolveSnapshot,layoutRows,isEmptyVenueSection,venueStatusText,finalRaceText,displayGrade,isMajorGrade,verifiedFinals,nextFinalIndex,splitFinalRiders,finalRaceLabel,finalEventLabel,finalRiderName,finalSort};
 if(typeof document==='undefined')return;
 resize();
 addEventListener('resize',resize);

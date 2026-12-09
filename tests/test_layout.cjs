@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {layoutRows,isEmptyVenueSection,venueStatusText,resolveSnapshot}=require('../app.js');
+const {moriTileVisible,layoutRows,isEmptyVenueSection,venueStatusText,resolveSnapshot}=require('../app.js');
 
 // The same function used by the published browser determines all row counts.
 function sections(keirin,soda,keirinStatus='ok',sodaStatus='ok',auto=0,autoStatus='ok'){
@@ -42,6 +42,15 @@ for (const [k,s,n,rows] of [[12,8,4,7],[8,4,5,5],[12,4,6,6]]){
   assert.ok(Math.abs(band(out.keirinRows)+band(out.autoRows)+band(out.sodaRows)-960)<0.001);
 }
 assert.equal(layoutRows(sections(8,4,'ok','ok',4,'partial'),false).autoRows,2);
+// Hide Mori only after explicit, current-day absence verification.
+const noMori={status:'ok',absenceVerified:true,items:[]};
+assert.equal(moriTileVisible(noMori,false),false);
+assert.equal(moriTileVisible(noMori,true),true);
+assert.equal(moriTileVisible({status:'error',items:[]},false),true);
+assert.equal(moriTileVisible({status:'ok',item:{type:'today',race:6}},false),true);
+assert.equal(moriTileVisible({status:'ok',items:[]},false),true);
+assert.equal(layoutRows({...sections(8,4,'ok','ok',4),mori:noMori},false).autoRows,1);
+assert.equal(layoutRows({...sections(8,4,'ok','ok',5),mori:noMori},false).autoRows,2);
 // No-meeting state is intentionally different from an error or an outdated snapshot.
 assert.equal(isEmptyVenueSection({status:'ok',items:[]},false),true);
 assert.equal(isEmptyVenueSection({status:'cached',items:[]},false),true);
