@@ -122,34 +122,25 @@ function mori(section,stale,targetDate){
   const status=get('mori-status');
   status.textContent='';
   root.replaceChildren();
-  // A failed profile/racecard lookup is not proof of no next appearance.
-  // Show a distinct unverified state instead of an inexplicably empty tile.
-  if(stale||!section||section.status==='error'||!section.item){
-    status.textContent=stale?'更新待ち':'次回未確認';
-    root.replaceChildren(node('div','venue mori-primary','確認中'));
+  const x=section?.item;
+  if(!stale&&section?.status==='ok'&&section.absenceVerified===true&&!x){
+    root.append(node('div','venue mori-primary','本日出走なし'));
     return;
   }
-  const x=section.item;
-  const isToday=x.type==='today'&&x.date===targetDate;
+  if(stale||!section||section.status==='error'||!x||x.type!=='today'||x.date!==targetDate){
+    status.textContent=stale?'更新待ち':'本日出走未確認';
+    root.append(node('div','venue mori-primary','確認中'));
+    return;
+  }
   const numbers=Array.isArray(x.races)?x.races:[x.race];
   const races=[...new Set(numbers.filter(n=>Number.isInteger(n)&&n>=1&&n<=12))].sort((a,b)=>a-b);
-  const hasRace=isToday&&races.length>0;
-  const d=/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?
-    Number(x.date.slice(5,7))+'月'+Number(x.date.slice(8,10))+'日':'未定';
-  status.textContent=hasRace?'本日出走':isToday?'':'次回予定';
-  const venue=node('div','venue mori-primary',(x.name||'—')+(hasRace?' '+races.map(n=>n+'R').join('・'):''));
+  status.textContent='本日出走';
+  const venue=node('div','venue mori-primary',(x.name||'—')+(races.length?' '+races.map(n=>n+'R').join('・'):''));
   const meta=node('div','meta');
-  if(x.grade){
-    meta.append(gradeBadge(x.grade,'auto'));
-  }
-  if(hasRace){
-    const times=x.startTimes&&typeof x.startTimes==='object'?x.startTimes:{};
-    const starts=races.map(n=>times[String(n)]);
-    const verified=starts.length>0&&starts.every(t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t));
-    if(verified)meta.append(node('span','day',starts.join('/')));
-  } else {
-    meta.append(node('span','day',d));
-  }
+  if(x.grade)meta.append(gradeBadge(x.grade,'auto'));
+  const times=x.startTimes&&typeof x.startTimes==='object'?x.startTimes:{};
+  const starts=races.map(n=>times[String(n)]);
+  if(starts.length&&starts.every(t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)))meta.append(node('span','day',starts.join('/')));
   const timeIcon=timeBadge(x.timeType);
   if(timeIcon)meta.append(timeIcon);
   root.replaceChildren(venue,meta);

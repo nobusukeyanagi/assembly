@@ -14,7 +14,7 @@ class RecoveryTests(unittest.TestCase):
             'keirin':{'status':'ok','items':[{'name':'立川','grade':'F2','day':'初日','timeType':'デイ','girls':False,'confirmedBy':['KEIRIN.JP']}]},
             'auto':{'status':'ok','items':[{'name':'山陽','grade':'普通','day':'最終日','timeType':'デイ','fieldSources':{'grade':'公式','day':'公式','timeType':'公式'}}]},
             'soda':{'status':'ok','items':[{'name':'芦屋','grade':'一般','day':'初日','timeType':None,'confirmedBy':['BOAT RACE公式']}]},
-            'mori':{'status':'ok','item':{'date':'2026-12-02','name':'川口','type':'next','grade':'普通','timeType':'ナイター'}}},
+            'mori':{'status':'ok','absenceVerified':True,'items':[]}},
             'finals':{'status':'ok','items':[]}}
     def test_tomorrow_incomplete_reserve_retries_only_in_evening(self):
         from tempfile import TemporaryDirectory
@@ -70,8 +70,16 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(set(recovery.defects(self.data,date(2026,12,2))),set(recovery.ALL))
         self.data['sections']['keirin']['items'][0].update(grade='G1',day='最終日')
         self.assertIn('finals',recovery.defects(self.data,self.target))
+    def test_legacy_next_assignment_is_never_accepted(self):
+        self.data['sections']['mori']={'status':'ok','item':{'date':'2026-12-02','type':'next','name':'川口'}}
+        self.assertIn('当日出走未確認',recovery.defects(self.data,self.target)['mori'])
+    def test_verified_absence_not_overwritten_by_cached_positive(self):
+        old=deepcopy(self.data)
+        old['sections']['mori']={'status':'ok','item':{'type':'today','date':self.target.isoformat(),'name':'川口','races':[2]}}
+        out=recovery.keep_confirmed(old,self.data,self.target)
+        self.assertTrue(out['sections']['mori']['absenceVerified'])
     def test_mori_today_missing_times_and_card(self):
-        self.data['sections']['mori']['item'].update(type='today',date=self.target.isoformat(),races=[2])
+        self.data['sections']['mori']={'status':'ok','item':{'type':'today','date':self.target.isoformat(),'name':'川口','grade':'普通','timeType':'ナイター','races':[2]}}
         gaps=recovery.defects(self.data,self.target)
         self.assertIn('発走時刻',gaps['mori'])
         self.assertIn('森選手 2R 出走表',gaps['finals'])

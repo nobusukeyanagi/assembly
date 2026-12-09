@@ -81,21 +81,19 @@ def defects(snapshot,target):
                 add(sport,name+' ガールズ開催有無未確認')
     m=sections.get('mori',{})
     item=m.get('item') or {}
-    if m.get('status') in ('error','partial','cached') or not item:
-        # An explicit verified no-assignment marker may stop retries.
-        # Empty responses or blocked profile pages never imply no assignment.
-        if not (m.get('status')=='ok' and m.get('absenceVerified') is True):
-            add('mori','出走・次回予定未確認')
-    if item:
+    if m.get('status')=='ok' and m.get('absenceVerified') is True and not item:
+        pass
+    elif item.get('type')!='today' or item.get('date')!=iso:
+        add('mori','当日出走未確認')
+        item={}
+    else:
+        if m.get('status')!='ok':add('mori','当日出走照合未完了')
         if not item.get('grade'):add('mori','グレード')
         if item.get('timeType') not in SLOTS:add('mori','開催区分')
-        if item.get('type')=='today' and item.get('date')==iso:
-            numbers=race_numbers(item)
-            if not numbers:add('mori','出走R')
-            if any(not CLOCK.fullmatch(str(item.get('startTimes',{}).get(str(n)))) for n in numbers):
-                add('mori','発走時刻')
-        elif item.get('type')!='next' or str(item.get('date',''))<=iso:
-            add('mori','出走日未確認')
+        numbers=race_numbers(item)
+        if not numbers:add('mori','出走R')
+        if any(not CLOCK.fullmatch(str(item.get('startTimes',{}).get(str(n)))) for n in numbers):
+            add('mori','発走時刻')
     f=snapshot.get('finals',{})
     cards=f.get('items',[])
     for sport,venue in sorted(expected_finals(sections)):
@@ -184,8 +182,8 @@ def keep_confirmed(old,new,target):
     prior=before.get('item') or {}
     current=after.get('item') or {}
     if prior.get('date')==target.isoformat() and prior.get('type')=='today' and race_numbers(prior):
-        if after.get('status')=='error' or not current or current.get('type')=='next':
-            merged['sections']['mori']=dict(deepcopy(before),status='cached',note='再取得失敗・当日確認済み出走を保持')
+        if after.get('absenceVerified') is not True and (after.get('status')=='error' or not current or current.get('type')!='today'):
+            merged['sections']['mori']={'status':'cached','items':[],'item':deepcopy(prior),'note':'再取得失敗・当日確認済み出走を保持'}
     # A retry for one section must not erase another already verified card.
     f=merged.get('finals',{})
     current_cards=f.get('items',[])

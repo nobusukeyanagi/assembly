@@ -34,7 +34,6 @@ on:
       - scripts/update.py
       - scripts/meeting_order.py
       - scripts/mori_racecards.py
-      - scripts/mori_rosters.py
       - scripts/verified_sources.py
       - scripts/autorace_official.py
       - scripts/autorace_local.py
@@ -95,24 +94,12 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install --disable-pip-version-check -r requirements.txt
-      - name: Enable optional public official assignment search
-        continue-on-error: true
-        timeout-minutes: 2
-        run: |
-          pip install --disable-pip-version-check playwright==1.51.0
-          if command -v google-chrome >/dev/null; then
-            echo MORI_BROWSER_SEARCH=1 >> "$GITHUB_ENV"
-          else
-            echo "::warning::Chrome unavailable; ordinary assignment collectors remain enabled"
-          fi
       - name: Check JavaScript syntax
         run: |
           node --check app.js
           node --check holidays.js
-          python -m py_compile scripts/update.py scripts/meeting_order.py scripts/mori_racecards.py scripts/mori_rosters.py scripts/verified_sources.py scripts/autorace_official.py scripts/autorace_local.py scripts/autorace_extra.py scripts/autorace_sessions.py scripts/autorace_verified_calendar.py scripts/schedule_enrichment.py scripts/history_cache.py scripts/forecast.py scripts/finals.py scripts/recovery.py
+          python -m py_compile scripts/update.py scripts/meeting_order.py scripts/mori_racecards.py scripts/verified_sources.py scripts/autorace_official.py scripts/autorace_local.py scripts/autorace_extra.py scripts/autorace_sessions.py scripts/autorace_verified_calendar.py scripts/schedule_enrichment.py scripts/history_cache.py scripts/forecast.py scripts/finals.py scripts/recovery.py
       - name: Unit tests
-        env:
-          MORI_BROWSER_SEARCH: '0'
         run: |
           python -m unittest discover -s tests -v
           node tests/test_holidays.cjs

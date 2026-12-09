@@ -50,16 +50,27 @@ def night_page(day=date(2026,11,24),times=None):
 
 
 class MoriDatedRaces(unittest.TestCase):
-    def test_profile_assignments_explicit_future_period(self):
-        html=('<title>森且行選手プロフィール | AUTORACE.JP</title>'
-              '<section><h2>個人別あっせん予定</h2><table>'
-              '<tr><td>2026年12月10日～12月12日</td><td>川口</td></tr>'
-              '</table></section>')
-        rows=mori_racecards.official_profile_assignments(html,date(2026,12,4))
-        self.assertEqual(rows[0]['date'],'2026-12-10')
-        self.assertEqual(rows[0]['name'],'川口')
-        with self.assertRaises(ValueError):
-            mori_racecards.official_profile_assignments(html.replace('森且行','森谷隼人'),date(2026,12,4))
+    def test_national_list_and_verified_absence(self):
+        day=date(2026,11,24)
+        links=''.join('<a href="#race">'+str(n)+'R</a>' for n in range(1,9))
+        html='<h1>オート予想</h1><table><tr><td><a href="/auto/predictions/002/2026-11-24">川口オート</a>'+links+'</td></tr></table>'
+        self.assertEqual(mori_racecards.national_races(html,day),{'川口':list(range(1,9))})
+        with self.assertRaises(ValueError):mori_racecards.national_races(html,day.replace(day=25))
+        auto={'status':'ok','items':[{'name':'川口','confirmedBy':['公式','チャリロト']}]}
+        lineup=[{'name':'山田 徹','number':n} for n in range(1,9)]
+        with patch.object(update,'fetch',return_value=prediction_page(mori=False)),patch.object(
+                mori_racecards,'national_races',return_value={'川口':list(range(1,9))}),patch.object(
+                update,'parse_mori_chariloto_starts',return_value={n:'15:00' for n in range(1,9)}),patch.object(
+                update.finals,'parse_chariloto_entries',return_value=lineup):
+            out=update.collect_daily_mori(object(),day,auto)
+        self.assertEqual(out['status'],'ok')
+        self.assertTrue(out['absenceVerified'])
+        self.assertNotIn('item',out)
+        with patch.object(update,'fetch',side_effect=RuntimeError('403')),patch.object(
+                mori_racecards,'national_races',return_value={'川口':list(range(1,9))}):
+            out=update.collect_daily_mori(object(),day,auto)
+        self.assertEqual(out['status'],'error')
+        self.assertFalse(out.get('absenceVerified'))
 
 
     def test_presence_requires_real_dated_entrant_table(self):
@@ -156,92 +167,13 @@ class MoriDatedRaces(unittest.TestCase):
             clock.now.return_value=datetime(2026,11,24,11,11,tzinfo=update.TZ)
             out=update.collect(target,object())
         entry=out['sections']['mori']
-        self.assertEqual(entry['status'],'ok')
+        self.assertEqual(entry['status'],'partial')
         self.assertEqual(entry['item']['name'],'川口')
         self.assertEqual(entry['item']['date'],'2026-11-24')
         self.assertEqual(entry['item']['races'],[6])
         self.assertEqual(entry['item']['grade'],'普通')
         self.assertEqual(entry['item']['timeType'],'ナイター')
         self.assertEqual(entry['item']['startTimes'],{'6':'20:55'})
-
-    def test_future_official_featured_entrant_cross_month(self):
-        html=('<title>川口ナイトレース 特設サイト</title>'
-              '<h2>開催日程</h2><div>2026</div><div>11/30 MON ▶ 12/3 THU</div>'
-              '<h2>注目選手</h2><ul><li><a><img alt="森 且行選手"></a></li></ul>'
-              '<h2>今後の開催日程</h2><p>12/10 ▶ 12/12</p>')
-        day=date(2026,11,26)
-        expected=mori_racecards.kawaguchi_night_assignment(html,day)
-        self.assertEqual(expected[0]['date'],'2026-11-30')
-        self.assertEqual(expected[0]['meetingEnd'],'2026-12-03')
-        self.assertEqual(expected[0]['type'],'next')
-        self.assertEqual(mori_racecards.kawaguchi_night_assignment(html,date(2026,11,30)),[])
-        self.assertEqual(mori_racecards.kawaguchi_night_assignment(
-            html.replace('森 且行選手','森谷 隼人選手')+'森 且行選手',day),[])
-        with tempfile.TemporaryDirectory() as temporary,patch.object(
-                update,'ROOT',Path(temporary)),patch.object(
-                update,'fetch',side_effect=lambda s,u,params=None:
-                    html if u==mori_racecards.KAWAGUCHI_NIGHT else
-                    (_ for _ in ()).throw(RuntimeError('403'))),patch.object(
-                verified_sources,'keirin',return_value={'status':'ok','items':[]}),patch.object(
-                verified_sources,'auto',return_value={'status':'ok','items':[]}),patch.object(
-                verified_sources,'soda',return_value={'status':'ok','items':[]}),patch.object(
-                update,'datetime') as clock,patch.object(
-                update.finals,'collect',return_value={'items':[]}):
-            clock.now.return_value=datetime(2026,11,26,9,0,tzinfo=update.TZ)
-            section=update.collect(day,object())['sections']['mori']
-        self.assertEqual(section['item']['date'],'2026-11-30')
-        self.assertEqual(section['item']['grade'],'普通')
-        self.assertEqual(section['futureAssignments'][0]['date'],'2026-11-30')
-
-    def test_future_assignments_survive_previous_days_visible_race(self):
-        import json
-        day=date(2026,11,26)
-        with tempfile.TemporaryDirectory() as root:
-            path=Path(root)/'data'/'history'
-            path.mkdir(parents=True)
-            section={'status':'ok','item':{'name':'川口','date':'2026-11-25','type':'today','race':6},
-                     'futureAssignments':[{'name':'川口','date':'2026-11-30','type':'next',
-                                           'grade':'普通','timeType':'ナイター'},
-                                          {'name':'飯塚','date':'2026-12-10','type':'next'}]}
-            (path/'2026-11-25.json').write_text(json.dumps(
-                {'date':'2026-11-25','sections':{'mori':section}}),encoding='utf-8')
-            got=update.mori_recent_assignment(day,root=root)
-            self.assertEqual(got['date'],'2026-11-30')
-            self.assertEqual(got['retainedFromDate'],'2026-11-25')
-            self.assertNotIn('race',got)
-            later=update.mori_recent_assignment(date(2026,12,1),root=root)
-            self.assertEqual(later['date'],'2026-12-10')
-
-    def test_additional_future_sources(self):
-        day=date(2026,11,26)
-        desktop='<h3>森　且行 選手の 出場予定</h3><table><tr><th>年月日</th><th>開催場</th><th>R</th></tr><tr><td>2026/11/30</td><td>川口</td><td>4</td></tr></table><h3>出走履歴</h3>'
-        self.assertEqual(mori_racecards.oddspark_desktop_assignments(desktop,day)[0]['date'],'2026-11-30')
-        roster='<h1>出場者一覧</h1><p>川口オートレース 2026年11月30日〜12月3日</p><a href="/autorace/autoracer/2529/">森且行川口25期</a>'
-        result=mori_racecards.winticket_roster_assignment(roster,day,'川口',date(2026,11,30))
-        self.assertEqual(result['meetingEnd'],'2026-12-03')
-        self.assertIsNone(mori_racecards.winticket_roster_assignment(roster.replace('/2529/','/1234/'),day,'川口',date(2026,11,30)))
-        with self.assertRaises(ValueError):
-            mori_racecards.winticket_roster_assignment(roster,day,'飯塚',date(2026,11,30))
-        official='<h2>あっせん検索</h2><table><tr><th>選手名</th><th>開催場</th><th>開催期間</th></tr><tr><td>森　且行</td><td>飯塚</td><td>2026年12月5日～12月8日</td></tr><tr><td>森谷隼人</td><td>川口</td><td>2026年11月30日～12月3日</td></tr></table>'
-        items=mori_racecards.official_search_assignments(official,day)
-        self.assertEqual([(x['date'],x['name']) for x in items],[('2026-12-05','飯塚')])
-        with self.assertRaises(ValueError):
-            mori_racecards.official_search_assignments(official.replace('森　且行','別選手'),day)
-
-    def test_future_cache_keeps_multiple_and_original_verification_date(self):
-        import json
-        day=date(2026,11,26)
-        with tempfile.TemporaryDirectory() as root:
-            path=Path(root)/'data'/'history'
-            path.mkdir(parents=True)
-            items=[{'date':'2026-11-30','name':'川口','type':'next','verifiedOn':'2026-11-25'},
-                   {'date':'2026-12-10','name':'飯塚','type':'next','verifiedOn':'2026-11-25'},
-                   {'date':'2026-12-11','name':'山陽','type':'next','verifiedOn':'2026-11-01'}]
-            (path/'2026-11-25.json').write_text(json.dumps(
-                {'date':'2026-11-25','sections':{'mori':{'status':'ok','futureAssignments':items}}}),encoding='utf-8')
-            got=update.mori_recent_assignments(day,root=root)
-            self.assertEqual([x['name'] for x in got],['川口','飯塚'])
-            self.assertTrue(all(x['verifiedOn']=='2026-11-25' for x in got))
 
     def test_no_false_today_when_no_verified_entry(self):
         target=date(2026,11,24)

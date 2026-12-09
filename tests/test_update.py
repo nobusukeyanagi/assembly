@@ -5,7 +5,7 @@ from datetime import date,datetime
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from schedule_enrichment import official_morning,ctc_listing
 from verified_sources import AUTO_OFFICIAL_PATHS,is_boat_women_event,restore_same_date_fields,KEIRIN_MONTH_FINALS,parse_keirin_month_finals,parse_boat_g3_schedule,parse_keirin_oct_2026_finals,parse_ikachi_boat,parse_oddspark_auto,cached_section,reconcile,auto as verified_auto,soda as verified_soda
-from update import parse_mori_chariloto_starts,MORI_CHARILOTO_START,parse_mori_race_start,parse_mori_official_start,mori_start_times,MORI_RACE_START,parse_mori_history,collect_past_mori,MORI_HISTORY,parse_keirin,parse_auto,parse_boat,parse_mori,parse_auto_calendar,parse_kawaguchi_official_meeting,mori_meeting_metadata,parse_mori_calendar,parse_assen,mori_previous_item,check_auto_official,race_time_type,collect,ASSEN,day_label,grade,autorace_grade,mori_race_numbers,sort_by_time,parse_keirin_archive,parse_keirin_race_times,collect_past_keirin,KEIRIN_ARCHIVE,KEIRIN_RACES
+from update import parse_mori_chariloto_starts,MORI_CHARILOTO_START,parse_mori_race_start,parse_mori_official_start,mori_start_times,MORI_RACE_START,parse_mori_history,collect_past_mori,MORI_HISTORY,parse_keirin,parse_auto,parse_boat,parse_auto_calendar,parse_kawaguchi_official_meeting,mori_meeting_metadata,check_auto_official,race_time_type,collect,day_label,grade,autorace_grade,mori_race_numbers,sort_by_time,parse_keirin_archive,parse_keirin_race_times,collect_past_keirin,KEIRIN_ARCHIVE,KEIRIN_RACES
 D=date(2026,11,11)
 class ParserTests(unittest.TestCase):
     def test_autorace_grade(self):
@@ -39,8 +39,8 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(on_day['item']['race'],5)
         self.assertEqual(on_day['item']['races'],[5])
         self.assertEqual(on_day['item']['type'],'today')
-        self.assertEqual(next_day['item']['date'],'2026-11-09')
-        self.assertEqual(next_day['item']['type'],'next')
+        self.assertEqual(next_day['status'],'error')
+        self.assertNotIn('item',next_day)
         self.assertEqual(before['status'],'error')
         self.assertNotIn('item',before)
 
@@ -840,9 +840,6 @@ class ParserTests(unittest.TestCase):
             blocks.append(part)
         h='<main><h2>2026年11月 開催日程</h2>'+''.join(blocks)+'</main>'
         self.assertEqual(parse_auto_calendar(h,D),[{'name':'山陽','grade':'G2','timeType':None,'day':'初日'}])
-    def test_winticket_mori_calendar(self):
-        h='<h1>森且行</h1><h2>出場予定</h2><a>令和8年</a> 飯塚 オートレース 11/16〜11/18 川口 オートレース 11/22〜11/25 <h2>直近5走</h2>'
-        self.assertEqual(parse_mori_calendar(h,D)[0]['date'],'2026-11-16')
     def test_auto_classification(self):
         self.assertEqual(race_time_type('伊勢崎アフター５'),'ナイター')
         self.assertEqual(race_time_type('飯塚オーバーミッドナイト'),'ミッドナイト')
@@ -877,26 +874,6 @@ class ParserTests(unittest.TestCase):
         secondary=('<h1>2026年11月11日のボートレース全1場・12レース</h1>'
                    '<h2>蒲郡一般・3日目・レディースオールスター</h2>')
         self.assertTrue(parse_ikachi_boat(secondary,D,['蒲郡'],{'蒲郡'})[0]['girls'])
-    def test_assen_official(self):
-        h='<html><body>森 且行 出場情報 11月 07日(土)～10日(火) 川口/普通開催 '
-        h+='11月 22日(日)～25日(水) 川口/ナイト 11月 30日(月)～12月03日(木) 川口/ナイト</body></html>'
-        self.assertEqual([x['date'] for x in parse_assen(h,date(2026,11,12))],['2026-11-22','2026-11-30'])
-    def test_verified_future_cache(self):
-        old={'sections':{'mori':{'item':{'date':'2026-11-22','name':'川口','type':'next'}}}}
-        self.assertEqual(mori_previous_item(old,date(2026,11,12))['name'],'川口')
-        self.assertIsNone(mori_previous_item(old,date(2026,11,23)))
-    def test_mori_official_fallback(self):
-        # Freeze the runtime clock for this 2026-11-12 fixture. Otherwise, on
-        # 2026-11-13 the collector correctly chooses the historical branch,
-        # which is not what this future-schedule fallback test is testing.
-        h='<html><body>森且行 出場情報 11月 22日(日)～25日(水) 川口/普通開催</body></html>'
-        with patch('update.datetime') as clock, patch(
-                'update.fetch',side_effect=lambda s,url,params=None:
-                h if url==ASSEN else (_ for _ in ()).throw(RuntimeError('unavailable'))):
-            clock.now.return_value=datetime(2026,11,12,12,0,
-                                             tzinfo=__import__('update').TZ)
-            out=collect(date(2026,11,12),object())
-        self.assertEqual(out['sections']['mori']['item']['date'],'2026-11-22')
     def test_mori_kawaguchi_venue_calendar(self):
         official='<h4>テレ玉presents 川口ナイトレース(無観客開催)</h4><p>11/22(日) ～ 11/25(水)</p>'
         detail=parse_kawaguchi_official_meeting(official,date(2026,11,22))
@@ -931,7 +908,4 @@ class ParserTests(unittest.TestCase):
     def test_mori_missing_meeting_no_guessed_metadata(self):
         html='<h2>2026年12月 開催日程</h2>'
         self.assertEqual(mori_meeting_metadata(html,date(2026,11,22),'川口'),{})
-    def test_mori(self):
-        h='<p>出場予定</p><p>2026/11/11 川口 9R</p><h2>総合成績</h2>'
-        self.assertEqual(parse_mori(h,D),[{'date':'2026-11-11','name':'川口','race':9}])
 if __name__=='__main__':unittest.main()

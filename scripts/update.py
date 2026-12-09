@@ -5,7 +5,6 @@ import argparse, json, logging, re, sys
 import meeting_order
 import verified_sources
 import mori_racecards
-import mori_rosters
 import autorace_sessions
 import finals
 import history_cache
@@ -25,19 +24,15 @@ KEIRIN_ARCHIVE='https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/'
 KEIRIN_RACES='https://keirinhex.jp/races/{day}/'
 AUTO='https://www.winticket.jp/autorace/schedules/'
 BOAT='https://www.boatrace.jp/owpc/pc/race/index'
-MORI='https://www.winticket.jp/autorace/autoracer/2529/'
 MORI_HISTORY='https://handicapper.jp/riders/118'
 MORI_RACE_START='https://autorace.tokyo-sports.co.jp/list/race/{day}{venue}{race}'
 MORI_OFFICIAL_START='https://autorace.jp/race_info/{section}/{venue}/{date}_{race}'
 MORI_CHARILOTO_START='https://www.chariloto.com/auto/athletes/{day}/{venue}'
 MORI_DATED_RACE=mori_racecards.PREDICTIONS
 MORI_KAWAGUCHI_NIGHT=mori_racecards.KAWAGUCHI_NIGHT
-ASSEN='https://sp.atrc.jp/racer/racerasseninfo/player_id/2529'
-ODDSPARK='https://sp.oddspark.com/autorace/SpPlayerDetail.do?playerCd=2529'
 AUTO_OFFICIAL='https://autorace.jp/race_info/Program/'
-KAWAGUCHI_SCHEDULE='https://www.kawaguchiauto.jp/race-calender/'
 NIGHT_BOAT={'桐生','蒲郡','若松'}
-SOURCES={'keirin':KEIRIN,'keirin_archive':KEIRIN_ARCHIVE,'keirin_races':KEIRIN_RACES,'auto':AUTO,'auto_official':'https://autorace.jp/','auto_hamamatsu_official':'https://www.hamamatsuauto.jp/calendar/','auto_sanyo_official':'https://sanyoauto.jp/calendar/','soda':'https://so-da.jp/aud/top','soda_schedule':BOAT,'mori':MORI,'mori_history':MORI_HISTORY,'mori_start_time':MORI_RACE_START,'mori_official_start_time':MORI_OFFICIAL_START,'mori_chariloto_start_time':MORI_CHARILOTO_START,'mori_date_entrants':MORI_DATED_RACE,'mori_kawaguchi_start_times':MORI_KAWAGUCHI_NIGHT,'mori_official':ASSEN,'mori_racecard':ODDSPARK,'auto_racecard':AUTO_OFFICIAL,'mori_venue_schedule':KAWAGUCHI_SCHEDULE}
+SOURCES={'keirin':KEIRIN,'keirin_archive':KEIRIN_ARCHIVE,'keirin_races':KEIRIN_RACES,'auto':AUTO,'auto_official':'https://autorace.jp/','auto_hamamatsu_official':'https://www.hamamatsuauto.jp/calendar/','auto_sanyo_official':'https://sanyoauto.jp/calendar/','soda':'https://so-da.jp/aud/top','soda_schedule':BOAT,'mori':MORI_DATED_RACE,'mori_history':MORI_HISTORY,'mori_start_time':MORI_RACE_START,'mori_official_start_time':MORI_OFFICIAL_START,'mori_chariloto_start_time':MORI_CHARILOTO_START,'mori_date_entrants':MORI_DATED_RACE,'mori_kawaguchi_start_times':MORI_KAWAGUCHI_NIGHT,'auto_racecard':AUTO_OFFICIAL}
 KEIRIN_NAMES=meeting_order.KEIRIN_VENUES
 AUTO_NAMES={'川口':'kawaguchi','伊勢崎':'isesaki','浜松':'hamamatsu','飯塚':'iizuka','山陽':'sanyo'}
 SODA_NAMES=meeting_order.SODA_VENUES
@@ -408,26 +403,6 @@ def mori_meeting_metadata(schedule_html,scheduled,name,official_html=None):
                     details.pop(key,None)
     return details
 
-def parse_mori_calendar(html,today):
-    """WINTICKET race meeting assignments; days/race numbers are not guaranteed."""
-    soup=BeautifulSoup(html,'html.parser')
-    for tag in soup(['script','style','noscript']):tag.decompose()
-    text=normalize('NFKC',soup.get_text(' ',strip=True))
-    if '森且行' not in text:raise ValueError('選手プロフィールを検証できません')
-    start=text.find('出場予定')
-    if start<0:raise ValueError('出場予定欄がありません')
-    end=text.find('直近5走',start)
-    block=text[start:end if end>start else start+2500]
-    entries=[]
-    for m in re.finditer(r'(川口|伊勢崎|浜松|飯塚|山陽)\s*オートレース\s*(\d{1,2})\s*/\s*(\d{1,2})\s*[〜～~\-]+\s*(\d{1,2})\s*/\s*(\d{1,2})',block):
-        bounds=period(today,*map(int,m.group(2,3,4,5)))
-        if not bounds or bounds[1]<today:continue
-        current=bounds[0]<=today<=bounds[1]
-        entries.append({'date':today.isoformat() if current else bounds[0].isoformat(),
-                        'name':m.group(1),'type':'today' if current else 'next',
-                        'unconfirmed':True})
-    return sorted(entries,key=lambda x:x['date'])
-
 def parse_boat(html,today):
     soup=BeautifulSoup(html,'html.parser')
     result={}
@@ -452,44 +427,6 @@ def parse_boat(html,today):
                           'girls':ladies}
     if not result and len(soup.select('tr'))<12:raise ValueError('BOAT RACE公式開催表の構造を解析できません')
     return [result[name] for name in SODA_NAMES if name in result]
-
-def parse_mori(html,today):
-    soup=BeautifulSoup(html,'html.parser')
-    text=soup.get_text(' ',strip=True)
-    start=text.find('出場予定')
-    if start<0:return []
-    ends=[text.find(tag,start) for tag in ('総合成績','成績 全国ランキング','出走履歴')]
-    end=min((x for x in ends if x>start),default=start+2500)
-    block=text[start:end]
-    entries=[]
-    for m in re.finditer(r'(20\d{2})\s*[/-]\s*(\d{1,2})\s*[/-]\s*(\d{1,2})\s+.{0,38}?(川口|伊勢崎|浜松|飯塚|山陽)\s*(\d{1,2})\s*R',block,re.I):
-        try:dt=date(*map(int,m.group(1,2,3)))
-        except ValueError:continue
-        if dt>=today:entries.append({'date':dt.isoformat(),'name':m.group(4),'race':int(m.group(5))})
-    return sorted(entries,key=lambda e:(e['date'],e['race']))
-
-def parse_assen(html,today):
-    """Parse official racer assignments, including events crossing month boundaries."""
-    soup=BeautifulSoup(html,'html.parser')
-    for tag in soup(['script','style','noscript']):tag.decompose()
-    text=normalize('NFKC',soup.get_text(' ',strip=True))
-    if '森且行' not in re.sub(r'\s+','',text):raise ValueError('公式選手情報を検証できません')
-    start=text.find('出場情報')
-    if start<0:raise ValueError('公式出場情報欄がありません')
-    pattern=(r'(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*\([^)]{0,6}\))?\s*[～〜~\-]\s*'
-             r'(?:(\d{1,2})\s*月\s*)?(\d{1,2})\s*日(?:\s*\([^)]{0,6}\))?\s*'
-             r'(川口|伊勢崎|浜松|飯塚|山陽)\s*/')
-    entries=[]
-    for m in re.finditer(pattern,text[start:]):
-        start_m,start_d=int(m.group(1)),int(m.group(2))
-        end_m,end_d=int(m.group(3) or m.group(1)),int(m.group(4))
-        bounds=period(today,start_m,start_d,end_m,end_d)
-        if not bounds or bounds[1]<today:continue
-        current=bounds[0]<=today<=bounds[1]
-        entries.append({'date':today.isoformat() if current else bounds[0].isoformat(),
-                        'name':m.group(5),'type':'today' if current else 'next','unconfirmed':True})
-    return sorted(entries,key=lambda x:x['date'])
-
 
 def parse_mori_history(html):
     """Extract verified dated race appearances, not the current planned schedule.
@@ -527,115 +464,23 @@ def parse_mori_history(html):
 
 
 def collect_past_mori(s,selected,auto_html=None):
-    """Resolve a historical display date from actual race records.
-
-    Never use future assignments scraped today as if they were known on a
-    historical date. A future race in completed history is retrospective,
-    and can only be used when no race occurred on the selected day.
-    """
+    """Only actual appearances on the selected historical date."""
     try:
         records=parse_mori_history(fetch(s,MORI_HISTORY))
     except Exception as e:
         log.warning('森選手の過去日出走履歴: %s',e)
         return bad('指定日の出走履歴を確認できません')
-    # A limited recent-history table cannot certify older dates.
-    if selected.isoformat()<records[0]['date']:
-        return bad('指定日が取得可能な出走履歴の範囲外です')
-    matches=[item for item in records if item['date']>=selected.isoformat()]
-    if not matches:
-        return bad('指定日以降の出走情報を確認できません')
-    earliest=matches[0]['date']
-    day_items=[item for item in matches if item['date']==earliest]
+    day_items=[item for item in records if item['date']==selected.isoformat()]
+    if not day_items:return bad('指定日の出走記録を確認できません')
     venue=day_items[0]['name']
-    if any(item['name']!=venue for item in day_items):
-        log.warning('同日に森選手の異なる開催場が記録されています: %s',day_items)
-        return bad('出走履歴の開催場が一致しません')
+    if any(item['name']!=venue for item in day_items):return bad('出走履歴の開催場が一致しません')
     numbers=sorted({item['race'] for item in day_items})
-    item={'date':earliest,'name':venue,'type':'today' if earliest==selected.isoformat() else 'next',
-          'race':numbers[0],'races':numbers,'source':'historical-results'}
+    item={'date':selected.isoformat(),'name':venue,'type':'today','race':numbers[0],
+          'races':numbers,'source':'historical-results'}
     if auto_html:
-        try:
-            item.update(mori_meeting_metadata(auto_html,date.fromisoformat(earliest),venue))
-        except Exception as exc:log.info('森選手の過去日開催グレードを照合できません: %s',exc)
+        try:item.update(mori_meeting_metadata(auto_html,selected,venue))
+        except Exception as exc:log.info('森選手の過去日開催グレード: %s',exc)
     return ok(item=item)
-
-
-def mori_previous_item(previous,today):
-    """Retain a verified assignment only while its displayed date is still in the future."""
-    if not isinstance(previous,dict):return None
-    section=previous.get('sections',{}).get('mori',{})
-    item=section.get('item') if isinstance(section,dict) else None
-    if not isinstance(item,dict) or item.get('name') not in AUTO_NAMES:return None
-    try:dt=date.fromisoformat(item.get('date',''))
-    except (TypeError,ValueError):return None
-    if dt<today:return None
-    if item.get('type')=='today' and dt!=today:return None
-    return item
-
-
-def mori_future_assignments(section,target,observed_on=None):
-    """Keep all independently acquired future assignments, not just the visible one."""
-    if not isinstance(section,dict):return []
-    raw=section.get('futureAssignments',[])
-    raw=list(raw) if isinstance(raw,list) else []
-    if isinstance(section.get('item'),dict):raw.append(section['item'])
-    found={}
-    for item in raw:
-        if not isinstance(item,dict) or item.get('type')!='next' or item.get('name') not in AUTO_NAMES:continue
-        try:dt=date.fromisoformat(item['date'])
-        except (KeyError,TypeError,ValueError):continue
-        if not 0<(dt-target).days<=45:continue
-        clean={k:v for k,v in item.items() if k not in ('race','races','startTimes')}
-        try:
-            verified=date.fromisoformat(clean.get('verifiedOn',clean.get('retainedFromDate',(observed_on or target).isoformat())))
-        except (TypeError,ValueError):continue
-        if not 0<=(target-verified).days<=14:continue
-        clean['verifiedOn']=verified.isoformat()
-        found.setdefault((item['date'],item['name']),clean)
-    return sorted(found.values(),key=lambda x:(x['date'],x['name']))
-
-
-def mori_recent_assignments(target, root=None, lookback_days=14):
-    """Reuse a recently verified future assignment across midnight outages.
-
-    Daily snapshots are keyed by their own calendar date, so a normal
-    same-day history lookup cannot retain yesterday's next appearance.
-    Read only previously published, successful Mori sections; never
-    fabricate a race number, turn an upcoming assignment into a confirmed
-    same-day start, or bring forward a meeting that has already begun.
-    """
-    root=Path(root) if root is not None else ROOT
-    for age in range(1,lookback_days+1):
-        snapshot_date=target-timedelta(days=age)
-        path=root/'data'/'history'/(snapshot_date.isoformat()+'.json')
-        try:
-            saved=json.loads(path.read_text(encoding='utf-8'))
-            if not isinstance(saved,dict) or saved.get('date')!=snapshot_date.isoformat():
-                continue
-            section=saved.get('sections',{}).get('mori',{})
-            if not isinstance(section,dict) or section.get('status') not in ('ok','cached','partial'):
-                continue
-            future=mori_future_assignments(section,target,snapshot_date)
-            if not future:continue
-            retained=[]
-            for item in future:
-                verified=date.fromisoformat(item.get('verifiedOn',item.get('retainedFromDate',snapshot_date.isoformat())))
-                if not 0<=(target-verified).days<=14:continue
-                if (date.fromisoformat(item['date'])-verified).days>45:continue
-                retained.append(dict(item,verifiedOn=verified.isoformat(),retainedFromDate=verified.isoformat()))
-            if retained:return retained
-        except (OSError,TypeError,ValueError,AttributeError):
-            continue
-    return []
-
-
-def mori_recent_assignment(target, root=None, lookback_days=14):
-    items=mori_recent_assignments(target,root,lookback_days)
-    return items[0] if items else None
-
-
-AUTO_SITE_CODES={'川口':'02','伊勢崎':'03','浜松':'04','飯塚':'05','山陽':'06'}
-
 
 
 def parse_mori_race_start(html,selected,venue,race):
@@ -755,7 +600,8 @@ def mori_start_times(s,item,previous=None,selected=None):
     # The selected date must match the verified rider appearance date.
     if selected is not None and day!=selected:return item
     venue=AUTO_SITE_CODES[item['name']]
-    found={}
+    found={str(n):item.get('startTimes',{}).get(str(n)) for n in races
+           if re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',str(item.get('startTimes',{}).get(str(n))))}
     # A dated race-list table supplies each scheduled start independently;
     # unlike the official JS-rendered racecard, it is readable by our collector.
     source=MORI_CHARILOTO_START.format(day=day.isoformat(),
@@ -853,187 +699,119 @@ def collect(today,s,previous=None,only=None):
             except Exception as exc:
                 log.exception('%s 取得処理失敗',category)
                 sections[category]=verified_sources.cached_section(previous,today,category) or bad(exc)
-    if only is not None and 'mori' not in only and 'mori' in sections:
-        out['finals']=finals.collect(s,today,sections,active,previous)
-        return out
-    if today<datetime.now(TZ).date():
-        sections['mori']=collect_past_mori(s,today)
-        # Historical rider results can inherit same-day grade/slot only from a
-        # confirmed venue meeting, never from the *current* future calendar.
-        item=sections['mori'].get('item')
-        if item and item.get('type')=='today':
-            matches=[x for x in sections['auto'].get('items',[])
-                     if x['name']==item['name'] or
-                        (item['name']=='川口' and x['name']=='川口２')]
-            if len(matches)==1:
-                for field in ('grade','timeType'):
-                    if matches[0].get(field):item[field]=matches[0][field]
-        if item and item.get('type')=='today':
-            mori_start_times(s,item,previous,today)
-        if sections['mori']['status']=='error' and isinstance(previous,dict) and previous.get('date')==today.isoformat():
-            old=previous.get('sections',{}).get('mori')
-            if isinstance(old,dict) and old.get('status') in ('ok','cached') and old.get('item',{}).get('source')=='historical-results':
-                sections['mori']=dict(old,status='cached',note='同日・前回確認済みの出走履歴を表示')
-        out['finals']=finals.collect(s,today,sections,active,previous)
-        return out
-    candidates={}
-    for url,parser,source in (
-            (ASSEN,parse_assen,'official'),
-            (MORI,parse_mori_calendar,'winticket'),
-            (ODDSPARK,parse_mori,'oddspark'),
-            (mori_racecards.ODDSPARK_DESKTOP,mori_racecards.oddspark_desktop_assignments,'oddspark-desktop')):
-        try:
-            for item in parser(fetch(s,url),today):
-                candidate=dict(item)
-                dt=date.fromisoformat(candidate['date'])
-                if dt<today or candidate.get('name') not in AUTO_NAMES:continue
-                candidate.setdefault('type','today' if dt==today else 'next')
-                candidate.setdefault('sourceUrl',url)
-                candidate['verifiedOn']=today.isoformat()
-                candidates.setdefault((candidate['date'],candidate['name']),[]).append((source,candidate))
-        except Exception as e:log.warning('森選手 %s 日程取得失敗: %s',source,e)
-    import os
-    if os.environ.get('MORI_BROWSER_SEARCH')=='1':
-        try:
-            for candidate in mori_racecards.browser_official_assignments(today):
-                candidate['verifiedOn']=today.isoformat()
-                candidates.setdefault((candidate['date'],candidate['name']),[]).append(
-                    ('official-national-search',candidate))
-        except Exception as exc:log.warning('森選手 公式全国あっせん検索: %s',exc)
-        if not any(iso>today.isoformat() for iso,venue in candidates):
-            try:
-                for candidate in mori_racecards.browser_profile_assignments(today):
-                    candidate['verifiedOn']=today.isoformat()
-                    candidates.setdefault((candidate['date'],candidate['name']),[]).append(
-                        ('official-profile-browser',candidate))
-            except Exception as exc:log.warning('森選手 公式プロフィール: %s',exc)
-    # A host's explicitly dated entrant list is independent of the three
-    # blocked profile endpoints; never infer entry from a venue calendar.
-    try:
-        for candidate in mori_racecards.kawaguchi_night_assignment(
-                fetch(s,MORI_KAWAGUCHI_NIGHT),today):
-            candidate['verifiedOn']=today.isoformat()
-            candidates.setdefault((candidate['date'],candidate['name']),[]).append(
-                ('kawaguchi-featured',candidate))
-    except Exception as e:log.info('森選手 川口公式注目選手: %s',e)
-    # Dated rider entries are independent of the three profile endpoints:
-    # all three often return HTTP 403 from GitHub-hosted runners.  Read only
-    # confirmed meetings (and independently confirm today's name and race).
-    if sections['auto'].get('status') in ('ok','cached','partial','error'):
-        seen_venues=set()
-        # Even when schedule parsing fails, query every venue's dated card.
-        meetings=sections['auto'].get('items',[])
-        if sections['auto'].get('status')!='ok':
-            meetings=[*meetings,*[{'name':name} for name in AUTO_NAMES]]
-        for meeting in meetings:
-            venue=meeting.get('name')
-            if venue=='川口２':venue='川口'
-            if venue not in AUTO_NAMES or venue in seen_venues:continue
-            seen_venues.add(venue)
-            url=MORI_DATED_RACE.format(
-                venue=mori_racecards.CODES[venue],day=today.isoformat())
-            try:
-                races=mori_racecards.predictions(fetch(s,url),today,venue)
-                if races:
-                    candidate={'date':today.isoformat(),'name':venue,
-                               'type':'today','races':races,
-                               'race':races[0],'source':'dated-entrant-list'}
-                    candidates.setdefault((candidate['date'],venue),[]).append(
-                        ('dated-racecard',candidate))
-            except Exception as exc:
-                log.warning('森選手 %s 当日出走表取得失敗: %s',venue,exc)
-    # Always discover upcoming meetings independently of blocked profiles.
-    # A public roster must establish the rider, not just the venue calendar.
-    roster_audit={}
-    try:
-        known=[(date.fromisoformat(iso),venue,records[0][1])
-               for (iso,venue),records in candidates.items() if iso>today.isoformat()]
-        rows,roster_audit=mori_rosters.collect(s,today,active,known,
-            browser=os.environ.get('MORI_BROWSER_SEARCH')=='1')
-        for candidate in rows:
-            candidate['verifiedOn']=today.isoformat()
-            key=(candidate['date'],candidate['name'])
-            candidates.setdefault(key,[]).append((candidate['source'],candidate))
-    except Exception as exc:log.warning('森選手 全国開催別探索失敗: %s',exc)
-    future=[]
-    if candidates:
-        scored=[]
-        for key,records in candidates.items():
-            sources={name for name,_ in records}
-            item=next((x for _,x in records if x.get('type')=='today' and isinstance(x.get('race'),int)),None)
-            if item is None:item=next((x for name,x in records if name=='official'),records[0][1])
-            item=dict(item)
-            # Match only same-date, same-venue evidence for grade and slot.
-            for _,evidence in records:
-                for field in ('grade','timeType','meetingEnd','sourceUrl'):
-                    if evidence.get(field):item.setdefault(field,evidence[field])
-            item['confirmedBy']=sorted(sources)
-            if item.get('type')=='next' and item['date']>today.isoformat():
-                future.append(dict(item))
-            races=mori_race_numbers(records)
-            if races:
-                item['races']=races
-                item['race']=races[0]  # preserve the existing single-race data field
-            scored.append((item['date'],0 if len(sources)>=2 else 1,0 if 'official' in sources else 1,item))
-        item=min(scored,key=lambda x:x[:3])[3]
-        # Resolve the exact future/current event in the published calendar.
-        # Do not invent a grade/time from the rider's biography or past races.
-        scheduled=date.fromisoformat(item['date'])
-        try:
-            monthly_html=auto_html if 'auto_html' in locals() else fetch(s,AUTO)
-            venue_html=None
-            if item['name']=='川口':
-                try:venue_html=fetch(s,KAWAGUCHI_SCHEDULE)
-                except Exception as e:log.info('森選手の川口公式開催日程を照合できません: %s',e)
-            item.update(mori_meeting_metadata(monthly_html,scheduled,item['name'],venue_html))
-        except Exception as e:log.warning('森選手の次回開催属性を確認できません: %s',e)
-        # The verified race-calendar row contains the correct meeting
-        # grade/slot, even when WINTICKET's month endpoint is unavailable.
-        if item['type']=='today':
-            matching=[r for r in sections['auto'].get('items',[])
-                      if r.get('name')==item['name']]
-            if len(matching)==1:
-                for field in ('grade','timeType'):
-                    if matching[0].get(field):
-                        item.setdefault(field,matching[0][field])
-        if item['type']=='today' and not item.get('races') and not isinstance(item.get('race'),int):
-            sections['mori']={'status':'partial','items':[],'item':item,'message':'出走R確認中'}
-        else:sections['mori']=ok(item=item)
-        mori_start_times(s,item,previous,today)
+    saved=sections.get('mori',{})
+    item=saved.get('item') or {}
+    if (only is None or 'mori' in only or 'auto' in only or
+        (item and (item.get('date')!=today.isoformat() or item.get('type')!='today')) or
+        (not item and saved.get('absenceVerified') is not True)):
+        sections['mori']=collect_daily_mori(s,today,sections['auto'],previous)
     else:
-        retained=mori_future_assignments(
-            previous.get('sections',{}).get('mori',{}) if isinstance(previous,dict) else {},today)
-        cached=retained[0] if retained else mori_previous_item(previous,today)
-        if not cached:
-            retained=mori_recent_assignments(today)
-            cached=retained[0] if retained else None
-        if cached:
-            sections['mori']=dict(ok(item=cached),status='cached',futureAssignments=retained,
-                                  note='取得元が失敗したため、直近の確認済み次回予定を継続')
-            log.warning('森選手: 確認済みの次回予定を継続 %s %s (元データ日付 %s)',
-                        cached['date'],cached['name'],
-                        cached.get('retainedFromDate',today.isoformat()))
-        else:
-            sections['mori']=bad('公式・WINTICKET・オッズパークの日程を確認できません')
-    # Fresh future assignments survive even while today's actual race is shown.
-    # Do not revive stale assignments if a newer confirmed future is present.
-    if future:
-        # Partial source success is not proof that other future meetings were
-        # cancelled. Keep separately verified later dates within the TTL.
-        prior=mori_future_assignments(
-            previous.get('sections',{}).get('mori',{}) if isinstance(previous,dict) else {},today)
-        if not prior:prior=mori_recent_assignments(today)
-        sections['mori']['futureAssignments']=mori_future_assignments(
-            {'futureAssignments':future+prior},today)
-    elif sections['mori'].get('status') in ('ok','cached','partial'):
-        stored=mori_future_assignments(
-            previous.get('sections',{}).get('mori',{}) if isinstance(previous,dict) else {},today)
-        if not stored:
-            stored=mori_recent_assignments(today)
-        if stored:sections['mori']['futureAssignments']=stored
-    sections['mori']['rosterVerification']=roster_audit
+        saved.pop('futureAssignments',None)
+        saved.pop('rosterVerification',None)
     out['finals']=finals.collect(s,today,sections,active,previous)
     return out
+
+
+def collect_daily_mori(s,selected,auto,previous=None):
+    """Verify actual entrants on the selected date; no future lookups."""
+    from concurrent.futures import ThreadPoolExecutor
+    by_venue={}
+    for row in auto.get('items',[]):
+        name=row.get('name')
+        venue='川口' if name=='川口２' else name
+        if venue in AUTO_NAMES:by_venue.setdefault(venue,[]).append(row)
+    national={}
+    try:national=mori_racecards.national_races(fetch(s,mori_racecards.PREDICTION_INDEX),selected)
+    except Exception as exc:log.info('森選手 日別全国開催一覧: %s',exc)
+    venues=set(by_venue)|set(national)
+    schedule_complete=bool(national) and set(national)==venues and all(len(rows)==1 for rows in by_venue.values())
+    if not schedule_complete:
+        schedule_complete=(auto.get('status')=='ok' and bool(by_venue) and
+                           all(len(rows)==1 and len(rows[0].get('confirmedBy',[]))>=2 for rows in by_venue.values()) and
+                           (not national or set(national)==set(by_venue)))
+    if not schedule_complete:venues.update(AUTO_NAMES)
+    audit={'date':selected.isoformat(),'venues':sorted(venues),'checked':[],
+           'unconfirmed':[],'scheduleComplete':schedule_complete}
+    matches={}
+    def read_venue(venue):
+        expected=set(national.get(venue,[]))
+        start_times={}
+        uri=MORI_CHARILOTO_START.format(day=selected.isoformat(),venue=mori_racecards.CODES[venue])
+        try:
+            clocks=parse_mori_chariloto_starts(fetch(s,uri),selected,venue,range(1,13))
+            if set(clocks)==set(range(1,max(clocks)+1)) and len(clocks)>=6:
+                if expected and expected!=set(clocks):raise ValueError('全国一覧と日別レース数が不一致')
+                expected=set(clocks)
+                start_times={str(n):v for n,v in clocks.items()}
+        except Exception as exc:log.info('森選手 %s 当日R一覧: %s',venue,exc)
+        url=MORI_DATED_RACE.format(venue=mori_racecards.CODES[venue],day=selected.isoformat())
+        try:
+            html=fetch(s,url)
+            races=set(mori_racecards.predictions(html,selected,venue))
+        except Exception as exc:
+            log.info('森選手 %s 当日選手一覧: %s',venue,exc)
+            html=None;races=set()
+        checked=set()
+        for n in sorted(expected):
+            riders=None
+            if html:
+                try:riders=finals.parse_chariloto_entries(html,selected,venue,n)
+                except Exception:pass
+            if riders is None:
+                try:
+                    card=finals.parse_autorace_race(fetch(s,MORI_RACE_START.format(
+                        day=selected.strftime('%Y%m%d'),venue=AUTO_SITE_CODES[venue],race=n)),
+                        selected,venue,n,'普通',require_final=False)
+                    riders=card['riders']
+                    if card.get('startTime'):start_times.setdefault(str(n),card['startTime'])
+                except Exception:continue
+            checked.add(n)
+            if any(mori_racecards.compact(x['name'])=='森且行' and x.get('status')!='scratched' for x in riders):races.add(n)
+            else:races.discard(n)
+        # A discrepancy in the expected race count must not certify absence.
+        return venue,sorted(races),start_times,bool(expected and checked==expected),sorted(expected),sorted(checked)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for venue,races,times,complete,expected,checked in pool.map(read_venue,sorted(venues)):
+            audit['checked' if complete else 'unconfirmed'].append({'venue':venue,'expectedRaces':expected,'checkedRaces':checked})
+            if races:matches[venue]=(races,times)
+    complete=schedule_complete and not audit['unconfirmed'] and bool(venues)
+    if len(matches)>1:
+        result=bad('森選手の出走場が複数あり照合できません')
+    elif matches:
+        venue,(races,times)=next(iter(matches.items()))
+        item={'date':selected.isoformat(),'type':'today','name':venue,'race':races[0],
+              'races':races,'source':'dated-entrant-list','confirmedBy':['dated-racecard']}
+        rows=by_venue.get(venue,[])
+        if len(rows)==1:
+            for field in ('grade','timeType'):
+                if rows[0].get(field):item[field]=rows[0][field]
+        if times:item['startTimes']={str(n):times[str(n)] for n in races if str(n) in times}
+        mori_start_times(s,item,previous,selected)
+        result=ok(item=item)
+        if not complete:
+            result['status']='partial';result['message']='当日の全出走表の照合を継続'
+    elif complete:
+        result=dict(ok(),absenceVerified=True,note='当日開催全場の全レース出走表で不出走を確認')
+    else:
+        result=bad('当日の全出走表を確認できません')
+        if selected<datetime.now(TZ).date():
+            history=collect_past_mori(s,selected)
+            if history.get('item'):
+                result=history
+                item=result['item']
+                rows=by_venue.get(item['name'],[])
+                if len(rows)==1:
+                    for field in ('grade','timeType'):
+                        if rows[0].get(field):item[field]=rows[0][field]
+                mori_start_times(s,item,previous,selected)
+        if result.get('status')=='error' and isinstance(previous,dict) and previous.get('date')==selected.isoformat():
+            prior=previous.get('sections',{}).get('mori',{}).get('item') or {}
+            if prior.get('type')=='today' and prior.get('date')==selected.isoformat() and prior.get('races'):
+                from copy import deepcopy
+                result=dict(ok(item=deepcopy(prior)),status='cached',note='同日確認済み出走を保持')
+    result['verification']=audit
+    return result
+
 
 def load_same_date_evidence(target,snapshot,root=ROOT):
     """Merge tomorrow's reserve, archived records and the last saved day.
