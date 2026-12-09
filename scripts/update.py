@@ -483,6 +483,9 @@ def collect_past_mori(s,selected,auto_html=None):
     return ok(item=item)
 
 
+AUTO_SITE_CODES={'川口':'02','伊勢崎':'03','浜松':'04','飯塚':'05','山陽':'06'}
+
+
 def parse_mori_race_start(html,selected,venue,race):
     """Extract the *scheduled start*, not the betting cutoff, from one dated racecard.
 
@@ -736,11 +739,15 @@ def collect_daily_mori(s,selected,auto,previous=None):
     def read_venue(venue):
         expected=set(national.get(venue,[]))
         start_times={}
+        count_conflict=False
         uri=MORI_CHARILOTO_START.format(day=selected.isoformat(),venue=mori_racecards.CODES[venue])
         try:
             clocks=parse_mori_chariloto_starts(fetch(s,uri),selected,venue,range(1,13))
             if set(clocks)==set(range(1,max(clocks)+1)) and len(clocks)>=6:
-                if expected and expected!=set(clocks):raise ValueError('全国一覧と日別レース数が不一致')
+                if expected and expected!=set(clocks):
+                    count_conflict=True
+                    expected.update(clocks)
+                    raise ValueError('全国一覧と日別レース数が不一致')
                 expected=set(clocks)
                 start_times={str(n):v for n,v in clocks.items()}
         except Exception as exc:log.info('森選手 %s 当日R一覧: %s',venue,exc)
@@ -769,7 +776,7 @@ def collect_daily_mori(s,selected,auto,previous=None):
             if any(mori_racecards.compact(x['name'])=='森且行' and x.get('status')!='scratched' for x in riders):races.add(n)
             else:races.discard(n)
         # A discrepancy in the expected race count must not certify absence.
-        return venue,sorted(races),start_times,bool(expected and checked==expected),sorted(expected),sorted(checked)
+        return venue,sorted(races),start_times,bool(expected and checked==expected and not count_conflict),sorted(expected),sorted(checked)
     with ThreadPoolExecutor(max_workers=3) as pool:
         for venue,races,times,complete,expected,checked in pool.map(read_venue,sorted(venues)):
             audit['checked' if complete else 'unconfirmed'].append({'venue':venue,'expectedRaces':expected,'checkedRaces':checked})
