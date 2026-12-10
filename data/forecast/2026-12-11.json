@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "createdAt": "2026-12-10T08:24+09:00",
+  "createdAt": "2026-12-10T23:23+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -226,7 +226,8 @@
           "name": "飯塚",
           "girls": false,
           "confirmedBy": [
-            "飯塚オート公式出走表"
+            "飯塚オート公式出走表",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "2日目",
@@ -240,7 +241,8 @@
           "name": "川口",
           "girls": false,
           "confirmedBy": [
-            "川口オート公式日程"
+            "川口オート公式日程",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "2日目",
@@ -255,10 +257,11 @@
       "verification": {
         "providers": {
           "川口オート公式日程": 1,
-          "飯塚オート公式出走表": 1
+          "飯塚オート公式出走表": 1,
+          "チャリロト日別": 2
         },
-        "crossConfirmed": 0,
-        "singleSource": 2,
+        "crossConfirmed": 2,
+        "singleSource": 0,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 2,
@@ -390,20 +393,12 @@
         ],
         "unconfirmedChariloto": [
           {
-            "name": "川口",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
-          },
-          {
             "name": "伊勢崎",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2026-12-11"
           },
           {
             "name": "浜松",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/004/2026-12-11"
-          },
-          {
-            "name": "飯塚",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
           },
           {
             "name": "山陽",
@@ -416,87 +411,99 @@
       "status": "ok",
       "items": [
         {
-          "name": "戸田",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "3日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "多摩川",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "4日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
           "name": "三国",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "最終日",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "びわこ",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "初日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "宮島",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "2日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "芦屋",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "2日目",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "戸田",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "3日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "多摩川",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "4日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "びわこ",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "初日",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "宮島",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "2日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
@@ -532,15 +539,16 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 8
+          "BOAT RACE公式": 8,
+          "ボートレースサーチ開催一覧": 6
         },
-        "crossConfirmed": 0,
-        "singleSource": 8,
+        "crossConfirmed": 6,
+        "singleSource": 2,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 8,
           "day": 8,
-          "timeType": 2,
+          "timeType": 8,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -573,10 +581,6 @@
           [
             "きょうの競艇",
             "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2026-12-11"
-          ],
-          [
-            "ボートレースサーチ開催一覧",
-            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2026-12-11/"
           ]
         ]
       },
