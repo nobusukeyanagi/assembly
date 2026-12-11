@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "updatedAt": "2026-12-11T17:01+09:00",
+  "updatedAt": "2026-12-11T19:55+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -778,43 +778,35 @@
     }
   },
   "fetchHealth": {
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
+    },
     "autorace.jp": {
       "ok": 6,
       "error": 0,
       "reasons": {}
     },
-    "autorace.tokyo-sports.co.jp": {
+    "www.kawaguchiauto.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "autoracelab.com": {
+    "www.isesaki-auto.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "boatrace-search.com": {
-      "ok": 1,
+    "www.iizuka-auto.jp": {
+      "ok": 3,
       "error": 0,
       "reasons": {}
     },
-    "ctc.gr.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "keirin.jp": {
+    "www.hamamatsuauto.jp": {
       "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "keirin.kdreams.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "keirinhex.jp": {
-      "ok": 1,
       "error": 0,
       "reasons": {}
     },
@@ -830,11 +822,6 @@
         "403": 5
       }
     },
-    "www.boatrace.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
     "www.chariloto.com": {
       "ok": 8,
       "error": 3,
@@ -842,37 +829,33 @@
         "404": 3
       }
     },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.ikachi.org": {
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.isesaki-auto.jp": {
+    "autorace.tokyo-sports.co.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
+    }
+  },
+  "recovery": {
+    "attempted": {
+      "auto": [
+        "飯塚 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "remaining": {
+      "auto": [
+        "飯塚 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     }
   }
 }
