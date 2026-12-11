@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "updatedAt": "2026-12-11T06:04+09:00",
+  "updatedAt": "2026-12-11T10:28+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -779,6 +779,36 @@
     }
   },
   "fetchHealth": {
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "autoracelab.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
     "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
@@ -790,48 +820,6 @@
       "reasons": {
         "404": 1
       }
-    },
-    "keirin.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "ctc.gr.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
-    },
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
     },
     "sanyoauto.jp": {
       "ok": 2,
@@ -845,6 +833,11 @@
         "403": 5
       }
     },
+    "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
     "www.chariloto.com": {
       "ok": 8,
       "error": 3,
@@ -852,12 +845,12 @@
         "404": 3
       }
     },
-    "autoracelab.com": {
-      "ok": 1,
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
       "error": 0,
       "reasons": {}
     },
-    "www.boatrace.jp": {
+    "www.iizuka-auto.jp": {
       "ok": 3,
       "error": 0,
       "reasons": {}
@@ -867,42 +860,22 @@
       "error": 0,
       "reasons": {}
     },
-    "boatrace-search.com": {
+    "www.isesaki-auto.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "autorace.tokyo-sports.co.jp": {
+    "www.kawaguchiauto.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "keirin": [
-        "対象日データ未更新"
-      ],
-      "auto": [
-        "対象日データ未更新"
-      ],
-      "soda": [
-        "対象日データ未更新"
-      ],
-      "mori": [
-        "対象日データ未更新"
-      ],
-      "finals": [
-        "対象日データ未更新"
-      ]
     },
-    "remaining": {
-      "auto": [
-        "飯塚 開催区分"
-      ],
-      "mori": [
-        "開催区分"
-      ]
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
     }
   }
 }
