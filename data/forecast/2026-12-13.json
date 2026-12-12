@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "createdAt": "2026-12-12T10:28+09:00",
+  "createdAt": "2026-12-12T23:45+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -11,6 +11,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
             "CTC開催日程"
@@ -29,6 +30,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -46,6 +48,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -63,6 +66,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -80,6 +84,7 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -87,6 +92,7 @@
           "day": "最終日",
           "timeType": "ナイター",
           "girlsConfirmedBy": [
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -135,6 +141,7 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 7,
+          "KEIRIN HEX": 5,
           "KEIRIN.JP": 7,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 7
@@ -177,14 +184,28 @@
             "楽天Kドリームス"
           ]
         },
-        "conflicts": [],
+        "conflicts": [
+          {
+            "name": "佐世保",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "4日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "前橋",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          }
+        ],
         "ignoredFields": [],
-        "errors": [
-          [
-            "KEIRIN HEX",
-            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261213/"
-          ]
-        ]
+        "errors": []
       }
     },
     "auto": {
@@ -194,7 +215,8 @@
           "name": "伊勢崎",
           "girls": false,
           "confirmedBy": [
-            "伊勢崎オート公式日程"
+            "伊勢崎オート公式日程",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "初日",
@@ -208,25 +230,27 @@
           "name": "飯塚",
           "girls": false,
           "confirmedBy": [
-            "飯塚オート公式開催案内"
+            "飯塚オート公式出走表",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "初日",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "飯塚オート公式開催案内",
-            "day": "飯塚オート公式開催案内",
-            "timeType": "飯塚オート公式開催案内"
+            "grade": "飯塚オート公式出走表",
+            "day": "飯塚オート公式出走表",
+            "timeType": "飯塚オート公式出走表"
           }
         }
       ],
       "verification": {
         "providers": {
           "伊勢崎オート公式日程": 1,
-          "飯塚オート公式開催案内": 1
+          "飯塚オート公式出走表": 1,
+          "チャリロト日別": 2
         },
-        "crossConfirmed": 0,
-        "singleSource": 2,
+        "crossConfirmed": 2,
+        "singleSource": 0,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 2,
@@ -303,7 +327,7 @@
           "伊勢崎オート公式日程": [
             "伊勢崎"
           ],
-          "飯塚オート公式開催案内": [
+          "飯塚オート公式出走表": [
             "飯塚"
           ]
         },
@@ -362,16 +386,8 @@
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/002/2026-12-13"
           },
           {
-            "name": "伊勢崎",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
-          },
-          {
             "name": "浜松",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/004/2026-12-13"
-          },
-          {
-            "name": "飯塚",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
           },
           {
             "name": "山陽",
@@ -384,80 +400,91 @@
       "status": "ok",
       "items": [
         {
+          "name": "芦屋",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "4日目",
+          "timeType": "モーニング",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
           "name": "戸田",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "5日目",
-          "timeType": null,
+          "timeType": "デイ",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "浜名湖",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "2日目",
-          "timeType": null,
+          "timeType": "デイ",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "びわこ",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "3日目",
-          "timeType": null,
+          "timeType": "デイ",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "宮島",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "最終日",
-          "timeType": null,
+          "timeType": "デイ",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "芦屋",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "4日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "若松",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "4日目",
@@ -471,15 +498,16 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 6
+          "BOAT RACE公式": 6,
+          "ボートレースサーチ開催一覧": 6
         },
-        "crossConfirmed": 0,
-        "singleSource": 6,
+        "crossConfirmed": 6,
+        "singleSource": 0,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 6,
           "day": 6,
-          "timeType": 1,
+          "timeType": 6,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -512,10 +540,6 @@
           [
             "きょうの競艇",
             "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2026-12-13"
-          ],
-          [
-            "ボートレースサーチ開催一覧",
-            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2026-12-13/"
           ]
         ]
       },
