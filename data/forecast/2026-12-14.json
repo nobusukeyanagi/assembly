@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "createdAt": "2026-12-13T09:00+09:00",
+  "createdAt": "2026-12-13T17:32+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -497,7 +497,7 @@
         "errors": [
           [
             "きょうの競艇",
-            "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2026-12-14"
+            "HTTPSConnectionPool(host='www.ikachi.org', port=443): Max retries exceeded with url: /kyotei/2026-12-14 (Caused by ResponseError('too many 503 error responses'))"
           ],
           [
             "ボートレースサーチ開催一覧",
