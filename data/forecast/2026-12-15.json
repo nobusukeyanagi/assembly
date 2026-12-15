@@ -510,6 +510,20 @@
         ]
       },
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
+    },
+    "mori": {
+      "status": "cached",
+      "items": [],
+      "absenceVerified": true,
+      "note": "利用者確認：2026-12-15は不出走。自動照合継続。",
+      "verification": {
+        "date": "2026-12-15",
+        "source": "operator-confirmed",
+        "venues": [
+          "伊勢崎",
+          "飯塚"
+        ]
+      }
     }
   }
 }

@@ -118,7 +118,7 @@ function entries(id,section,stale){
   if(records.length>max)console.warn(id+' : maximum displayed entries exceeded');
 }
 function moriTileVisible(section,stale){
-  return stale||section?.status!=='ok'||section.absenceVerified!==true||!!section.item;
+  return stale||!['ok','cached'].includes(section?.status)||section.absenceVerified!==true||!!section.item;
 }
 function mori(section,stale,targetDate){
   const root=get('mori-body');

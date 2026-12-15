@@ -711,6 +711,7 @@ def collect(today,s,previous=None,only=None):
     else:
         saved.pop('futureAssignments',None)
         saved.pop('rosterVerification',None)
+    history_cache.retain_mori_evidence(previous,out)
     out['finals']=finals.collect(s,today,sections,active,previous)
     return out
 

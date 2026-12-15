@@ -45,6 +45,7 @@ assert.equal(layoutRows(sections(8,4,'ok','ok',4,'partial'),false).autoRows,2);
 // Hide Mori only after explicit, current-day absence verification.
 const noMori={status:'ok',absenceVerified:true,items:[]};
 assert.equal(moriTileVisible(noMori,false),false);
+assert.equal(moriTileVisible({...noMori,status:'cached'},false),false);
 assert.equal(moriTileVisible(noMori,true),true);
 assert.equal(moriTileVisible({status:'error',items:[]},false),true);
 assert.equal(moriTileVisible({status:'ok',item:{type:'today',race:6}},false),true);

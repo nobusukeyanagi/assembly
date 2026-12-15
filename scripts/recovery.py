@@ -83,6 +83,8 @@ def defects(snapshot,target):
     item=m.get('item') or {}
     if m.get('status')=='ok' and m.get('absenceVerified') is True and not item:
         pass
+    elif m.get('status')=='cached' and m.get('absenceVerified') is True and not item:
+        add('mori','保存済み不出走情報の再照合')
     elif item.get('type')!='today' or item.get('date')!=iso:
         add('mori','当日出走未確認')
         item={}
@@ -117,14 +119,14 @@ def defects(snapshot,target):
 
 def forecast_due(root,now):
     """Check tomorrow before midnight even if the current board is complete.
-    Do not repeatedly request unpublished future racecards or Mori R numbers.
+    Recheck unpublished next-day racecards until their target-date evidence is complete.
     """
     if now.hour<17:return False
     target=now.date()+timedelta(days=1)
     reserve=read(root/'data'/'forecast'/(target.isoformat()+'.json'))
     if reserve.get('date')!=target.isoformat():return True
     gaps=defects(reserve,target)
-    gaps={k:v for k,v in gaps.items() if k in SPORTS}
+    gaps={k:v for k,v in gaps.items() if k in (*SPORTS,'mori')}
     if not gaps:return False
     try:
         last=datetime.fromisoformat(reserve['createdAt'])

@@ -34,8 +34,11 @@ class PreverifiedTomorrowTests(unittest.TestCase):
         with patch.object(forecast,"FUNCS",(
                 ("keirin",collector("keirin")),
                 ("auto",collector("auto")),
-                ("soda",collector("soda")))):
+                ("soda",collector("soda")))),patch.object(forecast.update,'collect_daily_mori',return_value={'status':'ok','absenceVerified':True,'items':[]}) as mori:
             out=forecast.capture(target,object())
+        mori.assert_called_once()
+        self.assertEqual(mori.call_args.args[1],target)
+        self.assertTrue(out['sections']['mori']['absenceVerified'])
         self.assertEqual(out["date"],target.isoformat())
         self.assertEqual(out["purpose"],"verified-next-day-fallback")
         self.assertEqual(len(calls),3)
@@ -105,6 +108,25 @@ class PreverifiedTomorrowTests(unittest.TestCase):
             self.assertEqual(stored["sections"]["auto"]["items"][0]["name"],
                              "伊勢崎")
             self.assertFalse(previous_file.exists())
+
+    def test_verified_mori_reserve_survives_only_same_meetings(self):
+        import copy
+        day='2026-12-15'
+        auto=verified_sport('auto','飯塚')
+        prior={'date':day,'sections':{'auto':auto,'mori':{'status':'ok','items':[],
+            'absenceVerified':True,'verification':{'date':day,'scheduleComplete':True}}}}
+        failed={'date':day,'sections':{'auto':copy.deepcopy(auto),'mori':{'status':'error','items':[]}}}
+        self.assertTrue(history_cache.merge(prior,failed)['sections']['mori']['absenceVerified'])
+        self.assertEqual(history_cache.merge(prior,failed)['sections']['mori']['status'],'cached')
+        changed=copy.deepcopy(failed)
+        changed['sections']['auto']['items'][0]['name']='川口'
+        self.assertFalse(history_cache.merge(prior,changed)['sections']['mori'].get('absenceVerified'))
+        changed=copy.deepcopy(failed)
+        changed['date']='2026-12-16'
+        self.assertFalse(history_cache.merge(prior,changed)['sections']['mori'].get('absenceVerified'))
+        positive=copy.deepcopy(failed)
+        positive['sections']['mori']={'status':'ok','item':{'date':day,'type':'today','name':'飯塚','races':[2]}}
+        self.assertEqual(history_cache.merge(prior,positive)['sections']['mori']['item']['races'],[2])
 
     def test_precheck_runs_only_at_0910_and_1710_not_every_push(self):
         workflow=(Path(__file__).resolve().parents[1]/

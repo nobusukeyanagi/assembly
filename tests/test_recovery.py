@@ -26,11 +26,14 @@ class RecoveryTests(unittest.TestCase):
             future=deepcopy(self.data)
             future['date']='2026-12-02'
             future['createdAt']=now.isoformat()
-            future['sections'].pop('mori')
-            future.pop('finals')
+                future.pop('finals')
             path=root/'data'/'forecast'/'2026-12-02.json'
             recovery.write(path,future)
             self.assertFalse(recovery.forecast_due(root,now+timedelta(minutes=40)))
+            future['sections'].pop('mori',None)
+            recovery.write(path,future)
+            self.assertTrue(recovery.forecast_due(root,now+timedelta(minutes=30)))
+            future['sections']['mori']={'status':'ok','absenceVerified':True,'items':[]}
             future['sections']['auto']['items'][0]['day']=None
             recovery.write(path,future)
             self.assertFalse(recovery.forecast_due(root,now+timedelta(minutes=20)))

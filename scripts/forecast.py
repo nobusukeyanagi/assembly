@@ -3,8 +3,8 @@
 
 This is a reliability reserve for the 01:10 JST publication. It uses the
 normal source verification logic; it never predicts venues or race metadata.
-Mori's future appearance and finals are intentionally excluded because their
-exact race numbers/riders must be checked on the actual day.
+Mori is checked from date-specific published racecards, including tomorrow.
+Finals remain an actual-day collection; no speculative future assignments.
 """
 from __future__ import annotations
 import argparse
@@ -34,6 +34,11 @@ def capture(day,session=None):
         except Exception as exc:
             sections[category]={"status":"error","items":[],
                                 "verification":{"errors":[("collect",str(exc))]}}
+    # An early unavailable racecard is not proof of non-participation.
+    try:
+        sections["mori"]=update.collect_daily_mori(s,day,sections.get("auto",{}))
+    except Exception as exc:
+        sections["mori"]=update.bad(exc)
     return {
         "date":day.isoformat(),
         "createdAt":datetime.now(TZ).isoformat(timespec="minutes"),

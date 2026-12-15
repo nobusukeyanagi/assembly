@@ -28,6 +28,39 @@ def matching_meeting(current, prior):
             any(re.fullmatch(r'[2-9]\d*日目',str(v)) for v in (a,b)))
 
 
+
+def retain_mori_evidence(prior,current):
+    """Same-date evidence survives a transient outage, not fresh contradictions."""
+    if not isinstance(prior,dict) or prior.get('date')!=current.get('date'):return
+    old=prior.get('sections',{}).get('mori',{})
+    sections=current.get('sections',{})
+    new=sections.get('mori',{})
+    if not isinstance(old,dict) or not isinstance(new,dict):return
+    if new.get('item') or new.get('absenceVerified') is True:return
+    if new.get('status') not in ('error','partial','cached'):return
+    if old.get('status') not in ('ok','cached','partial'):return
+    day=current.get('date')
+    # Compare all named sessions, not just physical tracks.
+    def meetings(data):
+        auto=data.get('sections',{}).get('auto',{})
+        return sorted((x.get('name') or '',x.get('day') or '',x.get('grade') or '')
+                      for x in auto.get('items',[]) if isinstance(x,dict))
+    before,after=meetings(prior),meetings(current)
+    if not before or before!=after:return
+    audit=old.get('verification',{})
+    item=old.get('item') or {}
+    if old.get('absenceVerified') is True and not item and audit.get('date')==day:
+        if audit.get('scheduleComplete') is not True and audit.get('source')!='operator-confirmed':return
+    elif item.get('type')=='today' and item.get('date')==day and item.get('races'):
+        pass
+    else:return
+    saved=copy.deepcopy(old)
+    saved['status']='cached'
+    saved['note']='対象日・開催が一致する確認済み情報を保持（再照合継続）'
+    saved['latestVerification']=copy.deepcopy(new.get('verification',{}))
+    sections['mori']=saved
+
+
 def merge(prior, current):
     """Return the best current snapshot with only provable older values retained."""
     latest=copy.deepcopy(current)
@@ -176,6 +209,7 @@ def merge(prior, current):
                 if (race.isdigit() and int(race) in current_races & original_races and
                     re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',str(clock))):
                     new_mori.setdefault('startTimes',{}).setdefault(race,clock)
+    retain_mori_evidence(prior,latest)
     return latest
 
 
