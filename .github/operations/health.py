@@ -44,7 +44,17 @@ def main():
     local=read(ROOT/"data"/"today.json")
     reserve=read(ROOT/"data"/"forecast"/(day+".json"))
     if sys.argv[1]=="validate":
-        if not usable(local,reserve,day):raise SystemExit("当日の有効な開催情報がないため公開を中止")
+        if not valid(local,day):
+            if not valid(reserve,day):raise SystemExit("当日の有効な開催情報がないため公開を中止")
+            # Primary wins in the browser when the date matches. If primary
+            # is unusable, materialize the same-date reserve as a cached snapshot.
+            local=dict(reserve,updatedAt=reserve.get("createdAt") or now.isoformat())
+            local["sections"]={k:dict(v,status="cached") if k in SPORTS and v.get("status")=="ok" else v
+                               for k,v in local["sections"].items()}
+            local.setdefault("finals",{"status":"partial","items":[]})
+            local["recoveredFromForecast"]=True
+            (ROOT/"data"/"today.json").write_text(json.dumps(local,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            print("::warning::同日事前確認データを公開用に復元")
         print("対象日確認:",day)
         return
     tomorrow=read(ROOT/"data"/"forecast"/((now.date()+timedelta(days=1)).isoformat()+".json"))

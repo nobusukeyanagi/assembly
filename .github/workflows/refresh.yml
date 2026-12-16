@@ -87,7 +87,11 @@ jobs:
               echo "::warning::Gate failed; force a full stable refresh"
             fi
           else
-            printf 'run=true\nretry=false\nforecast=true\n' >> "$GITHUB_OUTPUT"
+            if bash .github/operations/release.sh select stable && python3 scripts/recovery.py gate --normal > "$RUNNER_TEMP/gate"; then
+              cat "$RUNNER_TEMP/gate" >> "$GITHUB_OUTPUT"
+            else
+              printf 'run=true\nretry=false\nforecast=true\n' >> "$GITHUB_OUTPUT"
+            fi
           fi
   refresh:
     needs: check
