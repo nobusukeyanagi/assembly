@@ -256,7 +256,7 @@ def main():
     now=datetime.now(TZ)
     if args.action=='gate':
         due=True if args.normal else plan(read(args.root/'data'/'today.json'),read(args.root/'data'/'recovery-state.json'),now)[1]
-        tomorrow=not args.normal and forecast_due(args.root,now)
+        tomorrow=forecast_due(args.root,now) or (args.normal and not (args.root/'data'/'forecast'/((now.date()+timedelta(days=1)).isoformat()+'.json')).is_file())
         print('run='+('true' if due or tomorrow else 'false'))
         print('retry='+('false' if args.normal else 'true'))
         print('forecast='+('true' if tomorrow else 'false'))
