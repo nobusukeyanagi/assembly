@@ -1,0 +1,97 @@
+name: 更新停止監視・安定版復旧
+on:
+  workflow_run:
+    workflows: ["定期更新"]
+    types: [completed]
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: assembly-pages
+  cancel-in-progress: false
+jobs:
+  rescue:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out' || github.event.workflow_run.conclusion == 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Inspect current data and public page
+        id: health
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 .github/operations/health.py monitor > "$RUNNER_TEMP/health"
+          cat "$RUNNER_TEMP/health" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" != schedule ]; then echo recover=true >> "$GITHUB_OUTPUT"; fi
+      - name: Activate last successfully published release
+        if: steps.health.outputs.recover == 'true'
+        run: bash .github/operations/release.sh select stable
+      - uses: actions/setup-python@v7
+        if: steps.health.outputs.recover == 'true'
+        with:
+          python-version: '3.12'
+      - name: Collect using stable source and current data
+        if: steps.health.outputs.recover == 'true'
+        run: |
+          pip install --disable-pip-version-check -r requirements.txt
+          python scripts/update.py
+          python scripts/history_cache.py --input data/today.json
+          python .github/operations/health.py validate
+          # Failure of tomorrow's reserve must not prevent today's publication.
+          python scripts/forecast.py || echo "::warning::Tomorrow reserve failed"
+          # Preserve selected-date display when valid; otherwise restore today's view.
+          if ! python scripts/display_mode.py check; then python scripts/display_mode.py set --mode 当日; fi
+      - name: Prepare stable site
+        if: steps.health.outputs.recover == 'true'
+        run: |
+          mkdir -p dist/data/forecast
+          cp index.html app.js holidays.js styles.css .nojekyll dist/
+          cp data/today.json data/display.json dist/data/
+          if [ -f data/selected.json ]; then cp data/selected.json dist/data/; fi
+          cp data/forecast/*.json dist/data/forecast/ 2>/dev/null || true
+      - name: Persist recovered data
+        if: steps.health.outputs.recover == 'true'
+        run: |
+          bash .github/operations/release.sh restore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/
+          if ! git diff --cached --quiet; then
+            git commit -m "data: recover morning board using stable release"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v6
+        if: steps.health.outputs.recover == 'true'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.health.outputs.recover == 'true'
+        with:
+          path: dist
+      - run: sleep 10
+        if: steps.health.outputs.recover == 'true'
+      - uses: actions/deploy-pages@v5
+        id: deployment
+        if: steps.health.outputs.recover == 'true'
+      - name: Record incident in repository issues
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="朝礼ボード 自動復旧失敗"
+          existing=$(gh issue list --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "朝礼ボード 自動復旧失敗") | .number' | head -1)
+          body="安定版による自動復旧も失敗しました。実行: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+      - name: Report successful recovery
+        if: success() && steps.health.outputs.recover == 'true'
+        run: echo "安定版での復旧・公開成功" >> "$GITHUB_STEP_SUMMARY"

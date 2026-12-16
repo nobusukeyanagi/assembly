@@ -51,6 +51,8 @@ on:
       - tests/**
       - overrides/**
       - .github/workflows/refresh.yml
+      - .github/workflows/emergency.yml
+      - .github/operations/**
 permissions:
   contents: write
   pages: write
@@ -68,26 +70,49 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Check whether recovery is needed
         id: gate
         env:
           RECOVERY_TICK: ${{ github.event_name == 'schedule' && github.event.schedule == '2,12,22,32,42,52 * * * *' }}
         run: |
+          # A candidate must never prevent the stable watchdog from running.
           if [ "$RECOVERY_TICK" = "true" ]; then
-            python3 scripts/recovery.py gate >> "$GITHUB_OUTPUT"
+            if bash .github/operations/release.sh select stable && python3 scripts/recovery.py gate > "$RUNNER_TEMP/gate"; then
+              cat "$RUNNER_TEMP/gate" >> "$GITHUB_OUTPUT"
+            else
+              printf 'run=true\nretry=false\nforecast=true\n' >> "$GITHUB_OUTPUT"
+              echo "::warning::Gate failed; force a full stable refresh"
+            fi
           else
-            python3 scripts/recovery.py gate --normal >> "$GITHUB_OUTPUT"
+            printf 'run=true\nretry=false\nforecast=true\n' >> "$GITHUB_OUTPUT"
           fi
   refresh:
     needs: check
     if: ${{ needs.check.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Select tested production version or candidate
+        id: release
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            bash .github/operations/release.sh select candidate
+          else
+            bash .github/operations/release.sh select stable
+          fi
       - name: Python 3.12
         uses: actions/setup-python@v7
         with:
@@ -200,7 +225,9 @@ jobs:
           PY
 
       - name: Validate the configured public display
-        run: python scripts/display_mode.py check
+        run: |
+          python scripts/display_mode.py check
+          python .github/operations/health.py validate
 
       - name: Report independent source verification
         run: |
@@ -311,6 +338,19 @@ jobs:
               out.write('\n'.join(lines)+'\n')
           PY
 
+      - name: Prepare static site
+        run: |
+          mkdir -p dist/data
+          cp index.html app.js holidays.js styles.css .nojekyll dist/
+          cp data/today.json data/display.json dist/data/
+          if [ -f data/selected.json ]; then cp data/selected.json dist/data/; fi
+          mkdir -p dist/data/forecast
+          for snapshot in data/forecast/????-??-??.json; do
+            if [ -f "$snapshot" ]; then cp "$snapshot" dist/data/forecast/; fi
+          done
+      - name: Restore checkout before persisting live data
+        run: bash .github/operations/release.sh restore
+
       # A source-code push also refreshes live data; persist its verified
       # results so the next run can reuse the same-date snapshot.
       - name: Save snapshots and mode in repository
@@ -331,16 +371,6 @@ jobs:
               git rebase -X ours origin/main
             done
           fi
-      - name: Prepare static site
-        run: |
-          mkdir -p dist/data
-          cp index.html app.js holidays.js styles.css .nojekyll dist/
-          cp data/today.json data/display.json dist/data/
-          if [ -f data/selected.json ]; then cp data/selected.json dist/data/; fi
-          mkdir -p dist/data/forecast
-          for snapshot in data/forecast/????-??-??.json; do
-            if [ -f "$snapshot" ]; then cp "$snapshot" dist/data/forecast/; fi
-          done
       # One-time prerequisite: Settings > Pages > Source = GitHub Actions
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -354,3 +384,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Promote only a successfully published candidate
+        if: ${{ github.event_name == 'push' && success() }}
+        run: bash .github/operations/release.sh promote
