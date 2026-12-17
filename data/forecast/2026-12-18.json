@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "createdAt": "2026-12-17T03:54+09:00",
+  "createdAt": "2026-12-17T14:44+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -375,7 +375,7 @@
       }
     },
     "soda": {
-      "status": "ok",
+      "status": "cached",
       "items": [
         {
           "name": "多摩川",
@@ -499,7 +499,8 @@
           ]
         ]
       },
-      "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
+      "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。",
+      "recoveredFromArchive": true
     },
     "mori": {
       "status": "error",
