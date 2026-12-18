@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "createdAt": "2026-12-18T00:03+09:00",
+  "createdAt": "2026-12-18T14:13+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -10,6 +10,7 @@
           "name": "松山",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
             "CTC開催日程"
@@ -27,6 +28,7 @@
           "name": "立川",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -43,6 +45,7 @@
           "name": "豊橋",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -59,6 +62,7 @@
           "name": "川崎",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -75,6 +79,7 @@
           "name": "西武園",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -96,6 +101,7 @@
           "name": "大垣",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -112,6 +118,7 @@
           "name": "佐世保",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -132,6 +139,7 @@
       ],
       "verification": {
         "providers": {
+          "楽天Kドリームス": 7,
           "KEIRIN.JP": 7,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 7
@@ -177,10 +185,6 @@
         "conflicts": [],
         "ignoredFields": [],
         "errors": [
-          [
-            "楽天Kドリームス",
-            "指定日の開催一覧がありません: 2026年12月19日 開催一覧"
-          ],
           [
             "KEIRIN HEX",
             "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261219/"
