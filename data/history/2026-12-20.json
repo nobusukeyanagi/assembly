@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20T13:52+09:00",
+  "updatedAt": "2026-12-20T23:24+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -120,6 +120,7 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -127,6 +128,7 @@
           "day": "最終日",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -141,7 +143,7 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 6,
-          "KEIRIN HEX": 5,
+          "KEIRIN HEX": 6,
           "KEIRIN.JP": 6,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 6
@@ -205,6 +207,15 @@
           },
           {
             "name": "大垣",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "佐世保",
             "field": "day",
             "primary": "最終日",
             "selectedSource": "KEIRIN.JP",

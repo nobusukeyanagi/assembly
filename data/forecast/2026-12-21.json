@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "createdAt": "2026-12-20T20:14+09:00",
+  "createdAt": "2026-12-20T23:26+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -72,6 +72,7 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
+            "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
           ],
@@ -130,7 +131,7 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 6,
-          "KEIRIN HEX": 5,
+          "KEIRIN HEX": 6,
           "KEIRIN.JP": 6,
           "KEIRIN.JPモーニング日程": 1,
           "CTC開催日程": 6
@@ -539,7 +540,7 @@
           ],
           [
             "ボートレースサーチ開催一覧",
-            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2026-12-21/"
+            "開催場数の不一致"
           ]
         ]
       },
