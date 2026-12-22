@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22",
-  "updatedAt": "2026-12-22T15:38+09:00",
+  "date": "2026-12-23",
+  "updatedAt": "2026-12-23T00:48+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -35,7 +35,7 @@
             "CTC開催日程"
           ],
           "grade": "F2",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
@@ -50,6 +50,49 @@
           }
         },
         {
+          "name": "松山",
+          "girls": true,
+          "confirmedBy": [
+            "楽天Kドリームス",
+            "KEIRIN HEX",
+            "KEIRIN.JP",
+            "KEIRIN.JPモーニング日程",
+            "CTC開催日程"
+          ],
+          "grade": "F2",
+          "day": "初日",
+          "timeType": "モーニング",
+          "girlsConfirmedBy": [
+            "KEIRIN HEX",
+            "KEIRIN.JP",
+            "CTC開催日程"
+          ],
+          "fieldSources": {
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
+          }
+        },
+        {
+          "name": "岸和田",
+          "girls": false,
+          "confirmedBy": [
+            "楽天Kドリームス",
+            "KEIRIN HEX",
+            "KEIRIN.JP",
+            "CTC開催日程"
+          ],
+          "grade": "F1",
+          "day": "初日",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "KEIRIN.JP",
+            "day": "KEIRIN.JP",
+            "timeType": "KEIRIN.JP"
+          }
+        },
+        {
           "name": "熊本",
           "girls": false,
           "confirmedBy": [
@@ -59,7 +102,7 @@
             "CTC開催日程"
           ],
           "grade": "F1",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": "デイ",
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -77,7 +120,7 @@
             "CTC開催日程"
           ],
           "grade": "F2",
-          "day": "初日",
+          "day": "2日目",
           "timeType": "デイ",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
@@ -92,7 +135,7 @@
           }
         },
         {
-          "name": "川崎",
+          "name": "玉野",
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
@@ -100,8 +143,8 @@
             "KEIRIN.JP",
             "CTC開催日程"
           ],
-          "grade": "G3",
-          "day": "最終日",
+          "grade": "F1",
+          "day": "初日",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -119,7 +162,7 @@
             "CTC開催日程"
           ],
           "grade": "F2",
-          "day": "初日",
+          "day": "2日目",
           "timeType": "ナイター",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
@@ -143,7 +186,7 @@
             "CTC開催日程"
           ],
           "grade": "F2",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": "ミッドナイト",
           "fieldSources": {
             "grade": "KEIRIN.JP",
@@ -161,7 +204,7 @@
             "CTC開催日程"
           ],
           "grade": "F2",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": "ミッドナイト",
           "girlsConfirmedBy": [
             "KEIRIN HEX",
@@ -178,20 +221,20 @@
       ],
       "verification": {
         "providers": {
-          "楽天Kドリームス": 7,
-          "KEIRIN HEX": 7,
-          "KEIRIN.JP": 7,
-          "KEIRIN.JPモーニング日程": 1,
-          "CTC開催日程": 7
+          "楽天Kドリームス": 9,
+          "KEIRIN HEX": 9,
+          "KEIRIN.JP": 9,
+          "KEIRIN.JPモーニング日程": 2,
+          "CTC開催日程": 9
         },
-        "crossConfirmed": 7,
+        "crossConfirmed": 9,
         "singleSource": 0,
-        "gradeCrossConfirmed": 7,
+        "gradeCrossConfirmed": 9,
         "fieldCoverage": {
-          "grade": 7,
-          "day": 7,
-          "timeType": 7,
-          "girlsDetected": 4
+          "grade": 9,
+          "day": 9,
+          "timeType": 9,
+          "girlsDetected": 5
         },
         "priorityPolicy": {
           "grade": [
@@ -224,11 +267,38 @@
         },
         "conflicts": [
           {
-            "name": "川崎",
+            "name": "熊本",
             "field": "day",
             "primary": "最終日",
             "selectedSource": "KEIRIN.JP",
-            "alternative": "4日目",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "名古屋",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "奈良",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "小松島",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "KEIRIN.JP",
+            "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
           }
@@ -238,7 +308,7 @@
       }
     },
     "auto": {
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "name": "浜松",
@@ -248,23 +318,23 @@
             "オートレースラボ開催日程"
           ],
           "grade": "普通",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": "デイ",
           "fieldSources": {
             "grade": "オートレースラボ開催日程",
             "day": "オートレースラボ開催日程",
             "timeType": "オートレースラボ開催日程"
-          }
+          },
+          "restoredFromEarlierFetch": true
         },
         {
           "name": "飯塚",
           "girls": false,
           "confirmedBy": [
-            "飯塚オート公式出走表",
-            "チャリロト日別"
+            "飯塚オート公式出走表"
           ],
           "grade": "普通",
-          "day": "3日目",
+          "day": "最終日",
           "timeType": "ミッドナイト",
           "fieldSources": {
             "grade": "飯塚オート公式出走表",
@@ -275,12 +345,10 @@
       ],
       "verification": {
         "providers": {
-          "飯塚オート公式出走表": 1,
-          "チャリロト日別": 2,
-          "オートレースラボ開催日程": 1
+          "飯塚オート公式出走表": 1
         },
-        "crossConfirmed": 2,
-        "singleSource": 0,
+        "crossConfirmed": 0,
+        "singleSource": 1,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 2,
@@ -387,38 +455,49 @@
         "unconfirmedRacecards": [
           {
             "name": "川口",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=02&kaisaiBi=20261222"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=02&kaisaiBi=20261223"
           },
           {
             "name": "伊勢崎",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=03&kaisaiBi=20261222"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=03&kaisaiBi=20261223"
           },
           {
             "name": "浜松",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=04&kaisaiBi=20261222"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=04&kaisaiBi=20261223"
           },
           {
             "name": "飯塚",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=05&kaisaiBi=20261222"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=05&kaisaiBi=20261223"
           },
           {
             "name": "山陽",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261222"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261223"
           }
         ],
         "unconfirmedChariloto": [
           {
             "name": "川口",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/002/2026-12-22"
+            "reason": "HTTPSConnectionPool(host='www.chariloto.com', port=443): Max retries exceeded with url: /auto/predictions/002/2026-12-23 (Caused by ResponseError('too many 503 error responses'))"
           },
           {
             "name": "伊勢崎",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2026-12-22"
+            "reason": "HTTPSConnectionPool(host='www.chariloto.com', port=443): Max retries exceeded with url: /auto/predictions/003/2026-12-23 (Caused by ResponseError('too many 503 error responses'))"
+          },
+          {
+            "name": "浜松",
+            "reason": "HTTPSConnectionPool(host='www.chariloto.com', port=443): Max retries exceeded with url: /auto/predictions/004/2026-12-23 (Caused by ResponseError('too many 503 error responses'))"
+          },
+          {
+            "name": "飯塚",
+            "reason": "HTTPSConnectionPool(host='www.chariloto.com', port=443): Max retries exceeded with url: /auto/predictions/005/2026-12-23 (Caused by ResponseError('too many 503 error responses'))"
           },
           {
             "name": "山陽",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/006/2026-12-22"
+            "reason": "HTTPSConnectionPool(host='www.chariloto.com', port=443): Max retries exceeded with url: /auto/predictions/006/2026-12-23 (Caused by ResponseError('too many 503 error responses'))"
           }
+        ],
+        "retainedVerifiedVenues": [
+          "浜松"
         ]
       }
     },
@@ -434,7 +513,7 @@
             "BOAT RACE公式マスターズリーグ日程"
           ],
           "grade": "G3",
-          "day": "4日目",
+          "day": "5日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式マスターズリーグ日程",
@@ -449,7 +528,7 @@
             "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "3日目",
+          "day": "4日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -464,7 +543,7 @@
             "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "3日目",
+          "day": "4日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -479,7 +558,7 @@
             "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "5日目",
+          "day": "最終日",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -494,23 +573,7 @@
             "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "2日目",
-          "timeType": "ナイター",
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式",
-            "timeType": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "蒲郡",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式",
-            "きょうの競艇"
-          ],
-          "grade": "一般",
-          "day": "最終日",
+          "day": "3日目",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -526,7 +589,7 @@
             "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "2日目",
+          "day": "3日目",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -537,17 +600,17 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 7,
-          "きょうの競艇": 7,
+          "BOAT RACE公式": 6,
+          "きょうの競艇": 6,
           "BOAT RACE公式マスターズリーグ日程": 1
         },
-        "crossConfirmed": 7,
+        "crossConfirmed": 6,
         "singleSource": 0,
-        "gradeCrossConfirmed": 7,
+        "gradeCrossConfirmed": 6,
         "fieldCoverage": {
-          "grade": 7,
-          "day": 7,
-          "timeType": 3,
+          "grade": 6,
+          "day": 6,
+          "timeType": 2,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -596,15 +659,15 @@
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
     },
     "mori": {
-      "status": "ok",
+      "status": "cached",
       "items": [],
       "item": {
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "type": "today",
         "name": "浜松",
-        "race": 10,
+        "race": 12,
         "races": [
-          10
+          12
         ],
         "source": "dated-entrant-list",
         "confirmedBy": [
@@ -613,73 +676,48 @@
         "grade": "普通",
         "timeType": "デイ",
         "startTimes": {
-          "10": "14:56"
+          "12": "16:00"
         }
       },
+      "note": "同日確認済み出走を保持",
       "verification": {
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "venues": [
+          "伊勢崎",
+          "山陽",
+          "川口",
           "浜松",
           "飯塚"
         ],
-        "checked": [
+        "checked": [],
+        "unconfirmed": [
+          {
+            "venue": "伊勢崎",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "山陽",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "川口",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
           {
             "venue": "浜松",
-            "expectedRaces": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12
-            ],
-            "checkedRaces": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12
-            ]
+            "expectedRaces": [],
+            "checkedRaces": []
           },
           {
             "venue": "飯塚",
-            "expectedRaces": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8
-            ],
-            "checkedRaces": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8
-            ]
+            "expectedRaces": [],
+            "checkedRaces": []
           }
         ],
-        "unconfirmed": [],
-        "scheduleComplete": true
+        "scheduleComplete": false
       }
     }
   },
@@ -687,99 +725,51 @@
     "status": "ok",
     "items": [
       {
-        "sport": "keirin",
-        "venue": "川崎",
-        "grade": "G3",
-        "event": "桜花賞・海老澤清杯",
-        "raceName": "S級 決勝",
-        "race": 12,
-        "startTime": "20:30",
-        "sourceUrl": "https://keirinhex.jp/races/20261222/123420261222/",
-        "riders": [
-          {
-            "number": 1,
-            "name": "寺崎浩平"
-          },
-          {
-            "number": 2,
-            "name": "中野慎詞"
-          },
-          {
-            "number": 3,
-            "name": "佐藤慎太郎"
-          },
-          {
-            "number": 4,
-            "name": "東口善朋"
-          },
-          {
-            "number": 5,
-            "name": "成田和也"
-          },
-          {
-            "number": 6,
-            "name": "一戸康宏"
-          },
-          {
-            "number": 7,
-            "name": "渡部幸訓"
-          },
-          {
-            "number": 8,
-            "name": "小松崎大地"
-          },
-          {
-            "number": 9,
-            "name": "中釜章成"
-          }
-        ]
-      },
-      {
         "sport": "auto",
         "venue": "浜松",
         "grade": "普通",
         "event": "令和8年度浜松市営 普通開催 12/21~",
-        "raceName": "準決勝戦",
-        "race": 10,
-        "startTime": "14:56",
+        "raceName": "優勝戦",
+        "race": 12,
+        "startTime": "16:00",
         "riders": [
           {
             "number": 1,
-            "name": "岡本 信一"
+            "name": "西村 義正"
           },
           {
             "number": 2,
-            "name": "柴田 紘志"
+            "name": "仲口 武志"
           },
           {
             "number": 3,
-            "name": "平塚 雅樹"
+            "name": "浅田 真吾"
           },
           {
             "number": 4,
-            "name": "岩田 行雄"
+            "name": "阿部 剛士"
           },
           {
             "number": 5,
-            "name": "佐藤 大地"
-          },
-          {
-            "number": 6,
             "name": "中村 友和"
           },
           {
-            "number": 7,
+            "number": 6,
             "name": "森 且行"
+          },
+          {
+            "number": 7,
+            "name": "鈴木 圭一郎"
           }
         ],
-        "sourceUrl": "https://autorace.tokyo-sports.co.jp/list/race/202612220410",
+        "sourceUrl": "https://autorace.tokyo-sports.co.jp/list/race/202612230412",
         "feature": "mori"
       }
     ],
     "verification": {
-      "targetDate": "2026-12-22",
-      "eligibleMeetings": 1,
-      "confirmedRaces": 2,
+      "targetDate": "2026-12-23",
+      "eligibleMeetings": 0,
+      "confirmedRaces": 1,
       "moriRaces": 1,
       "sodaRaces": 0,
       "errors": []
@@ -792,11 +782,6 @@
       "reasons": {}
     },
     "autorace.tokyo-sports.co.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -822,7 +807,7 @@
       "reasons": {}
     },
     "keirinhex.jp": {
-      "ok": 3,
+      "ok": 1,
       "error": 0,
       "reasons": {}
     },
@@ -844,10 +829,10 @@
       "reasons": {}
     },
     "www.chariloto.com": {
-      "ok": 8,
-      "error": 3,
+      "ok": 0,
+      "error": 16,
       "reasons": {
-        "404": 3
+        "RetryError": 16
       }
     },
     "www.hamamatsuauto.jp": {
