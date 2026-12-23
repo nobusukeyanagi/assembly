@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updatedAt": "2026-12-23T06:24+09:00",
+  "updatedAt": "2026-12-23T14:53+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -28,6 +28,7 @@
           "name": "名古屋",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
@@ -52,6 +53,7 @@
           "name": "松山",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "KEIRIN.JPモーニング日程",
@@ -76,6 +78,7 @@
           "name": "岸和田",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -93,6 +96,7 @@
           "name": "熊本",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -110,6 +114,7 @@
           "name": "宇都宮",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -133,6 +138,7 @@
           "name": "玉野",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -150,6 +156,7 @@
           "name": "武雄",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -173,6 +180,7 @@
           "name": "奈良",
           "girls": false,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -190,6 +198,7 @@
           "name": "小松島",
           "girls": true,
           "confirmedBy": [
+            "楽天Kドリームス",
             "KEIRIN HEX",
             "KEIRIN.JP",
             "CTC開催日程"
@@ -212,6 +221,7 @@
       ],
       "verification": {
         "providers": {
+          "楽天Kドリームス": 9,
           "KEIRIN HEX": 9,
           "KEIRIN.JP": 9,
           "KEIRIN.JPモーニング日程": 2,
@@ -257,7 +267,7 @@
         },
         "conflicts": [
           {
-            "name": "名古屋",
+            "name": "熊本",
             "field": "day",
             "primary": "最終日",
             "selectedSource": "KEIRIN.JP",
@@ -266,7 +276,7 @@
             "alternativeSource": "KEIRIN HEX"
           },
           {
-            "name": "熊本",
+            "name": "名古屋",
             "field": "day",
             "primary": "最終日",
             "selectedSource": "KEIRIN.JP",
@@ -294,12 +304,7 @@
           }
         ],
         "ignoredFields": [],
-        "errors": [
-          [
-            "楽天Kドリームス",
-            "指定日の開催一覧がありません: 2026年12月23日 開催一覧"
-          ]
-        ]
+        "errors": []
       }
     },
     "auto": {
