@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T05:37+09:00",
+  "updatedAt": "2026-12-25T06:15+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -720,12 +720,27 @@
     }
   },
   "fetchHealth": {
-    "keirin.kdreams.jp": {
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 9,
+      "error": 0,
+      "reasons": {}
+    },
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "keirinhex.jp": {
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -737,42 +752,71 @@
         "RetryError": 2
       }
     },
-    "ctc.gr.jp": {
+    "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "keirin": [
-        "岸和田 ガールズ開催有無未確認",
-        "宇都宮 開催区分",
-        "宇都宮 ガールズ開催有無未確認",
-        "西武園 開催区分",
-        "西武園 ガールズ開催有無未確認",
-        "松阪 開催区分",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "別府 開催区分",
-        "別府 ガールズ開催有無未確認",
-        "玉野 ガールズ開催有無未確認"
-      ]
     },
-    "remaining": {
-      "keirin": [
-        "岸和田 ガールズ開催有無未確認",
-        "宇都宮 開催区分",
-        "宇都宮 ガールズ開催有無未確認",
-        "西武園 開催区分",
-        "西武園 ガールズ開催有無未確認",
-        "松阪 開催区分",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "別府 開催区分",
-        "別府 ガールズ開催有無未確認",
-        "玉野 ガールズ開催有無未確認"
-      ]
+    "keirinhex.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "sanyoauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "sp.oddspark.com": {
+      "ok": 0,
+      "error": 5,
+      "reasons": {
+        "403": 5
+      }
+    },
+    "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.chariloto.com": {
+      "ok": 7,
+      "error": 3,
+      "reasons": {
+        "404": 3
+      }
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
     }
   }
 }
