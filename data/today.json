@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "updatedAt": "2026-12-24T10:17+09:00",
+  "updatedAt": "2026-12-24T14:57+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -30,23 +30,19 @@
           "confirmedBy": [
             "楽天Kドリームス",
             "KEIRIN HEX",
-            "KEIRIN.JP",
-            "KEIRIN.JPモーニング日程",
-            "CTC開催日程"
+            "KEIRIN.JPモーニング日程"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "モーニング",
           "girlsConfirmedBy": [
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN.JPモーニング日程",
+            "girls": "KEIRIN HEX"
           }
         },
         {
@@ -54,17 +50,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "2日目",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         },
         {
@@ -72,23 +66,19 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "最終日",
           "timeType": "デイ",
           "girlsConfirmedBy": [
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX",
+            "girls": "KEIRIN HEX"
           }
         },
         {
@@ -96,17 +86,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "2日目",
           "timeType": "ナイター",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         },
         {
@@ -114,23 +102,19 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "最終日",
           "timeType": "ナイター",
           "girlsConfirmedBy": [
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX",
+            "girls": "KEIRIN HEX"
           }
         },
         {
@@ -138,17 +122,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "初日",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         },
         {
@@ -156,17 +138,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "初日",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         },
         {
@@ -174,17 +154,15 @@
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN HEX",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "初日",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP"
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX"
           }
         }
       ],
@@ -192,9 +170,7 @@
         "providers": {
           "楽天Kドリームス": 8,
           "KEIRIN HEX": 8,
-          "KEIRIN.JP": 8,
-          "KEIRIN.JPモーニング日程": 1,
-          "CTC開催日程": 8
+          "KEIRIN.JPモーニング日程": 1
         },
         "crossConfirmed": 8,
         "singleSource": 0,
@@ -239,7 +215,7 @@
             "name": "宇都宮",
             "field": "day",
             "primary": "最終日",
-            "selectedSource": "KEIRIN.JP",
+            "selectedSource": "楽天Kドリームス",
             "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
@@ -248,14 +224,23 @@
             "name": "武雄",
             "field": "day",
             "primary": "最終日",
-            "selectedSource": "KEIRIN.JP",
+            "selectedSource": "楽天Kドリームス",
             "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
           }
         ],
         "ignoredFields": [],
-        "errors": []
+        "errors": [
+          [
+            "KEIRIN.JP",
+            "HTTPSConnectionPool(host='keirin.jp', port=443): Max retries exceeded with url: /sp/raceschedule (Caused by ResponseError('too many 500 error responses'))"
+          ],
+          [
+            "CTC開催日程",
+            "CTC開催場の番号を確認できません"
+          ]
+        ]
       }
     },
     "auto": {
@@ -741,17 +726,17 @@
     }
   },
   "fetchHealth": {
-    "www.boatrace.jp": {
-      "ok": 1,
+    "autorace.jp": {
+      "ok": 6,
       "error": 0,
       "reasons": {}
     },
-    "www.ikachi.org": {
-      "ok": 1,
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 9,
       "error": 0,
       "reasons": {}
     },
-    "boatrace-search.com": {
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -760,18 +745,89 @@
       "ok": 1,
       "error": 0,
       "reasons": {}
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "finals": [
-        "戸田 12R 発走時刻"
-      ]
     },
-    "remaining": {
-      "finals": [
-        "戸田 12R 発走時刻"
-      ]
+    "boatrace-search.com": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
+      "ok": 1,
+      "error": 1,
+      "reasons": {
+        "RetryError": 1
+      }
+    },
+    "keirin.kdreams.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirinhex.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "sanyoauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "sp.oddspark.com": {
+      "ok": 0,
+      "error": 5,
+      "reasons": {
+        "403": 5
+      }
+    },
+    "www.boatrace.jp": {
+      "ok": 4,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.chariloto.com": {
+      "ok": 7,
+      "error": 3,
+      "reasons": {
+        "404": 3
+      }
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
     }
   }
 }

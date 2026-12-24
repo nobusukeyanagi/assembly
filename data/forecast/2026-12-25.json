@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "createdAt": "2026-12-24T00:45+09:00",
+  "createdAt": "2026-12-24T14:58+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -11,38 +11,34 @@
           "girls": true,
           "confirmedBy": [
             "楽天Kドリームス",
-            "KEIRIN.JP",
-            "KEIRIN.JPモーニング日程",
-            "CTC開催日程"
+            "KEIRIN.JPモーニング日程"
           ],
           "grade": "F2",
           "day": "最終日",
           "timeType": "モーニング",
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN.JPモーニング日程",
+            "girls": "KEIRIN.JP"
+          },
           "girlsConfirmedBy": [
             "KEIRIN.JP",
             "CTC開催日程"
-          ],
-          "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
-          }
+          ]
         },
         {
           "name": "取手",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F1",
           "day": "初日",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         },
@@ -50,16 +46,14 @@
           "name": "岸和田",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F1",
           "day": "最終日",
           "timeType": "デイ",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         },
@@ -67,38 +61,34 @@
           "name": "平塚",
           "girls": true,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F1",
           "day": "初日",
           "timeType": "ナイター",
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN.JP",
+            "girls": "KEIRIN.JP"
+          },
           "girlsConfirmedBy": [
             "KEIRIN.JP",
             "CTC開催日程"
-          ],
-          "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
-          }
+          ]
         },
         {
           "name": "玉野",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F1",
           "day": "最終日",
           "timeType": "ナイター",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         },
@@ -106,16 +96,14 @@
           "name": "西武園",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         },
@@ -123,16 +111,14 @@
           "name": "松阪",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         },
@@ -140,16 +126,14 @@
           "name": "別府",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN.JP",
-            "CTC開催日程"
+            "楽天Kドリームス"
           ],
           "grade": "F2",
           "day": "2日目",
           "timeType": "ミッドナイト",
           "fieldSources": {
-            "grade": "KEIRIN.JP",
-            "day": "KEIRIN.JP",
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
         }
@@ -157,13 +141,11 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 8,
-          "KEIRIN.JP": 8,
-          "KEIRIN.JPモーニング日程": 1,
-          "CTC開催日程": 8
+          "KEIRIN.JPモーニング日程": 1
         },
-        "crossConfirmed": 8,
-        "singleSource": 0,
-        "gradeCrossConfirmed": 8,
+        "crossConfirmed": 1,
+        "singleSource": 7,
+        "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 8,
           "day": 8,
@@ -205,7 +187,53 @@
           [
             "KEIRIN HEX",
             "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261225/"
+          ],
+          [
+            "KEIRIN.JP",
+            "HTTPSConnectionPool(host='keirin.jp', port=443): Max retries exceeded with url: /sp/raceschedule (Caused by ResponseError('too many 500 error responses'))"
+          ],
+          [
+            "CTC開催日程",
+            "CTC開催場の番号を確認できません"
           ]
+        ],
+        "restoredFromArchive": [
+          {
+            "venue": "松山",
+            "field": "girls"
+          },
+          {
+            "venue": "取手",
+            "field": "timeType"
+          },
+          {
+            "venue": "平塚",
+            "field": "timeType"
+          },
+          {
+            "venue": "平塚",
+            "field": "girls"
+          },
+          {
+            "venue": "岸和田",
+            "field": "timeType"
+          },
+          {
+            "venue": "玉野",
+            "field": "timeType"
+          },
+          {
+            "venue": "西武園",
+            "field": "timeType"
+          },
+          {
+            "venue": "松阪",
+            "field": "timeType"
+          },
+          {
+            "venue": "別府",
+            "field": "timeType"
+          }
         ]
       }
     },
