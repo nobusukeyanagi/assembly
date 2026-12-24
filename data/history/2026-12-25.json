@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T00:04+09:00",
+  "updatedAt": "2026-12-25T00:38+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -332,7 +332,8 @@
           "name": "山陽",
           "girls": false,
           "confirmedBy": [
-            "山陽オート公式日程"
+            "山陽オート公式日程",
+            "チャリロト日別"
           ],
           "grade": "普通",
           "day": "2日目",
@@ -348,11 +349,11 @@
         "providers": {
           "伊勢崎オート公式日程": 1,
           "山陽オート公式日程": 1,
-          "チャリロト日別": 1,
+          "チャリロト日別": 2,
           "オートレースラボ開催日程": 1
         },
-        "crossConfirmed": 1,
-        "singleSource": 1,
+        "crossConfirmed": 2,
+        "singleSource": 0,
         "gradeCrossConfirmed": 1,
         "fieldCoverage": {
           "grade": 2,
@@ -494,10 +495,6 @@
           {
             "name": "飯塚",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2026-12-25"
-          },
-          {
-            "name": "山陽",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
           }
         ]
       }
@@ -510,6 +507,7 @@
           "girls": false,
           "confirmedBy": [
             "BOAT RACE公式",
+            "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
@@ -526,6 +524,7 @@
           "girls": false,
           "confirmedBy": [
             "BOAT RACE公式",
+            "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
@@ -542,6 +541,7 @@
           "girls": false,
           "confirmedBy": [
             "BOAT RACE公式",
+            "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
@@ -558,6 +558,7 @@
           "girls": false,
           "confirmedBy": [
             "BOAT RACE公式",
+            "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
@@ -574,6 +575,7 @@
           "girls": false,
           "confirmedBy": [
             "BOAT RACE公式",
+            "きょうの競艇",
             "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
@@ -589,11 +591,12 @@
       "verification": {
         "providers": {
           "BOAT RACE公式": 5,
+          "きょうの競艇": 5,
           "ボートレースサーチ開催一覧": 5
         },
         "crossConfirmed": 5,
         "singleSource": 0,
-        "gradeCrossConfirmed": 0,
+        "gradeCrossConfirmed": 5,
         "fieldCoverage": {
           "grade": 5,
           "day": 5,
@@ -626,57 +629,81 @@
         },
         "conflicts": [],
         "ignoredFields": [],
-        "errors": [
-          [
-            "きょうの競艇",
-            "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2026-12-25"
-          ]
-        ]
+        "errors": []
       },
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
     },
     "mori": {
-      "status": "error",
+      "status": "ok",
       "items": [],
-      "message": "当日の全出走表を確認できません",
+      "absenceVerified": true,
+      "note": "当日開催全場の全レース出走表で不出走を確認",
       "verification": {
         "date": "2026-12-25",
         "venues": [
           "伊勢崎",
-          "山陽",
-          "川口",
-          "浜松",
-          "飯塚"
+          "山陽"
         ],
-        "checked": [],
-        "unconfirmed": [
+        "checked": [
           {
             "venue": "伊勢崎",
-            "expectedRaces": [],
-            "checkedRaces": []
+            "expectedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "checkedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
           },
           {
             "venue": "山陽",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "川口",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "浜松",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "飯塚",
-            "expectedRaces": [],
-            "checkedRaces": []
+            "expectedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "checkedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
           }
         ],
-        "scheduleComplete": false
+        "unconfirmed": [],
+        "scheduleComplete": true
       }
     }
   },
@@ -693,12 +720,27 @@
     }
   },
   "fetchHealth": {
-    "keirin.kdreams.jp": {
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 9,
+      "error": 0,
+      "reasons": {}
+    },
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "keirinhex.jp": {
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -710,40 +752,13 @@
         "RetryError": 2
       }
     },
-    "ctc.gr.jp": {
+    "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
-    },
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
+    "keirinhex.jp": {
       "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
       "error": 0,
       "reasons": {}
     },
@@ -759,71 +774,49 @@
         "403": 5
       }
     },
-    "www.chariloto.com": {
-      "ok": 5,
-      "error": 11,
-      "reasons": {
-        "404": 11
-      }
-    },
-    "autoracelab.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
     "www.boatrace.jp": {
       "ok": 3,
       "error": 0,
       "reasons": {}
     },
-    "www.ikachi.org": {
-      "ok": 0,
-      "error": 1,
+    "www.chariloto.com": {
+      "ok": 7,
+      "error": 3,
       "reasons": {
-        "404": 1
+        "404": 3
       }
     },
-    "boatrace-search.com": {
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
       "ok": 1,
       "error": 0,
       "reasons": {}
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "keirin": [
-        "対象日データ未更新"
-      ],
-      "auto": [
-        "対象日データ未更新"
-      ],
-      "soda": [
-        "対象日データ未更新"
-      ],
-      "mori": [
-        "対象日データ未更新"
-      ],
-      "finals": [
-        "対象日データ未更新"
-      ]
     },
-    "remaining": {
-      "keirin": [
-        "岸和田 ガールズ開催有無未確認",
-        "宇都宮 開催区分",
-        "宇都宮 ガールズ開催有無未確認",
-        "西武園 開催区分",
-        "西武園 ガールズ開催有無未確認",
-        "松阪 開催区分",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "別府 開催区分",
-        "別府 ガールズ開催有無未確認",
-        "玉野 ガールズ開催有無未確認"
-      ],
-      "mori": [
-        "当日出走未確認"
-      ]
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
     }
   }
 }
