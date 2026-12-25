@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T16:06+09:00",
+  "updatedAt": "2026-12-25T23:44+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -65,7 +65,8 @@
           "name": "岸和田",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "2日目",
@@ -100,7 +101,8 @@
           "name": "西武園",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "初日",
@@ -126,24 +128,11 @@
           }
         },
         {
-          "name": "武雄",
-          "girls": false,
-          "confirmedBy": [
-            "楽天Kドリームス"
-          ],
-          "grade": "F2",
-          "day": "最終日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス"
-          }
-        },
-        {
           "name": "別府",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F2",
           "day": "初日",
@@ -157,27 +146,28 @@
           "name": "平塚",
           "girls": true,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "初日",
           "timeType": "ナイター",
+          "girlsConfirmedBy": [
+            "KEIRIN HEX"
+          ],
           "fieldSources": {
             "grade": "楽天Kドリームス",
             "day": "楽天Kドリームス",
-            "timeType": "KEIRIN.JP",
-            "girls": "KEIRIN.JP"
-          },
-          "girlsConfirmedBy": [
-            "KEIRIN.JP",
-            "CTC開催日程"
-          ]
+            "timeType": "KEIRIN HEX",
+            "girls": "KEIRIN HEX"
+          }
         },
         {
           "name": "玉野",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "2日目",
@@ -187,21 +177,41 @@
             "day": "楽天Kドリームス",
             "timeType": "KEIRIN.JP"
           }
+        },
+        {
+          "name": "武雄",
+          "girls": true,
+          "confirmedBy": [
+            "楽天Kドリームス",
+            "KEIRIN HEX"
+          ],
+          "grade": "F2",
+          "day": "最終日",
+          "timeType": "ナイター",
+          "girlsConfirmedBy": [
+            "KEIRIN HEX"
+          ],
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス",
+            "timeType": "KEIRIN HEX",
+            "girls": "KEIRIN HEX"
+          }
         }
       ],
       "verification": {
         "providers": {
           "楽天Kドリームス": 10,
-          "KEIRIN HEX": 4
+          "KEIRIN HEX": 10
         },
-        "crossConfirmed": 4,
-        "singleSource": 6,
-        "gradeCrossConfirmed": 4,
+        "crossConfirmed": 10,
+        "singleSource": 0,
+        "gradeCrossConfirmed": 10,
         "fieldCoverage": {
           "grade": 10,
           "day": 10,
-          "timeType": 6,
-          "girlsDetected": 3
+          "timeType": 7,
+          "girlsDetected": 4
         },
         "priorityPolicy": {
           "grade": [
@@ -234,7 +244,34 @@
         },
         "conflicts": [
           {
+            "name": "岸和田",
+            "field": "day",
+            "primary": "2日目",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "玉野",
+            "field": "day",
+            "primary": "2日目",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
             "name": "宇都宮",
+            "field": "day",
+            "primary": "最終日",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "4日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "武雄",
             "field": "day",
             "primary": "最終日",
             "selectedSource": "楽天Kドリームス",
@@ -252,7 +289,25 @@
             "alternativeSource": "KEIRIN HEX"
           },
           {
+            "name": "西武園",
+            "field": "day",
+            "primary": "初日",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "2日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
             "name": "松阪",
+            "field": "day",
+            "primary": "初日",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "2日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "別府",
             "field": "day",
             "primary": "初日",
             "selectedSource": "楽天Kドリームス",
@@ -262,6 +317,18 @@
           }
         ],
         "ignoredFields": [
+          {
+            "name": "岸和田",
+            "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
+          {
+            "name": "玉野",
+            "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
           {
             "name": "松山",
             "field": "timeType",
@@ -275,7 +342,19 @@
             "reason": "採用日目との不一致"
           },
           {
+            "name": "西武園",
+            "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
+          {
             "name": "松阪",
+            "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
+          {
+            "name": "別府",
             "field": "timeType",
             "source": "KEIRIN HEX",
             "reason": "採用日目との不一致"
@@ -284,11 +363,11 @@
         "errors": [
           [
             "KEIRIN.JP",
-            "HTTPSConnectionPool(host='keirin.jp', port=443): Max retries exceeded with url: /sp/raceschedule (Caused by ResponseError('too many 500 error responses'))"
+            "自動アクセス制限または空の応答"
           ],
           [
             "KEIRIN.JPモーニング日程",
-            "HTTPSConnectionPool(host='keirin.jp', port=443): Max retries exceeded with url: /pc/dfw/portal/guest/campaign/morning/index.html (Caused by ResponseError('too many 500 error responses'))"
+            "自動アクセス制限または空の応答"
           ],
           [
             "CTC開催日程",
@@ -296,14 +375,6 @@
           ]
         ],
         "restoredFromArchive": [
-          {
-            "venue": "平塚",
-            "field": "timeType"
-          },
-          {
-            "venue": "平塚",
-            "field": "girls"
-          },
           {
             "venue": "岸和田",
             "field": "timeType"
@@ -749,7 +820,7 @@
       "ok": 0,
       "error": 2,
       "reasons": {
-        "RetryError": 2
+        "ValueError": 2
       }
     },
     "ctc.gr.jp": {
@@ -774,15 +845,9 @@
     },
     "remaining": {
       "keirin": [
-        "岸和田 ガールズ開催有無未確認",
         "西武園 開催区分",
-        "西武園 ガールズ開催有無未確認",
         "松阪 開催区分",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "別府 開催区分",
-        "別府 ガールズ開催有無未確認",
-        "玉野 ガールズ開催有無未確認"
+        "別府 開催区分"
       ]
     }
   }
