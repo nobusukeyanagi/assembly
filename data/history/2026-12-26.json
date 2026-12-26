@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T06:16+09:00",
+  "updatedAt": "2026-12-26T09:16+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -24,6 +24,25 @@
     "keirin": {
       "status": "ok",
       "items": [
+        {
+          "name": "松山",
+          "girls": true,
+          "confirmedBy": [
+            "KEIRIN HEX"
+          ],
+          "grade": "F2",
+          "day": "4日目",
+          "timeType": "モーニング",
+          "girlsConfirmedBy": [
+            "KEIRIN HEX"
+          ],
+          "fieldSources": {
+            "grade": "KEIRIN HEX",
+            "day": "KEIRIN HEX",
+            "timeType": "KEIRIN HEX",
+            "girls": "KEIRIN HEX"
+          }
+        },
         {
           "name": "佐世保",
           "girls": true,
@@ -120,21 +139,6 @@
           }
         },
         {
-          "name": "松山",
-          "girls": false,
-          "confirmedBy": [
-            "楽天Kドリームス",
-            "KEIRIN HEX"
-          ],
-          "grade": "F2",
-          "day": "2日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "楽天Kドリームス",
-            "day": "楽天Kドリームス"
-          }
-        },
-        {
           "name": "別府",
           "girls": false,
           "confirmedBy": [
@@ -151,17 +155,17 @@
       ],
       "verification": {
         "providers": {
-          "楽天Kドリームス": 8,
+          "楽天Kドリームス": 7,
           "KEIRIN HEX": 7
         },
-        "crossConfirmed": 7,
-        "singleSource": 1,
-        "gradeCrossConfirmed": 7,
+        "crossConfirmed": 6,
+        "singleSource": 2,
+        "gradeCrossConfirmed": 6,
         "fieldCoverage": {
           "grade": 8,
           "day": 8,
-          "timeType": 1,
-          "girlsDetected": 1
+          "timeType": 2,
+          "girlsDetected": 2
         },
         "priorityPolicy": {
           "grade": [
@@ -221,15 +225,6 @@
             "alternativeSource": "KEIRIN HEX"
           },
           {
-            "name": "松山",
-            "field": "day",
-            "primary": "2日目",
-            "selectedSource": "楽天Kドリームス",
-            "alternative": "4日目",
-            "source": "KEIRIN HEX",
-            "alternativeSource": "KEIRIN HEX"
-          },
-          {
             "name": "西武園",
             "field": "day",
             "primary": "2日目",
@@ -269,18 +264,6 @@
           },
           {
             "name": "平塚",
-            "field": "girls",
-            "source": "KEIRIN HEX",
-            "reason": "採用日目との不一致"
-          },
-          {
-            "name": "松山",
-            "field": "timeType",
-            "source": "KEIRIN HEX",
-            "reason": "採用日目との不一致"
-          },
-          {
-            "name": "松山",
             "field": "girls",
             "source": "KEIRIN HEX",
             "reason": "採用日目との不一致"
@@ -709,27 +692,12 @@
     }
   },
   "fetchHealth": {
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "autorace.tokyo-sports.co.jp": {
-      "ok": 9,
-      "error": 0,
-      "reasons": {}
-    },
-    "autoracelab.com": {
+    "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "boatrace-search.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "ctc.gr.jp": {
+    "keirinhex.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -741,71 +709,35 @@
         "ValueError": 2
       }
     },
-    "keirin.kdreams.jp": {
+    "ctc.gr.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
+    }
+  },
+  "recovery": {
+    "attempted": {
+      "keirin": [
+        "取手 開催区分",
+        "平塚 開催区分",
+        "岸和田 開催区分",
+        "西武園 開催区分",
+        "松阪 開催区分",
+        "松山 開催区分",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ]
     },
-    "keirinhex.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "sanyoauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "sp.oddspark.com": {
-      "ok": 0,
-      "error": 5,
-      "reasons": {
-        "403": 5
-      }
-    },
-    "www.boatrace.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.chariloto.com": {
-      "ok": 7,
-      "error": 3,
-      "reasons": {
-        "404": 3
-      }
-    },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.ikachi.org": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "remaining": {
+      "keirin": [
+        "取手 開催区分",
+        "平塚 開催区分",
+        "岸和田 開催区分",
+        "西武園 開催区分",
+        "松阪 開催区分",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ]
     }
   }
 }
