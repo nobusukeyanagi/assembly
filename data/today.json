@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T00:52+09:00",
+  "updatedAt": "2026-12-27T03:18+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -805,27 +805,12 @@
     }
   },
   "fetchHealth": {
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "autorace.tokyo-sports.co.jp": {
+    "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "autoracelab.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "boatrace-search.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "ctc.gr.jp": {
+    "keirinhex.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
@@ -837,13 +822,40 @@
         "ValueError": 2
       }
     },
-    "keirin.kdreams.jp": {
+    "ctc.gr.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "keirinhex.jp": {
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
+    },
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
       "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
       "error": 0,
       "reasons": {}
     },
@@ -859,11 +871,6 @@
         "403": 5
       }
     },
-    "www.boatrace.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
     "www.chariloto.com": {
       "ok": 8,
       "error": 3,
@@ -871,37 +878,47 @@
         "404": 3
       }
     },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.ikachi.org": {
+    "autorace.tokyo-sports.co.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
+    }
+  },
+  "recovery": {
+    "attempted": {
+      "keirin": [
+        "取手 開催区分",
+        "平塚 開催区分",
+        "松阪 開催区分",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ],
+      "auto": [
+        "川口 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "remaining": {
+      "keirin": [
+        "取手 開催区分",
+        "平塚 開催区分",
+        "松阪 開催区分",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ],
+      "auto": [
+        "川口 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     }
   }
 }
