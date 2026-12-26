@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "createdAt": "2026-12-26T00:41+09:00",
+  "createdAt": "2026-12-26T14:46+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -215,21 +215,37 @@
             "grade": "AUTORACE.JP年間グレード日程",
             "day": "AUTORACE.JP年間グレード日程"
           }
+        },
+        {
+          "name": "飯塚",
+          "girls": false,
+          "confirmedBy": [
+            "飯塚オート公式出走表"
+          ],
+          "grade": "普通",
+          "day": "初日",
+          "timeType": "ミッドナイト",
+          "fieldSources": {
+            "grade": "飯塚オート公式出走表",
+            "day": "飯塚オート公式出走表",
+            "timeType": "飯塚オート公式出走表"
+          }
         }
       ],
       "verification": {
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
           "川口オート公式日程": 1,
+          "飯塚オート公式出走表": 1,
           "オートレースラボ開催日程": 1
         },
         "crossConfirmed": 1,
-        "singleSource": 0,
+        "singleSource": 1,
         "gradeCrossConfirmed": 1,
         "fieldCoverage": {
-          "grade": 1,
-          "day": 1,
-          "timeType": 0,
+          "grade": 2,
+          "day": 2,
+          "timeType": 1,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -303,11 +319,15 @@
           ],
           "川口オート公式日程": [
             "川口"
+          ],
+          "飯塚オート公式出走表": [
+            "飯塚"
           ]
         },
         "ambiguousTwoMeetings": [],
         "officialVerifiedVenues": [
-          "川口"
+          "川口",
+          "飯塚"
         ],
         "unconfirmedOfficial": [
           {
@@ -415,7 +435,7 @@
             "BOAT RACE公式"
           ],
           "grade": "一般",
-          "day": "4日目",
+          "day": "3日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -541,17 +561,41 @@
       "verification": {
         "date": "2026-12-27",
         "venues": [
-          "川口"
+          "伊勢崎",
+          "山陽",
+          "川口",
+          "浜松",
+          "飯塚"
         ],
         "checked": [],
         "unconfirmed": [
           {
+            "venue": "伊勢崎",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "山陽",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
             "venue": "川口",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "浜松",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "飯塚",
             "expectedRaces": [],
             "checkedRaces": []
           }
         ],
-        "scheduleComplete": true
+        "scheduleComplete": false
       }
     }
   }
