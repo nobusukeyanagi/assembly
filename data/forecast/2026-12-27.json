@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "createdAt": "2026-12-26T22:29+09:00",
+  "createdAt": "2026-12-26T23:53+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -45,7 +45,8 @@
           "name": "平塚",
           "girls": false,
           "confirmedBy": [
-            "楽天Kドリームス"
+            "楽天Kドリームス",
+            "KEIRIN HEX"
           ],
           "grade": "F1",
           "day": "2日目",
@@ -157,11 +158,11 @@
       "verification": {
         "providers": {
           "楽天Kドリームス": 9,
-          "KEIRIN HEX": 5
+          "KEIRIN HEX": 6
         },
-        "crossConfirmed": 5,
-        "singleSource": 4,
-        "gradeCrossConfirmed": 5,
+        "crossConfirmed": 6,
+        "singleSource": 3,
+        "gradeCrossConfirmed": 6,
         "fieldCoverage": {
           "grade": 9,
           "day": 9,
@@ -206,12 +207,33 @@
             "alternative": "3日目",
             "source": "KEIRIN HEX",
             "alternativeSource": "KEIRIN HEX"
+          },
+          {
+            "name": "平塚",
+            "field": "day",
+            "primary": "2日目",
+            "selectedSource": "楽天Kドリームス",
+            "alternative": "3日目",
+            "source": "KEIRIN HEX",
+            "alternativeSource": "KEIRIN HEX"
           }
         ],
         "ignoredFields": [
           {
             "name": "取手",
             "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
+          {
+            "name": "平塚",
+            "field": "timeType",
+            "source": "KEIRIN HEX",
+            "reason": "採用日目との不一致"
+          },
+          {
+            "name": "平塚",
+            "field": "girls",
             "source": "KEIRIN HEX",
             "reason": "採用日目との不一致"
           }
@@ -514,7 +536,8 @@
           "name": "蒲郡",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "3日目",
@@ -545,10 +568,10 @@
       "verification": {
         "providers": {
           "BOAT RACE公式": 7,
-          "ボートレースサーチ開催一覧": 6
+          "ボートレースサーチ開催一覧": 7
         },
-        "crossConfirmed": 6,
-        "singleSource": 1,
+        "crossConfirmed": 7,
+        "singleSource": 0,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 7,
