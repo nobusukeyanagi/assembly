@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T09:36+09:00",
+  "updatedAt": "2026-12-29T12:57+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -170,7 +170,7 @@
         "errors": [
           [
             "KEIRIN HEX",
-            "HTTPSConnectionPool(host='keirinhex.jp', port=443): Max retries exceeded with url: /races/20261229/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keirinhex.jp', port=443) at 0x7f90ae1a9490>, 'Connection to keirinhex.jp timed out. (connect timeout=10)'))"
+            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261229/"
           ],
           [
             "KEIRIN.JP",
@@ -195,7 +195,9 @@
           "girls": false,
           "confirmedBy": [
             "AUTORACE.JP年間グレード日程",
-            "チャリロト日別"
+            "川口オート公式日程",
+            "チャリロト日別",
+            "オートレースラボ開催日程"
           ],
           "grade": "SG",
           "day": "3日目",
@@ -225,12 +227,14 @@
       "verification": {
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
+          "川口オート公式日程": 1,
           "飯塚オート公式出走表": 1,
-          "チャリロト日別": 2
+          "チャリロト日別": 2,
+          "オートレースラボ開催日程": 1
         },
         "crossConfirmed": 2,
         "singleSource": 0,
-        "gradeCrossConfirmed": 0,
+        "gradeCrossConfirmed": 1,
         "fieldCoverage": {
           "grade": 2,
           "day": 2,
@@ -298,24 +302,15 @@
           [
             "WINTICKET指定月",
             "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
-          ],
-          [
-            "川口オート公式日程",
-            "HTTPSConnectionPool(host='www.kawaguchiauto.jp', port=443): Max retries exceeded with url: /race-calender/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kawaguchiauto.jp', port=443) at 0x7f90ac4dfe00>, 'Connection to www.kawaguchiauto.jp timed out. (connect timeout=10)'))"
-          ],
-          [
-            "伊勢崎オート公式日程",
-            "HTTPSConnectionPool(host='www.isesaki-auto.jp', port=443): Max retries exceeded with url: /race/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.isesaki-auto.jp', port=443) at 0x7f90ae091280>, 'Connection to www.isesaki-auto.jp timed out. (connect timeout=10)'))"
-          ],
-          [
-            "オートレースラボ開催日程",
-            "HTTPSConnectionPool(host='autoracelab.com', port=443): Max retries exceeded with url: /schedule/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='autoracelab.com', port=443) at 0x7f90ae092690>, 'Connection to autoracelab.com timed out. (connect timeout=10)'))"
           ]
         ],
         "officialConfirmed": [],
         "officialConfirmedCount": 0,
         "organizerConfirmed": {
           "AUTORACE.JP年間グレード日程": [
+            "川口"
+          ],
+          "川口オート公式日程": [
             "川口"
           ],
           "飯塚オート公式出走表": [
@@ -704,42 +699,6 @@
     }
   },
   "fetchHealth": {
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "autorace.tokyo-sports.co.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "autoracelab.com": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "ConnectTimeout": 1
-      }
-    },
-    "boatrace-search.com": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "ConnectTimeout": 1
-      }
-    },
-    "ctc.gr.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "keirin.jp": {
-      "ok": 0,
-      "error": 2,
-      "reasons": {
-        "ValueError": 2
-      }
-    },
     "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
@@ -749,8 +708,52 @@
       "ok": 0,
       "error": 1,
       "reasons": {
-        "ConnectTimeout": 1
+        "404": 1
       }
+    },
+    "keirin.jp": {
+      "ok": 0,
+      "error": 2,
+      "reasons": {
+        "ValueError": 2
+      }
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
+    },
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
     },
     "sanyoauto.jp": {
       "ok": 2,
@@ -764,11 +767,6 @@
         "403": 5
       }
     },
-    "www.boatrace.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
     "www.chariloto.com": {
       "ok": 8,
       "error": 3,
@@ -776,41 +774,65 @@
         "404": 3
       }
     },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
+    "autoracelab.com": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "www.ikachi.org": {
+    "autorace.tokyo-sports.co.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
+    }
+  },
+  "recovery": {
+    "attempted": {
+      "keirin": [
+        "いわき平 開催区分",
+        "いわき平 ガールズ開催有無未確認",
+        "武雄 開催区分",
+        "武雄 ガールズ開催有無未確認",
+        "前橋 開催区分",
+        "前橋 ガールズ開催有無未確認",
+        "立川 開催区分",
+        "立川 ガールズ開催有無未確認",
+        "松戸 開催区分",
+        "松戸 ガールズ開催有無未確認",
+        "岐阜 開催区分",
+        "岐阜 ガールズ開催有無未確認",
+        "奈良 開催区分",
+        "奈良 ガールズ開催有無未確認"
+      ],
+      "auto": [
+        "川口 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     },
-    "www.isesaki-auto.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "ConnectTimeout": 1
-      }
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "ConnectTimeout": 1
-      }
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "remaining": {
+      "keirin": [
+        "いわき平 開催区分",
+        "いわき平 ガールズ開催有無未確認",
+        "武雄 開催区分",
+        "武雄 ガールズ開催有無未確認",
+        "前橋 開催区分",
+        "前橋 ガールズ開催有無未確認",
+        "立川 開催区分",
+        "立川 ガールズ開催有無未確認",
+        "松戸 開催区分",
+        "松戸 ガールズ開催有無未確認",
+        "岐阜 開催区分",
+        "岐阜 ガールズ開催有無未確認",
+        "奈良 開催区分",
+        "奈良 ガールズ開催有無未確認"
+      ],
+      "auto": [
+        "川口 開催区分"
+      ],
+      "mori": [
+        "開催区分"
+      ]
     }
   }
 }
