@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "createdAt": "2026-12-29T04:02+09:00",
+  "createdAt": "2026-12-29T16:00+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -152,7 +152,7 @@
         "errors": [
           [
             "KEIRIN HEX",
-            "HTTPSConnectionPool(host='keirinhex.jp', port=443): Max retries exceeded with url: /races/20261230/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keirinhex.jp', port=443) at 0x7f5f995d9490>, 'Connection to keirinhex.jp timed out. (connect timeout=10)'))"
+            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261230/"
           ],
           [
             "KEIRIN.JP",
@@ -176,7 +176,9 @@
           "name": "川口",
           "girls": false,
           "confirmedBy": [
-            "AUTORACE.JP年間グレード日程"
+            "AUTORACE.JP年間グレード日程",
+            "川口オート公式日程",
+            "オートレースラボ開催日程"
           ],
           "grade": "SG",
           "day": "4日目",
@@ -205,11 +207,13 @@
       "verification": {
         "providers": {
           "AUTORACE.JP年間グレード日程": 1,
-          "飯塚オート公式出走表": 1
+          "川口オート公式日程": 1,
+          "飯塚オート公式出走表": 1,
+          "オートレースラボ開催日程": 1
         },
-        "crossConfirmed": 0,
-        "singleSource": 2,
-        "gradeCrossConfirmed": 0,
+        "crossConfirmed": 1,
+        "singleSource": 1,
+        "gradeCrossConfirmed": 1,
         "fieldCoverage": {
           "grade": 2,
           "day": 2,
@@ -277,24 +281,15 @@
           [
             "WINTICKET指定月",
             "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
-          ],
-          [
-            "川口オート公式日程",
-            "HTTPSConnectionPool(host='www.kawaguchiauto.jp', port=443): Max retries exceeded with url: /race-calender/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kawaguchiauto.jp', port=443) at 0x7f5f93f478f0>, 'Connection to www.kawaguchiauto.jp timed out. (connect timeout=10)'))"
-          ],
-          [
-            "伊勢崎オート公式日程",
-            "HTTPSConnectionPool(host='www.isesaki-auto.jp', port=443): Max retries exceeded with url: /race/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.isesaki-auto.jp', port=443) at 0x7f5f93f47650>, 'Connection to www.isesaki-auto.jp timed out. (connect timeout=10)'))"
-          ],
-          [
-            "オートレースラボ開催日程",
-            "HTTPSConnectionPool(host='autoracelab.com', port=443): Max retries exceeded with url: /schedule/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='autoracelab.com', port=443) at 0x7f5f998ef2c0>, 'Connection to autoracelab.com timed out. (connect timeout=10)'))"
           ]
         ],
         "officialConfirmed": [],
         "officialConfirmedCount": 0,
         "organizerConfirmed": {
           "AUTORACE.JP年間グレード日程": [
+            "川口"
+          ],
+          "川口オート公式日程": [
             "川口"
           ],
           "飯塚オート公式出走表": [
@@ -510,7 +505,7 @@
           ],
           [
             "ボートレースサーチ開催一覧",
-            "HTTPSConnectionPool(host='boatrace-search.com', port=443): Max retries exceeded with url: /day/2026-12-30/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boatrace-search.com', port=443) at 0x7f5f995775f0>, 'Connection to boatrace-search.com timed out. (connect timeout=10)'))"
+            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2026-12-30/"
           ]
         ]
       },

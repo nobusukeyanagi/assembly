@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T12:57+09:00",
+  "updatedAt": "2026-12-29T15:59+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -386,80 +386,91 @@
       "status": "ok",
       "items": [
         {
-          "name": "戸田",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "3日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "多摩川",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "4日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "浜名湖",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "初日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
           "name": "三国",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "最終日",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "芦屋",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "初日",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "戸田",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "3日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "多摩川",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "4日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "浜名湖",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "初日",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "桐生",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "3日目",
@@ -474,7 +485,8 @@
           "name": "蒲郡",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "最終日",
@@ -489,7 +501,8 @@
           "name": "若松",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "3日目",
@@ -503,15 +516,16 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 8
+          "BOAT RACE公式": 8,
+          "ボートレースサーチ開催一覧": 8
         },
-        "crossConfirmed": 0,
-        "singleSource": 8,
+        "crossConfirmed": 8,
+        "singleSource": 0,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 8,
           "day": 8,
-          "timeType": 3,
+          "timeType": 8,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -544,10 +558,6 @@
           [
             "きょうの競艇",
             "日別ボート一覧の全場数が不一致: 17/18"
-          ],
-          [
-            "ボートレースサーチ開催一覧",
-            "HTTPSConnectionPool(host='boatrace-search.com', port=443): Max retries exceeded with url: /day/2026-12-29/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boatrace-search.com', port=443) at 0x7f90ade2e3f0>, 'Connection to boatrace-search.com timed out. (connect timeout=10)'))"
           ]
         ]
       },
@@ -699,6 +709,38 @@
     }
   },
   "fetchHealth": {
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autorace.tokyo-sports.co.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "autoracelab.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "boatrace-search.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
+      "ok": 0,
+      "error": 2,
+      "reasons": {
+        "ValueError": 2
+      }
+    },
     "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
@@ -710,50 +752,6 @@
       "reasons": {
         "404": 1
       }
-    },
-    "keirin.jp": {
-      "ok": 0,
-      "error": 2,
-      "reasons": {
-        "ValueError": 2
-      }
-    },
-    "ctc.gr.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
-    },
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
     },
     "sanyoauto.jp": {
       "ok": 2,
@@ -767,6 +765,11 @@
         "403": 5
       }
     },
+    "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
     "www.chariloto.com": {
       "ok": 8,
       "error": 3,
@@ -774,65 +777,37 @@
         "404": 3
       }
     },
-    "autoracelab.com": {
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
     },
-    "autorace.tokyo-sports.co.jp": {
+    "www.ikachi.org": {
       "ok": 1,
       "error": 0,
       "reasons": {}
-    }
-  },
-  "recovery": {
-    "attempted": {
-      "keirin": [
-        "いわき平 開催区分",
-        "いわき平 ガールズ開催有無未確認",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "前橋 開催区分",
-        "前橋 ガールズ開催有無未確認",
-        "立川 開催区分",
-        "立川 ガールズ開催有無未確認",
-        "松戸 開催区分",
-        "松戸 ガールズ開催有無未確認",
-        "岐阜 開催区分",
-        "岐阜 ガールズ開催有無未確認",
-        "奈良 開催区分",
-        "奈良 ガールズ開催有無未確認"
-      ],
-      "auto": [
-        "川口 開催区分"
-      ],
-      "mori": [
-        "開催区分"
-      ]
     },
-    "remaining": {
-      "keirin": [
-        "いわき平 開催区分",
-        "いわき平 ガールズ開催有無未確認",
-        "武雄 開催区分",
-        "武雄 ガールズ開催有無未確認",
-        "前橋 開催区分",
-        "前橋 ガールズ開催有無未確認",
-        "立川 開催区分",
-        "立川 ガールズ開催有無未確認",
-        "松戸 開催区分",
-        "松戸 ガールズ開催有無未確認",
-        "岐阜 開催区分",
-        "岐阜 ガールズ開催有無未確認",
-        "奈良 開催区分",
-        "奈良 ガールズ開催有無未確認"
-      ],
-      "auto": [
-        "川口 開催区分"
-      ],
-      "mori": [
-        "開催区分"
-      ]
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
+      }
     }
   }
 }
