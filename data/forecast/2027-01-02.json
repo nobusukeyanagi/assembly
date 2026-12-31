@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "createdAt": "2027-01-01T00:44+09:00",
+  "createdAt": "2027-01-01T01:20+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -509,7 +509,7 @@
           ],
           [
             "ボートレースサーチ開催一覧",
-            "HTTPSConnectionPool(host='boatrace-search.com', port=443): Max retries exceeded with url: /day/2027-01-02/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boatrace-search.com', port=443) at 0x7fd97166b8c0>, 'Connection to boatrace-search.com timed out. (connect timeout=10)'))"
+            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2027-01-02/"
           ],
           [
             "BOAT RACE公式G3日程",
