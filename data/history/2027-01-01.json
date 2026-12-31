@@ -1,13 +1,31 @@
 {
-  "date": "2026-12-31",
-  "createdAt": "2026-12-30T17:10+09:00",
-  "purpose": "verified-next-day-fallback",
+  "date": "2027-01-01",
+  "updatedAt": "2027-01-01T00:42+09:00",
+  "sources": {
+    "keirin": "https://keirin.jp/sp/raceschedule",
+    "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
+    "keirin_races": "https://keirinhex.jp/races/{day}/",
+    "auto": "https://www.winticket.jp/autorace/schedules/",
+    "auto_official": "https://autorace.jp/",
+    "auto_hamamatsu_official": "https://www.hamamatsuauto.jp/calendar/",
+    "auto_sanyo_official": "https://sanyoauto.jp/calendar/",
+    "soda": "https://so-da.jp/aud/top",
+    "soda_schedule": "https://www.boatrace.jp/owpc/pc/race/index",
+    "mori": "https://www.chariloto.com/auto/predictions/{venue}/{day}",
+    "mori_history": "https://handicapper.jp/riders/118",
+    "mori_start_time": "https://autorace.tokyo-sports.co.jp/list/race/{day}{venue}{race}",
+    "mori_official_start_time": "https://autorace.jp/race_info/{section}/{venue}/{date}_{race}",
+    "mori_chariloto_start_time": "https://www.chariloto.com/auto/athletes/{day}/{venue}",
+    "mori_date_entrants": "https://www.chariloto.com/auto/predictions/{venue}/{day}",
+    "mori_kawaguchi_start_times": "https://www.kawaguchiauto.jp/nightrace/",
+    "auto_racecard": "https://autorace.jp/race_info/Program/"
+  },
   "sections": {
     "keirin": {
       "status": "ok",
       "items": [
         {
-          "name": "静岡",
+          "name": "取手",
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス"
@@ -21,7 +39,7 @@
           }
         },
         {
-          "name": "名古屋",
+          "name": "静岡",
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス"
@@ -35,7 +53,35 @@
           }
         },
         {
+          "name": "名古屋",
+          "girls": false,
+          "confirmedBy": [
+            "楽天Kドリームス"
+          ],
+          "grade": "F1",
+          "day": "最終日",
+          "timeType": null,
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス"
+          }
+        },
+        {
           "name": "岸和田",
+          "girls": false,
+          "confirmedBy": [
+            "楽天Kドリームス"
+          ],
+          "grade": "F1",
+          "day": "2日目",
+          "timeType": null,
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス"
+          }
+        },
+        {
+          "name": "広島",
           "girls": false,
           "confirmedBy": [
             "楽天Kドリームス"
@@ -55,7 +101,7 @@
             "楽天Kドリームス"
           ],
           "grade": "F2",
-          "day": "2日目",
+          "day": "最終日",
           "timeType": null,
           "fieldSources": {
             "grade": "楽天Kドリームス",
@@ -69,7 +115,21 @@
             "楽天Kドリームス"
           ],
           "grade": "F2",
-          "day": "2日目",
+          "day": "最終日",
+          "timeType": null,
+          "fieldSources": {
+            "grade": "楽天Kドリームス",
+            "day": "楽天Kドリームス"
+          }
+        },
+        {
+          "name": "松山",
+          "girls": false,
+          "confirmedBy": [
+            "楽天Kドリームス"
+          ],
+          "grade": "F2",
+          "day": "初日",
           "timeType": null,
           "fieldSources": {
             "grade": "楽天Kドリームス",
@@ -83,7 +143,7 @@
             "楽天Kドリームス"
           ],
           "grade": "F2",
-          "day": "初日",
+          "day": "2日目",
           "timeType": null,
           "fieldSources": {
             "grade": "楽天Kドリームス",
@@ -93,14 +153,14 @@
       ],
       "verification": {
         "providers": {
-          "楽天Kドリームス": 6
+          "楽天Kドリームス": 9
         },
         "crossConfirmed": 0,
-        "singleSource": 6,
+        "singleSource": 9,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
-          "grade": 6,
-          "day": 6,
+          "grade": 9,
+          "day": 9,
           "timeType": 0,
           "girlsDetected": 0
         },
@@ -138,7 +198,7 @@
         "errors": [
           [
             "KEIRIN HEX",
-            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20261231/"
+            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20270101/"
           ],
           [
             "KEIRIN.JP",
@@ -159,50 +219,33 @@
       "status": "ok",
       "items": [
         {
-          "name": "川口",
+          "name": "浜松",
           "girls": false,
           "confirmedBy": [
-            "AUTORACE.JP年間グレード日程",
-            "川口オート公式日程",
+            "チャリロト日別",
             "オートレースラボ開催日程"
           ],
-          "grade": "SG",
-          "day": "最終日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "AUTORACE.JP年間グレード日程",
-            "day": "AUTORACE.JP年間グレード日程"
-          }
-        },
-        {
-          "name": "飯塚",
-          "girls": false,
-          "confirmedBy": [
-            "飯塚オート公式出走表"
-          ],
           "grade": "普通",
-          "day": "最終日",
-          "timeType": "ミッドナイト",
+          "day": "初日",
+          "timeType": "デイ",
           "fieldSources": {
-            "grade": "飯塚オート公式出走表",
-            "day": "飯塚オート公式出走表",
-            "timeType": "飯塚オート公式出走表"
+            "grade": "オートレースラボ開催日程",
+            "day": "オートレースラボ開催日程",
+            "timeType": "オートレースラボ開催日程"
           }
         }
       ],
       "verification": {
         "providers": {
-          "AUTORACE.JP年間グレード日程": 1,
-          "川口オート公式日程": 1,
-          "飯塚オート公式出走表": 1,
+          "チャリロト日別": 1,
           "オートレースラボ開催日程": 1
         },
         "crossConfirmed": 1,
-        "singleSource": 1,
-        "gradeCrossConfirmed": 1,
+        "singleSource": 0,
+        "gradeCrossConfirmed": 0,
         "fieldCoverage": {
-          "grade": 2,
-          "day": 2,
+          "grade": 1,
+          "day": 1,
           "timeType": 1,
           "girlsDetected": 0
         },
@@ -266,27 +309,18 @@
         "errors": [
           [
             "WINTICKET指定月",
-            "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
+            "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202701"
+          ],
+          [
+            "飯塚オート公式トップ",
+            "飯塚公式トップページの開催情報を確認できません"
           ]
         ],
         "officialConfirmed": [],
         "officialConfirmedCount": 0,
-        "organizerConfirmed": {
-          "AUTORACE.JP年間グレード日程": [
-            "川口"
-          ],
-          "川口オート公式日程": [
-            "川口"
-          ],
-          "飯塚オート公式出走表": [
-            "飯塚"
-          ]
-        },
+        "organizerConfirmed": {},
         "ambiguousTwoMeetings": [],
-        "officialVerifiedVenues": [
-          "川口",
-          "飯塚"
-        ],
+        "officialVerifiedVenues": [],
         "unconfirmedOfficial": [
           {
             "name": "川口",
@@ -312,45 +346,41 @@
         "unconfirmedRacecards": [
           {
             "name": "川口",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=02&kaisaiBi=20261231"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=02&kaisaiBi=20270101"
           },
           {
             "name": "伊勢崎",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=03&kaisaiBi=20261231"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=03&kaisaiBi=20270101"
           },
           {
             "name": "浜松",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=04&kaisaiBi=20261231"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=04&kaisaiBi=20270101"
           },
           {
             "name": "飯塚",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=05&kaisaiBi=20261231"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=05&kaisaiBi=20270101"
           },
           {
             "name": "山陽",
-            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20261231"
+            "reason": "403 Client Error: Forbidden for url: https://sp.oddspark.com/autorace/SpRaceList.do?gamenId=S711&gamenKoumokuId=iconAutoraceRaceList&joCd=06&kaisaiBi=20270101"
           }
         ],
         "unconfirmedChariloto": [
           {
             "name": "川口",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/002/2027-01-01"
           },
           {
             "name": "伊勢崎",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2026-12-31"
-          },
-          {
-            "name": "浜松",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/004/2026-12-31"
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2027-01-01"
           },
           {
             "name": "飯塚",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2027-01-01"
           },
           {
             "name": "山陽",
-            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/006/2026-12-31"
+            "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/006/2027-01-01"
           }
         ]
       }
@@ -359,41 +389,14 @@
       "status": "ok",
       "items": [
         {
-          "name": "戸田",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "最終日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "多摩川",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "最終日",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
           "name": "浜名湖",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "3日目",
+          "day": "4日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -401,10 +404,11 @@
           }
         },
         {
-          "name": "宮島",
+          "name": "三国",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "きょうの競艇"
           ],
           "grade": "一般",
           "day": "初日",
@@ -415,13 +419,14 @@
           }
         },
         {
-          "name": "芦屋",
+          "name": "宮島",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "3日目",
+          "day": "2日目",
           "timeType": null,
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -429,13 +434,29 @@
           }
         },
         {
-          "name": "桐生",
+          "name": "芦屋",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "最終日",
+          "day": "4日目",
+          "timeType": null,
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式"
+          }
+        },
+        {
+          "name": "蒲郡",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "きょうの競艇"
+          ],
+          "grade": "一般",
+          "day": "初日",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -447,10 +468,11 @@
           "name": "若松",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "きょうの競艇"
           ],
           "grade": "一般",
-          "day": "5日目",
+          "day": "最終日",
           "timeType": "ナイター",
           "fieldSources": {
             "grade": "BOAT RACE公式",
@@ -461,14 +483,15 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 7
+          "BOAT RACE公式": 6,
+          "きょうの競艇": 6
         },
-        "crossConfirmed": 0,
-        "singleSource": 7,
-        "gradeCrossConfirmed": 0,
+        "crossConfirmed": 6,
+        "singleSource": 0,
+        "gradeCrossConfirmed": 6,
         "fieldCoverage": {
-          "grade": 7,
-          "day": 7,
+          "grade": 6,
+          "day": 6,
           "timeType": 2,
           "girlsDetected": 0
         },
@@ -500,59 +523,177 @@
         "ignoredFields": [],
         "errors": [
           [
-            "きょうの競艇",
-            "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2026-12-31"
+            "ボートレースサーチ開催一覧",
+            "HTTPSConnectionPool(host='boatrace-search.com', port=443): Max retries exceeded with url: /day/2027-01-01/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boatrace-search.com', port=443) at 0x7f3388449ac0>, 'Connection to boatrace-search.com timed out. (connect timeout=10)'))"
           ],
           [
-            "ボートレースサーチ開催一覧",
-            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2026-12-31/"
+            "BOAT RACE公式G3日程",
+            "公式G3日程のグレード・対象年が一致しません"
+          ],
+          [
+            "BOAT RACE公式マスターズリーグ日程",
+            "公式G3日程のグレード・対象年が一致しません"
           ]
         ]
       },
       "note": "SODA対象場で開催。SODAライブ配信を保証するものではありません。"
     },
     "mori": {
-      "status": "error",
+      "status": "ok",
       "items": [],
-      "message": "当日の全出走表を確認できません",
+      "absenceVerified": true,
+      "note": "当日開催全場の全レース出走表で不出走を確認",
       "verification": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "venues": [
-          "伊勢崎",
-          "山陽",
-          "川口",
-          "浜松",
-          "飯塚"
+          "浜松"
         ],
-        "checked": [],
-        "unconfirmed": [
-          {
-            "venue": "伊勢崎",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "山陽",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "川口",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
+        "checked": [
           {
             "venue": "浜松",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "飯塚",
-            "expectedRaces": [],
-            "checkedRaces": []
+            "expectedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "checkedRaces": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
           }
         ],
-        "scheduleComplete": false
+        "unconfirmed": [],
+        "scheduleComplete": true
+      }
+    }
+  },
+  "finals": {
+    "status": "ok",
+    "items": [],
+    "verification": {
+      "targetDate": "2027-01-01",
+      "eligibleMeetings": 0,
+      "confirmedRaces": 0,
+      "moriRaces": 0,
+      "sodaRaces": 0,
+      "errors": []
+    }
+  },
+  "fetchHealth": {
+    "autorace.jp": {
+      "ok": 6,
+      "error": 0,
+      "reasons": {}
+    },
+    "autoracelab.com": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "boatrace-search.com": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "ConnectTimeout": 1
+      }
+    },
+    "ctc.gr.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirin.jp": {
+      "ok": 0,
+      "error": 2,
+      "reasons": {
+        "ValueError": 2
+      }
+    },
+    "keirin.kdreams.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "keirinhex.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "404": 1
+      }
+    },
+    "sanyoauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "sp.oddspark.com": {
+      "ok": 0,
+      "error": 5,
+      "reasons": {
+        "403": 5
+      }
+    },
+    "www.boatrace.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.chariloto.com": {
+      "ok": 4,
+      "error": 4,
+      "reasons": {
+        "404": 4
+      }
+    },
+    "www.hamamatsuauto.jp": {
+      "ok": 2,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.iizuka-auto.jp": {
+      "ok": 3,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.ikachi.org": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.isesaki-auto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.kawaguchiauto.jp": {
+      "ok": 1,
+      "error": 0,
+      "reasons": {}
+    },
+    "www.winticket.jp": {
+      "ok": 0,
+      "error": 1,
+      "reasons": {
+        "403": 1
       }
     }
   }
