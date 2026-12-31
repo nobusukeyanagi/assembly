@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updatedAt": "2027-01-01T01:19+09:00",
+  "updatedAt": "2027-01-01T02:37+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -599,33 +599,6 @@
     }
   },
   "fetchHealth": {
-    "autorace.jp": {
-      "ok": 6,
-      "error": 0,
-      "reasons": {}
-    },
-    "autoracelab.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "boatrace-search.com": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "ctc.gr.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "keirin.jp": {
-      "ok": 0,
-      "error": 2,
-      "reasons": {
-        "ValueError": 2
-      }
-    },
     "keirin.kdreams.jp": {
       "ok": 1,
       "error": 0,
@@ -638,61 +611,63 @@
         "404": 1
       }
     },
-    "sanyoauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "sp.oddspark.com": {
+    "keirin.jp": {
       "ok": 0,
-      "error": 5,
+      "error": 2,
       "reasons": {
-        "403": 5
+        "ValueError": 2
       }
     },
-    "www.boatrace.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.chariloto.com": {
-      "ok": 4,
-      "error": 4,
-      "reasons": {
-        "404": 4
-      }
-    },
-    "www.hamamatsuauto.jp": {
-      "ok": 2,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.iizuka-auto.jp": {
-      "ok": 3,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.ikachi.org": {
+    "ctc.gr.jp": {
       "ok": 1,
       "error": 0,
       "reasons": {}
+    }
+  },
+  "recovery": {
+    "attempted": {
+      "keirin": [
+        "取手 開催区分",
+        "取手 ガールズ開催有無未確認",
+        "静岡 開催区分",
+        "静岡 ガールズ開催有無未確認",
+        "名古屋 開催区分",
+        "名古屋 ガールズ開催有無未確認",
+        "岸和田 開催区分",
+        "岸和田 ガールズ開催有無未確認",
+        "広島 開催区分",
+        "広島 ガールズ開催有無未確認",
+        "平塚 開催区分",
+        "平塚 ガールズ開催有無未確認",
+        "玉野 開催区分",
+        "玉野 ガールズ開催有無未確認",
+        "松山 開催区分",
+        "松山 ガールズ開催有無未確認",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ]
     },
-    "www.isesaki-auto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.kawaguchiauto.jp": {
-      "ok": 1,
-      "error": 0,
-      "reasons": {}
-    },
-    "www.winticket.jp": {
-      "ok": 0,
-      "error": 1,
-      "reasons": {
-        "403": 1
-      }
+    "remaining": {
+      "keirin": [
+        "取手 開催区分",
+        "取手 ガールズ開催有無未確認",
+        "静岡 開催区分",
+        "静岡 ガールズ開催有無未確認",
+        "名古屋 開催区分",
+        "名古屋 ガールズ開催有無未確認",
+        "岸和田 開催区分",
+        "岸和田 ガールズ開催有無未確認",
+        "広島 開催区分",
+        "広島 ガールズ開催有無未確認",
+        "平塚 開催区分",
+        "平塚 ガールズ開催有無未確認",
+        "玉野 開催区分",
+        "玉野 ガールズ開催有無未確認",
+        "松山 開催区分",
+        "松山 ガールズ開催有無未確認",
+        "別府 開催区分",
+        "別府 ガールズ開催有無未確認"
+      ]
     }
   }
 }
