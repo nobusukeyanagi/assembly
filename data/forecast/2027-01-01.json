@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "createdAt": "2026-12-31T15:09+09:00",
+  "createdAt": "2026-12-31T18:59+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -198,16 +198,131 @@
       }
     },
     "auto": {
-      "status": "error",
-      "items": [],
-      "message": "すべてのオートレース開催日程が取得できません",
+      "status": "ok",
+      "items": [
+        {
+          "name": "浜松",
+          "girls": false,
+          "confirmedBy": [
+            "チャリロト日別",
+            "オートレースラボ開催日程"
+          ],
+          "grade": "普通",
+          "day": "初日",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "オートレースラボ開催日程",
+            "day": "オートレースラボ開催日程",
+            "timeType": "オートレースラボ開催日程"
+          }
+        }
+      ],
       "verification": {
+        "providers": {
+          "チャリロト日別": 1,
+          "オートレースラボ開催日程": 1
+        },
+        "crossConfirmed": 1,
+        "singleSource": 0,
+        "gradeCrossConfirmed": 0,
+        "fieldCoverage": {
+          "grade": 1,
+          "day": 1,
+          "timeType": 1,
+          "girlsDetected": 0
+        },
+        "priorityPolicy": {
+          "grade": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "day": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "timeType": [
+            "AUTORACE.JP年間グレード日程",
+            "AUTORACE.JP出走表",
+            "川口市公式広報2026年2月",
+            "川口オート公式日程",
+            "伊勢崎オート公式日程",
+            "飯塚オート公式出走表",
+            "飯塚オート公式開催案内",
+            "飯塚オート公式トップ",
+            "浜松オート公式日程",
+            "山陽オート公式日程",
+            "浜松オート公式当日案内",
+            "山陽オート公式当日案内",
+            "WINTICKET指定月",
+            "オッズパーク日別"
+          ],
+          "girls": [
+            "AUTORACE.JP出走表",
+            "オッズパーク日別",
+            "WINTICKET指定月"
+          ]
+        },
+        "conflicts": [],
+        "ignoredFields": [],
         "errors": [
           [
             "WINTICKET指定月",
             "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202701"
+          ],
+          [
+            "飯塚オート公式出走表",
+            "HTTPSConnectionPool(host='www.iizuka-auto.jp', port=443): Max retries exceeded with url: /dl/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iizuka-auto.jp', port=443) at 0x7fe439168dd0>, 'Connection to www.iizuka-auto.jp timed out. (connect timeout=10)'))"
+          ],
+          [
+            "飯塚オート公式開催案内",
+            "HTTPSConnectionPool(host='www.iizuka-auto.jp', port=443): Max retries exceeded with url: /news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iizuka-auto.jp', port=443) at 0x7fe4391694f0>, 'Connection to www.iizuka-auto.jp timed out. (connect timeout=10)'))"
+          ],
+          [
+            "浜松オート公式日程",
+            "HTTPSConnectionPool(host='www.hamamatsuauto.jp', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.hamamatsuauto.jp', port=443) at 0x7fe439169d30>, 'Connection to www.hamamatsuauto.jp timed out. (connect timeout=10)'))"
+          ],
+          [
+            "浜松オート公式当日案内",
+            "HTTPSConnectionPool(host='www.hamamatsuauto.jp', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.hamamatsuauto.jp', port=443) at 0x7fe43916a480>, 'Connection to www.hamamatsuauto.jp timed out. (connect timeout=10)'))"
+          ],
+          [
+            "山陽オート公式日程",
+            "HTTPSConnectionPool(host='sanyoauto.jp', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sanyoauto.jp', port=443) at 0x7fe4399c25d0>, 'Connection to sanyoauto.jp timed out. (connect timeout=10)'))"
+          ],
+          [
+            "山陽オート公式当日案内",
+            "HTTPSConnectionPool(host='sanyoauto.jp', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='sanyoauto.jp', port=443) at 0x7fe43916a030>, 'Connection to sanyoauto.jp timed out. (connect timeout=10)'))"
           ]
         ],
+        "officialConfirmed": [],
+        "officialConfirmedCount": 0,
+        "organizerConfirmed": {},
+        "ambiguousTwoMeetings": [],
+        "officialVerifiedVenues": [],
         "unconfirmedOfficial": [
           {
             "name": "川口",
@@ -260,10 +375,6 @@
           {
             "name": "伊勢崎",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2027-01-01"
-          },
-          {
-            "name": "浜松",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
           },
           {
             "name": "飯塚",
@@ -433,41 +544,17 @@
       "verification": {
         "date": "2027-01-01",
         "venues": [
-          "伊勢崎",
-          "山陽",
-          "川口",
-          "浜松",
-          "飯塚"
+          "浜松"
         ],
         "checked": [],
         "unconfirmed": [
           {
-            "venue": "伊勢崎",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "山陽",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "川口",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
             "venue": "浜松",
-            "expectedRaces": [],
-            "checkedRaces": []
-          },
-          {
-            "venue": "飯塚",
             "expectedRaces": [],
             "checkedRaces": []
           }
         ],
-        "scheduleComplete": false
+        "scheduleComplete": true
       }
     }
   }
