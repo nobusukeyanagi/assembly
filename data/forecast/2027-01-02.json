@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "createdAt": "2027-01-01T15:44+09:00",
+  "createdAt": "2027-01-01T20:44+09:00",
   "purpose": "verified-next-day-fallback",
   "sections": {
     "keirin": {
@@ -216,21 +216,37 @@
             "day": "川口オート公式日程",
             "timeType": "オートレースラボ開催日程"
           }
+        },
+        {
+          "name": "浜松",
+          "girls": false,
+          "confirmedBy": [
+            "チャリロト日別",
+            "オートレースラボ開催日程"
+          ],
+          "grade": "普通",
+          "day": "2日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "オートレースラボ開催日程",
+            "day": "オートレースラボ開催日程",
+            "timeType": "オートレースラボ開催日程"
+          }
         }
       ],
       "verification": {
         "providers": {
           "川口オート公式日程": 1,
-          "チャリロト日別": 1,
-          "オートレースラボ開催日程": 1
+          "チャリロト日別": 2,
+          "オートレースラボ開催日程": 2
         },
-        "crossConfirmed": 1,
+        "crossConfirmed": 2,
         "singleSource": 0,
         "gradeCrossConfirmed": 1,
         "fieldCoverage": {
-          "grade": 1,
-          "day": 1,
-          "timeType": 1,
+          "grade": 2,
+          "day": 2,
+          "timeType": 2,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -357,10 +373,6 @@
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/003/2027-01-02"
           },
           {
-            "name": "浜松",
-            "reason": "チャリロトの対象日に実際の出走表を確認できません"
-          },
-          {
             "name": "飯塚",
             "reason": "404 Client Error: Not Found for url: https://www.chariloto.com/auto/predictions/005/2027-01-02"
           },
@@ -375,66 +387,75 @@
       "status": "ok",
       "items": [
         {
-          "name": "浜名湖",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "5日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
           "name": "三国",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "2日目",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
-          }
-        },
-        {
-          "name": "宮島",
-          "girls": false,
-          "confirmedBy": [
-            "BOAT RACE公式"
-          ],
-          "grade": "一般",
-          "day": "3日目",
-          "timeType": null,
-          "fieldSources": {
-            "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "芦屋",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "5日目",
-          "timeType": null,
+          "timeType": "モーニング",
           "fieldSources": {
             "grade": "BOAT RACE公式",
-            "day": "BOAT RACE公式"
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "浜名湖",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "5日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
+          }
+        },
+        {
+          "name": "宮島",
+          "girls": false,
+          "confirmedBy": [
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
+          ],
+          "grade": "一般",
+          "day": "3日目",
+          "timeType": "デイ",
+          "fieldSources": {
+            "grade": "BOAT RACE公式",
+            "day": "BOAT RACE公式",
+            "timeType": "ボートレースサーチ開催一覧"
           }
         },
         {
           "name": "桐生",
           "girls": false,
           "confirmedBy": [
-            "BOAT RACE公式"
+            "BOAT RACE公式",
+            "ボートレースサーチ開催一覧"
           ],
           "grade": "一般",
           "day": "初日",
@@ -463,15 +484,16 @@
       ],
       "verification": {
         "providers": {
-          "BOAT RACE公式": 6
+          "BOAT RACE公式": 6,
+          "ボートレースサーチ開催一覧": 5
         },
-        "crossConfirmed": 0,
-        "singleSource": 6,
+        "crossConfirmed": 5,
+        "singleSource": 1,
         "gradeCrossConfirmed": 0,
         "fieldCoverage": {
           "grade": 6,
           "day": 6,
-          "timeType": 2,
+          "timeType": 6,
           "girlsDetected": 0
         },
         "priorityPolicy": {
@@ -504,10 +526,6 @@
           [
             "きょうの競艇",
             "404 Client Error: Not Found for url: https://www.ikachi.org/kyotei/2027-01-02"
-          ],
-          [
-            "ボートレースサーチ開催一覧",
-            "404 Client Error: Not Found for url: https://boatrace-search.com/day/2027-01-02/"
           ]
         ]
       },
@@ -538,12 +556,18 @@
       "verification": {
         "date": "2027-01-02",
         "venues": [
-          "川口"
+          "川口",
+          "浜松"
         ],
         "checked": [],
         "unconfirmed": [
           {
             "venue": "川口",
+            "expectedRaces": [],
+            "checkedRaces": []
+          },
+          {
+            "venue": "浜松",
             "expectedRaces": [],
             "checkedRaces": []
           }
