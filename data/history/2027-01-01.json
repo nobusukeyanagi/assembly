@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "updatedAt": "2027-01-01T07:51+09:00",
+  "updatedAt": "2027-01-01T12:25+09:00",
   "sources": {
     "keirin": "https://keirin.jp/sp/raceschedule",
     "keirin_archive": "https://keirin.kdreams.jp/kaisai/{year}/{month:02d}/{day:02d}/",
@@ -198,7 +198,7 @@
         "errors": [
           [
             "KEIRIN HEX",
-            "HTTPSConnectionPool(host='keirinhex.jp', port=443): Max retries exceeded with url: /races/20270101/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keirinhex.jp', port=443) at 0x7fd906e36d50>, 'Connection to keirinhex.jp timed out. (connect timeout=10)'))"
+            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20270101/"
           ],
           [
             "KEIRIN.JP",
@@ -600,7 +600,7 @@
       "ok": 0,
       "error": 1,
       "reasons": {
-        "ConnectTimeout": 1
+        "404": 1
       }
     },
     "keirin.jp": {
