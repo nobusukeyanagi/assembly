@@ -1,128 +1,5 @@
 [
   {
-    "date": "2026-12-09",
-    "updatedAt": "2026-12-09T23:46+09:00",
-    "network": {
-      "www.winticket.jp": {
-        "ok": 0,
-        "error": 1,
-        "reasons": {
-          "403": 1
-        }
-      },
-      "autorace.jp": {
-        "ok": 6,
-        "error": 0,
-        "reasons": {}
-      },
-      "www.kawaguchiauto.jp": {
-        "ok": 1,
-        "error": 0,
-        "reasons": {}
-      },
-      "www.isesaki-auto.jp": {
-        "ok": 1,
-        "error": 0,
-        "reasons": {}
-      },
-      "www.iizuka-auto.jp": {
-        "ok": 3,
-        "error": 0,
-        "reasons": {}
-      },
-      "www.hamamatsuauto.jp": {
-        "ok": 2,
-        "error": 0,
-        "reasons": {}
-      },
-      "sanyoauto.jp": {
-        "ok": 1,
-        "error": 0,
-        "reasons": {}
-      },
-      "sp.oddspark.com": {
-        "ok": 0,
-        "error": 5,
-        "reasons": {
-          "403": 5
-        }
-      },
-      "www.chariloto.com": {
-        "ok": 7,
-        "error": 3,
-        "reasons": {
-          "404": 3
-        }
-      },
-      "autoracelab.com": {
-        "ok": 1,
-        "error": 0,
-        "reasons": {}
-      },
-      "autorace.tokyo-sports.co.jp": {
-        "ok": 9,
-        "error": 0,
-        "reasons": {}
-      }
-    },
-    "sections": {
-      "keirin": {
-        "status": "ok",
-        "providers": {
-          "楽天Kドリームス": 7,
-          "KEIRIN HEX": 7,
-          "KEIRIN.JP": 7,
-          "KEIRIN.JPモーニング日程": 1,
-          "CTC開催日程": 7
-        },
-        "errors": [],
-        "crossConfirmed": 7
-      },
-      "auto": {
-        "status": "ok",
-        "providers": {
-          "川口オート公式日程": 1,
-          "山陽オート公式日程": 1,
-          "チャリロト日別": 2
-        },
-        "errors": [
-          [
-            "WINTICKET指定月",
-            "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202612"
-          ]
-        ],
-        "crossConfirmed": 2
-      },
-      "soda": {
-        "status": "ok",
-        "providers": {
-          "BOAT RACE公式": 4,
-          "きょうの競艇": 4,
-          "ボートレースサーチ開催一覧": 4
-        },
-        "errors": [],
-        "crossConfirmed": 4
-      },
-      "mori": {
-        "status": "ok",
-        "providers": {},
-        "errors": [],
-        "crossConfirmed": 0
-      }
-    },
-    "finals": {
-      "verification": {
-        "targetDate": "2026-12-09",
-        "eligibleMeetings": 0,
-        "confirmedRaces": 0,
-        "moriRaces": 0,
-        "sodaRaces": 0,
-        "errors": []
-      },
-      "sources": []
-    }
-  },
-  {
     "date": "2026-12-10",
     "updatedAt": "2026-12-10T08:23+09:00",
     "network": {
@@ -19355,6 +19232,128 @@
         "reasons": {
           "403": 1
         }
+      }
+    },
+    "sections": {
+      "keirin": {
+        "status": "ok",
+        "providers": {
+          "楽天Kドリームス": 9
+        },
+        "errors": [
+          [
+            "KEIRIN HEX",
+            "404 Client Error: Not Found for url: https://keirinhex.jp/races/20270102/"
+          ],
+          [
+            "KEIRIN.JP",
+            "自動アクセス制限または空の応答"
+          ],
+          [
+            "KEIRIN.JPモーニング日程",
+            "自動アクセス制限または空の応答"
+          ],
+          [
+            "CTC開催日程",
+            "CTC開催場の番号を確認できません"
+          ]
+        ],
+        "crossConfirmed": 0
+      },
+      "auto": {
+        "status": "ok",
+        "providers": {
+          "川口オート公式日程": 1,
+          "チャリロト日別": 2,
+          "オートレースラボ開催日程": 2
+        },
+        "errors": [
+          [
+            "WINTICKET指定月",
+            "403 Client Error:  for url: https://www.winticket.jp/autorace/schedules/202701"
+          ],
+          [
+            "飯塚オート公式トップ",
+            "飯塚公式トップページの開催情報を確認できません"
+          ]
+        ],
+        "crossConfirmed": 2
+      },
+      "soda": {
+        "status": "ok",
+        "providers": {
+          "BOAT RACE公式": 6,
+          "きょうの競艇": 6
+        },
+        "errors": [
+          [
+            "ボートレースサーチ開催一覧",
+            "開催場数の不一致"
+          ]
+        ],
+        "crossConfirmed": 6
+      },
+      "mori": {
+        "status": "ok",
+        "providers": {},
+        "errors": [],
+        "crossConfirmed": 0
+      }
+    },
+    "finals": {
+      "verification": {
+        "targetDate": "2027-01-02",
+        "eligibleMeetings": 0,
+        "confirmedRaces": 1,
+        "moriRaces": 1,
+        "sodaRaces": 0,
+        "errors": []
+      },
+      "sources": [
+        {
+          "sport": "auto",
+          "venue": "川口",
+          "race": 7,
+          "source": "https://autorace.tokyo-sports.co.jp/list/race/20270102027",
+          "confirmedBy": [],
+          "errors": [],
+          "cached": false
+        }
+      ]
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "updatedAt": "2027-01-02T04:06+09:00",
+    "network": {
+      "keirin.kdreams.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
+      },
+      "keirinhex.jp": {
+        "ok": 0,
+        "error": 1,
+        "reasons": {
+          "404": 1
+        }
+      },
+      "keirin.jp": {
+        "ok": 0,
+        "error": 2,
+        "reasons": {
+          "ValueError": 2
+        }
+      },
+      "ctc.gr.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
+      },
+      "autorace.tokyo-sports.co.jp": {
+        "ok": 1,
+        "error": 0,
+        "reasons": {}
       }
     },
     "sections": {
